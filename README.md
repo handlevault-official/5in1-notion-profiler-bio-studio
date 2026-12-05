@@ -10,7 +10,7 @@
 
 <br />
 
-<img src="./assets/profiler-5in1-showcase.png" alt="5-in-1 Notion Profiler & Bio Studio live preview across Facebook, Instagram, TikTok, LinkedIn, and Ko-fi" width="900" />
+<img src="./assets/profiler-5in1-showcase.svg" alt="5-in-1 Notion Profiler & Bio Studio live preview across Facebook, Instagram, TikTok, LinkedIn, and Ko-fi" width="900" />
 
 </div>
 
