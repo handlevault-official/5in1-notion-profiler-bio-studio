@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crisp Suite 5-in-1 Notion Profiler Studio — App #7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* HandleVault theme: Cute Red & Yellow-Green Power */
+    if (typeof tailwind !== 'undefined') tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['DM Sans','Inter','system-ui','sans-serif'] },
+        colors: {
+          stone:  {50:'#FFF8F9',100:'#FCEEF1',200:'#F0DDE2',300:'#E0C6CD',400:'#C9A5AF',500:'#9C7480',600:'#7A5160',700:'#572B37',800:'#3B1D26',900:'#2A1519',950:'#1C0F13'},
+          emerald:{50:'#F4FCEB',100:'#E7F8CE',200:'#D2F1A6',300:'#B4E86D',400:'#9BE63B',500:'#8AE62E',600:'#68C215',700:'#4A8B14',800:'#356610',900:'#233B16',950:'#17290A'},
+          rose:   {50:'#FFF0F3',100:'#FFE5EA',200:'#FFB8C6',300:'#FF8FA5',400:'#FF6580',500:'#FF3B5C',600:'#E5294B',700:'#D61F42',800:'#A8183A',900:'#7A1229',950:'#36131B'},
+          cyan:   {50:'#FFF0F3',100:'#FFE5EA',200:'#FFB8C6',300:'#FF8FA5',400:'#FF6580',500:'#FF3B5C',600:'#E5294B',700:'#D61F42',800:'#A8183A',900:'#7A1229',950:'#36131B'}
+        }
+      } }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%234d7c4b%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%232c4c2b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22url(%23bg)%22/%3E%3Ccircle cx=%2278%22 cy=%2222%22 r=%2211%22 fill=%22%23c84b5a%22/%3E%3Ctext y=%22.88em%22 font-size=%2258%22 x=%2216%22%3E🗂️%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234d7c4b%22/%3E%3Ccircle cx=%2278%22 cy=%2222%22 r=%2211%22 fill=%22%23c84b5a%22/%3E%3Ctext y=%22.88em%22 font-size=%2258%22 x=%2216%22%3E🗂️%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --p-bg: #fbfbfa;
+      --p-card: #ffffff;
+      --p-callout: #f1f1ef;
+      --p-text: #37352f;
+      --p-muted: #787774;
+      --p-border: #e6e5e0;
+      --p-accent: #4d7c4b;
+      --p-red: #c84b5a;
+      --p-tag-bg: #eaf2e4;
+      --p-tag-text: #365734;
+      --p-cover: linear-gradient(120deg, #e7efe2 0%, #f4efe6 60%, #f6e7e9 100%);
+      --p-radius: 14px;
+      --p-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --p-anim-dur: 3.2s;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @keyframes bgDriftSlow {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
+      50% { transform: translate3d(18px, -14px, 0px) scale(1.06); }
+    }
+    @keyframes bgDriftAlt {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0px) scale(1.05); }
+    }
+    @keyframes bgGridShift {
+      0% { background-position: 0px 0px; }
+      100% { background-position: 36px 36px; }
+    }
+
+    .canvas-bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-mode-none .canvas-bg-blobs,
+    .bg-mode-none .canvas-bg-grid {
+      display: none;
+    }
+
+    .bg-mode-aurora .canvas-bg-blobs {
+      display: block;
+    }
+    .bg-mode-aurora .canvas-bg-grid {
+      display: none;
+    }
+    .bg-mode-aurora .bg-blob-a {
+      position: absolute;
+      top: -40px;
+      left: -30px;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--p-accent) 26%, transparent);
+      filter: blur(36px);
+      animation: bgDriftSlow calc(var(--p-anim-dur) * 2.2) ease-in-out infinite;
+    }
+    .bg-mode-aurora .bg-blob-b {
+      position: absolute;
+      bottom: -50px;
+      right: -30px;
+      width: 260px;
+      height: 260px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--p-red) 22%, transparent);
+      filter: blur(40px);
+      animation: bgDriftAlt calc(var(--p-anim-dur) * 2.5) ease-in-out infinite;
+    }
+
+    .bg-mode-grid .canvas-bg-blobs {
+      display: none;
+    }
+    .bg-mode-grid .canvas-bg-grid {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--p-accent) 14%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--p-accent) 14%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+      animation: bgGridShift calc(var(--p-anim-dur) * 2.4) linear infinite;
+    }
+
+    .notion-canvas > :not(.canvas-bg-layer) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .notion-canvas {
+      background: var(--p-bg);
+      color: var(--p-text);
+      font-family: var(--p-font);
+      border: 1px solid var(--p-border);
+      border-radius: calc(var(--p-radius) + 4px);
+      transition: background 0.25s ease, color 0.25s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .notion-cover {
+      background: var(--p-cover);
+      background-size: 200% 200%;
+    }
+
+    .notion-card {
+      background: var(--p-card);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .notion-callout {
+      background: var(--p-callout);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius);
+    }
+
+    .notion-tag {
+      background: var(--p-tag-bg);
+      color: var(--p-tag-text);
+      border: 1px solid var(--p-border);
+    }
+
+    /* UI Surface Modes */
+    .ui-notion .notion-card,
+    .ui-notion .notion-callout {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .ui-pixel .notion-canvas,
+    .ui-pixel .notion-card,
+    .ui-pixel .notion-callout,
+    .ui-pixel .notion-tag,
+    .ui-pixel .notion-cover {
+      border-radius: 0px !important;
+    }
+    .ui-pixel .notion-card,
+    .ui-pixel .notion-callout {
+      border-width: 2px;
+      box-shadow: 4px 4px 0px var(--p-accent);
+    }
+    .ui-pixel .notion-tag {
+      border-width: 2px;
+      box-shadow: 2px 2px 0px var(--p-red);
+    }
+
+    .ui-3d .notion-canvas {
+      box-shadow: 0 22px 0 -10px var(--p-border), 0 28px 50px rgba(0, 0, 0, 0.35);
+    }
+    .ui-3d .notion-card {
+      border-bottom-width: 4px;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .ui-3d .notion-callout {
+      border-bottom-width: 4px;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.07);
+    }
+
+    .ui-holographic .notion-canvas {
+      background: linear-gradient(135deg, #f3f9ff 0%, #f8f2ff 38%, #ecfdf5 72%, #fff1f5 100%);
+      color: #1e2235;
+      border: 2px solid #a5f3fc;
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.22), 0 18px 40px rgba(15, 23, 42, 0.25);
+    }
+    .ui-holographic .notion-cover {
+      background: linear-gradient(115deg, #67e8f9 0%, #c084fc 35%, #f472b6 70%, #86efac 100%) !important;
+      background-size: 220% 220% !important;
+    }
+    .ui-holographic .notion-card,
+    .ui-holographic .notion-callout {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .ui-holographic .notion-tag {
+      background: linear-gradient(90deg, rgba(103, 232, 249, 0.28), rgba(192, 132, 252, 0.28));
+      color: #311042;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    /* Animated Profile Motion Effects */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseAura {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(77, 124, 75, 0.42); }
+      50% { box-shadow: 0 0 0 10px rgba(77, 124, 75, 0); }
+    }
+    @keyframes shimmerBanner {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .anim-float .anim-avatar {
+      animation: floatSlow var(--p-anim-dur) ease-in-out infinite;
+    }
+    .anim-pulse .anim-avatar {
+      animation: pulseAura calc(var(--p-anim-dur) * 0.75) ease-in-out infinite;
+    }
+    .anim-shimmer .notion-cover {
+      animation: shimmerBanner calc(var(--p-anim-dur) * 2.2) ease-in-out infinite;
+    }
+    .anim-float .notion-card:hover,
+    .anim-pulse .notion-card:hover,
+    .anim-shimmer .notion-card:hover {
+      transform: translateY(-2px);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: #FF3B5C !important;
+    }
+
+    /* ===== HandleVault studio chrome ===== */
+    header h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400 !important; font-size: 1.3rem; letter-spacing: 0; }
+    header button, #resetDefaultBtn, .uistyle-btn, #saveStatusBadge { border-radius: 9999px !important; }
+    button.bg-emerald-700, body.studio-light button.bg-emerald-700 {
+      background: linear-gradient(135deg, #8AE62E, #68C215) !important;
+      color: #17290A !important;
+      border: 1.5px solid #56A80E !important;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(126, 211, 33, .28);
+    }
+    button.bg-emerald-700:hover { filter: brightness(1.06); }
+    button.bg-rose-700, button.bg-cyan-800 { background: #D6203F !important; color: #fff !important; }
+
+    body.studio-light,
+    body.studio-light .min-h-screen {
+      background: radial-gradient(circle at top right, #FFE8ED 0, #FFF0F3 48%, #E9F8D2 100%) fixed !important;
+      color: #36131B !important;
+    }
+    body.studio-light header,
+    body.studio-light footer,
+    body.studio-light section,
+    body.studio-light .no-print,
+    body.studio-light [class*="bg-stone-900"] {
+      background-color: #ffffff !important;
+      color: #36131B !important;
+      border-color: #F5CED6 !important;
+    }
+    body.studio-light [class*="bg-stone-950"],
+    body.studio-light [class*="bg-stone-800"],
+    body.studio-light input,
+    body.studio-light select,
+    body.studio-light textarea {
+      background-color: #FFF8F9 !important;
+      color: #36131B !important;
+      border-color: #FFB8C6 !important;
+    }
+    body.studio-light [class*="text-stone-"]:not(#notionCanvas *),
+    body.studio-light .text-white:not(#notionCanvas *) {
+      color: #36131B !important;
+    }
+    body.studio-light [class*="text-emerald-"]:not(#notionCanvas *) { color: #3F7A10 !important; }
+    body.studio-light [class*="text-rose-"]:not(#notionCanvas *),
+    body.studio-light [class*="text-cyan-"]:not(#notionCanvas *) { color: #D61F42 !important; }
+    body.studio-light [class*="text-amber-"]:not(#notionCanvas *) { color: #8a5308 !important; }
+    body.studio-light [class*="bg-emerald-950"] { background-color: #E7F8CE !important; }
+    body.studio-light [class*="bg-rose-950"] { background-color: #FFE5EA !important; }
+    body.studio-light button.bg-rose-700, body.studio-light button.bg-cyan-800 { background: #D6203F !important; color: #fff !important; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .notion-canvas { box-shadow: none !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col antialiased">
+
+  <!-- Top Studio Header -->
+  <header class="bg-stone-900/95 border-b border-stone-800 px-5 py-3.5 no-print sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+        <span class="w-8 h-8 rounded-lg bg-emerald-800/80 border border-emerald-600/50 flex items-center justify-center text-base">🗂️</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">5-in-1 Notion Profiler &amp; Bio Studio</h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">APP #7</span>
+          </div>
+          <p class="text-[11px] text-stone-400">Facebook • Instagram • TikTok • LinkedIn • Ko-fi • Shareable Link, QR &amp; Theme Packs</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <button id="toggleStudioLightBtn" type="button" class="bg-amber-200 hover:bg-amber-100 text-stone-900 border border-amber-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow transition">
+          ☀️ White / Light Mode
+        </button>
+        <button id="copyShareLinkBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow transition">
+          🔗 Copy Share Link
+        </button>
+        <button id="toggleQrBtn" type="button" class="bg-stone-800 hover:bg-stone-700 text-cyan-300 border border-cyan-800/70 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          📱 QR Code
+        </button>
+        <button id="copyBioBtn" type="button" class="bg-stone-800 hover:bg-stone-700 text-emerald-300 border border-emerald-800/70 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          📋 Copy Bio
+        </button>
+        <button id="copyNotionBtn" type="button" class="bg-stone-800 hover:bg-stone-700 text-emerald-300 border border-emerald-800/70 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          📝 Copy for Notion
+        </button>
+        <button id="downloadMdBtn" type="button" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          ⬇️ .md
+        </button>
+        <button id="exportThemeBtn" type="button" class="bg-stone-800 hover:bg-stone-700 text-amber-300 border border-amber-800/70 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          🎨 Export Theme (.json)
+        </button>
+        <button id="importThemeTrigger" type="button" class="bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+          📥 Import Theme
+        </button>
+        <input id="themeFileInput" type="file" accept=".json,application/json" hidden />
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Status Bar + Save Indicator -->
+  <div class="no-print bg-stone-900 border-b border-stone-800 text-xs py-1.5 px-5 flex flex-wrap items-center justify-center gap-3 font-medium">
+    <span id="saveStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/70 font-semibold">
+      <span id="saveStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="saveStatusText">Saved in Browser</span>
+    </span>
+    <span id="statusBar" class="text-emerald-200/90">
+      🗂️ Live Preview active — Edit on the left, apply or import themes, tune animation speed &amp; QR share, and copy your 5-platform link.
+    </span>
+    <button id="resetDefaultBtn" type="button" class="text-[11px] px-2 py-0.5 rounded-md bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700 transition">
+      ↺ Reset Default
+    </button>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left Studio Controls -->
+    <section class="lg:col-span-5 bg-stone-900 border border-stone-800 rounded-2xl p-5 no-print flex flex-col gap-5 lg:sticky lg:top-20 lg:max-h-[84vh] lg:overflow-y-auto">
+
+      <!-- 1. Theme Engine, Saved Themes & Animation -->
+      <div class="border-b border-stone-800 pb-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">1. Theme Engine, Packs &amp; Motion</h2>
+          <span id="activeThemeLabel" class="text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-300 border border-stone-700">HandleVault Cute</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-preset="handlevault" class="preset-btn text-left p-2.5 rounded-xl border border-emerald-600 bg-stone-950 hover:bg-stone-800 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-100">🍓 HandleVault Cute</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF3B5C]"></span>
+            </div>
+            <span class="text-[10px] text-stone-400 block mt-0.5">Red + lime on pink cream</span>
+          </button>
+
+          <button type="button" data-preset="warm" class="preset-btn text-left p-2.5 rounded-xl border border-stone-700 bg-stone-950 hover:bg-stone-800 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-100">📄 Warm Paper</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#4d7c4b]"></span>
+            </div>
+            <span class="text-[10px] text-stone-400 block mt-0.5">Classic Notion + Matcha</span>
+          </button>
+
+          <button type="button" data-preset="dark" class="preset-btn text-left p-2.5 rounded-xl border border-stone-700 bg-stone-950 hover:bg-stone-800 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-100">🌑 Notion Dark</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#73a970]"></span>
+            </div>
+            <span class="text-[10px] text-stone-400 block mt-0.5">Sleek creator workspace</span>
+          </button>
+
+          <button type="button" data-preset="matcha" class="preset-btn text-left p-2.5 rounded-xl border border-stone-700 bg-stone-950 hover:bg-stone-800 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-100">🍵 Matcha Editorial</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#c84b5a]"></span>
+            </div>
+            <span class="text-[10px] text-stone-400 block mt-0.5">3D card depth + sage</span>
+          </button>
+
+          <button type="button" data-preset="mono" class="preset-btn text-left p-2.5 rounded-xl border border-stone-700 bg-stone-950 hover:bg-stone-800 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-100">🖋️ Mono Minimal</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-200"></span>
+            </div>
+            <span class="text-[10px] text-stone-400 block mt-0.5">Pixel sharp + mono</span>
+          </button>
+        </div>
+
+        <!-- Saved / Imported Theme Library Selector -->
+        <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="savedThemeSelect" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Saved / Imported Theme Packs</label>
+            <button type="button" id="saveThemeToLibraryBtn" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900/60 hover:bg-amber-800 text-amber-200 border border-amber-700/60">
+              + Save Current as Theme
+            </button>
+          </div>
+          <div class="flex gap-1.5">
+            <select id="savedThemeSelect" class="flex-1 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-stone-100"></select>
+            <button type="button" id="applySavedThemeBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white">
+              Apply
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Customizer + Animation & Speed -->
+        <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-stone-300">Theme Colors, Font &amp; Pack</span>
+            <button type="button" id="applyRedMatchaPackBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white shadow">
+              🍓🍵 Apply Red + Matcha + Font
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] text-stone-400">Theme Pack Name</span>
+            <input type="text" id="themePackName" placeholder="Theme Pack Name" class="w-40 bg-stone-900 border border-stone-700 rounded px-2 py-1 text-[11px] text-stone-200" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-[10px] text-stone-400">
+            <label class="flex flex-col gap-1">
+              Page Bg
+              <input type="color" id="pickBg" value="#fbfbfa" class="w-full h-7 rounded cursor-pointer bg-transparent border border-stone-700" />
+            </label>
+            <label class="flex flex-col gap-1">
+              Card Bg
+              <input type="color" id="pickCard" value="#ffffff" class="w-full h-7 rounded cursor-pointer bg-transparent border border-stone-700" />
+            </label>
+            <label class="flex flex-col gap-1">
+              Accent
+              <input type="color" id="pickAccent" value="#4d7c4b" class="w-full h-7 rounded cursor-pointer bg-transparent border border-stone-700" />
+            </label>
+            <label class="flex flex-col gap-1">
+              Red Touch
+              <input type="color" id="pickRed" value="#c84b5a" class="w-full h-7 rounded cursor-pointer bg-transparent border border-stone-700" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="pickFont" class="block text-[10px] text-stone-400 mb-1">Typography</label>
+              <select id="pickFont" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-stone-200">
+                <option value="sans">Default Sans (Inter)</option>
+                <option value="serif">Editorial Serif (Lora)</option>
+                <option value="mono">Pixel / Mono (JetBrains)</option>
+              </select>
+            </div>
+            <div>
+              <label for="pickAnim" class="block text-[10px] text-stone-400 mb-1">Profile Animation</label>
+              <select id="pickAnim" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-stone-200">
+                <option value="none">Static (No Motion)</option>
+                <option value="float" selected>Gentle Float Avatar</option>
+                <option value="pulse">Soft Glow Pulse</option>
+                <option value="shimmer">Banner Shimmer Flow</option>
+              </select>
+            </div>
+
+          <div class="grid grid-cols-1 gap-2">
+            <div>
+              <label for="pickBgAnim" class="block text-[10px] text-stone-400 mb-1">Animated Background</label>
+              <select id="pickBgAnim" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-stone-200">
+                <option value="none">Clean Solid / Card Bg</option>
+                <option value="aurora">Soft Aurora Orbs (Matcha + Red)</option>
+                <option value="grid">Drifting Notion Grid</option>
+              </select>
+            </div>
+          </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] text-stone-400">
+              <label for="pickAnimSpeed">Animation Speed</label>
+              <span id="animSpeedLabel" class="font-mono text-emerald-300">Normal (3.2s)</span>
+            </div>
+            <input id="pickAnimSpeed" type="range" min="1.2" max="6.0" step="0.2" value="3.2" class="w-full accent-emerald-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-stone-400 mb-1">UI Surface Style</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-uistyle="notion" class="uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-700 text-white">Notion</button>
+              <button type="button" data-uistyle="pixel" class="uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-900 text-stone-300 border border-stone-700">Pixel</button>
+              <button type="button" data-uistyle="3d" class="uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-900 text-stone-300 border border-stone-700">3D</button>
+              <button type="button" data-uistyle="holographic" class="uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-900 text-stone-300 border border-stone-700">Holo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Multi-Type Persona & Identity -->
+      <div class="border-b border-stone-800 pb-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">2. Profile Type &amp; Identity</h2>
+          <div class="flex gap-1">
+            <button type="button" id="modeInanimateBtn" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-700 text-white">🪴 Inanimate</button>
+            <button type="button" id="modeHumanBtn" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700">🧑 Person</button>
+          </div>
+        </div>
+
+        <div id="inanimatePickerRow" class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-2">
+          <div>
+            <label for="personaKindSelect" class="block text-[10px] font-semibold text-stone-400 mb-1">Uri ng Profile (Entity Type)</label>
+            <select id="personaKindSelect" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100">
+              <option value="inanimate">🪴 Inanimate / Bagay (Object, Gear, Setup)</option>
+              <option value="person">🧑 Tao / Creator / Freelancer</option>
+              <option value="pet">🐾 Pet / Mascot / Character</option>
+              <option value="brand">🛍️ Brand / Shop / Business</option>
+              <option value="place">📍 Place / Cafe / Studio Spot</option>
+            </select>
+          </div>
+          <div>
+            <label for="inanimateSelect" class="block text-[10px] font-semibold text-stone-400 mb-1">Starter Persona / Object Preset</label>
+            <select id="inanimateSelect" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100">
+              <option value="matcha_cup">🍵 Matcha Latte Mug (Cozy Cafe &amp; Study Object)</option>
+              <option value="vintage_cam">📷 Retro Film Camera (Visual Archive &amp; Creator Gear)</option>
+              <option value="desk_lamp">💡 Minimal Desk Lamp (Late-Night Builder &amp; Focus)</option>
+              <option value="botanical_pot">🪴 Potted Plant &amp; Tag (Calm Growth &amp; Botanical Shop)</option>
+              <option value="cozy_cat">🐱 Mascot Cat / Studio Companion</option>
+              <option value="mini_shop">🏪 Pocket Shop / Digital Vault</option>
+              <option value="rainy_window">🌧️ Rainy Window / Study Corner</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          <input type="text" id="inIcon" maxlength="4" placeholder="Icon 🍵" class="col-span-1 border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-2.5 py-2 text-xs text-center" />
+          <input type="text" id="inName" placeholder="Display Name / Page Title" class="col-span-3 border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="inHandle" placeholder="@handle (e.g. @handlevault)" class="border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs" />
+          <input type="text" id="inRole" placeholder="Category / Role / Niche" class="border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="inLocation" placeholder="Location (e.g. Baguio, PH)" class="border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs" />
+          <input type="text" id="inStatusTag" placeholder="Status Pill (e.g. Always On)" class="border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs" />
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <label for="avatarUpload" class="text-[11px] text-stone-300 font-medium shrink-0">Avatar / Logo:</label>
+          <input id="avatarUpload" type="file" accept="image/*" class="block w-full text-[11px] text-stone-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-950 file:text-emerald-300" />
+          <button type="button" id="clearAvatarBtn" class="text-[11px] text-rose-400 hover:underline shrink-0">Clear</button>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <label for="coverUpload" class="text-[11px] text-stone-300 font-medium shrink-0">Cover Photo:</label>
+          <input id="coverUpload" type="file" accept="image/*" class="block w-full text-[11px] text-stone-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-rose-950 file:text-rose-200" />
+          <button type="button" id="clearCoverBtn" class="text-[11px] text-rose-400 hover:underline shrink-0">Clear</button>
+        </div>
+      </div>
+
+      <!-- 3. Universal Bio + Platform Auto-Fit -->
+      <div class="border-b border-stone-800 pb-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">3. Bio &amp; Platform Character Fit</h2>
+          <span id="charCounterBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
+            FB: 0 / 101
+          </span>
+        </div>
+
+        <textarea id="inBio" rows="3" placeholder="Write your bio here... Auto-checks character limits for Facebook (101), Instagram (150), TikTok (80), LinkedIn (220), and Ko-fi!" class="w-full border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs"></textarea>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="trimForPlatformBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-emerald-300 border border-stone-700 font-semibold">
+            ✂️ Auto-Trim to Active Limit
+          </button>
+          <button type="button" id="insertTemplateBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 font-semibold">
+            ✨ Insert Role Bio Template
+          </button>
+        </div>
+
+        <textarea id="inExtendedAbout" rows="2" placeholder="Extended About / Persona Story / Ko-fi Note" class="w-full border border-stone-700 bg-stone-950 text-stone-100 rounded-lg px-3 py-2 text-xs"></textarea>
+      </div>
+
+      <!-- 4. Notion Modular Links & Featured Cards -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">4. Notion Link Blocks &amp; Highlights</h2>
+          <button type="button" id="addLinkBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-semibold">
+            + Add Link Block
+          </button>
+        </div>
+        <div id="linksEditorList" class="space-y-2"></div>
+        <!-- Ko-fi Quick Setup & Card Payment Notice -->
+        <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 space-y-2.5 mt-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-rose-300">☕ Ko-fi Link &amp; Supporter Payment</span>
+            <button type="button" id="applyKofiPresetBtn" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-900/60 hover:bg-rose-800 text-rose-200 border border-rose-700/60">
+              + Sync Ko-fi Card
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5">
+            <input type="text" id="inKofiUrl" placeholder="ko-fi.com/yourhandle" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+            <input type="text" id="inKofiLabel" placeholder="Button / Card Label (e.g. Support on Ko-fi)" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+          </div>
+          <label class="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer pt-0.5">
+            <input type="checkbox" id="inKofiRequiresAccount" class="rounded accent-rose-500" />
+            <span>Note that supporters need a Ko-fi account (unchecked = card / PayPal guest pay)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Live Preview Workspace -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- 5-Platform Switcher Bar -->
+      <div class="bg-stone-900 border border-stone-800 rounded-2xl p-2 flex flex-wrap gap-1.5 justify-between items-center no-print">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-platform="facebook" class="plat-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 text-white transition">
+            📘 Facebook (101)
+          </button>
+          <button type="button" data-platform="instagram" class="plat-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition">
+            📸 Instagram (150)
+          </button>
+          <button type="button" data-platform="tiktok" class="plat-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition">
+            🎵 TikTok (80)
+          </button>
+          <button type="button" data-platform="linkedin" class="plat-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition">
+            💼 LinkedIn (220)
+          </button>
+          <button type="button" data-platform="kofi" class="plat-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition">
+            ☕ Ko-fi &amp; Hub
+          </button>
+        </div>
+        <span id="platformHintBadge" class="text-[11px] text-stone-400 px-2">FB Profile &amp; Page</span>
+      </div>
+
+      <!-- Shareable 5-Social Link & Quick Actions Strip -->
+      <div class="bg-stone-900 border border-stone-800 rounded-2xl p-3.5 no-print space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-300">🔗 5-Social Shareable Profile Link &amp; Direct Launchers</span>
+          <div class="flex items-center gap-1.5">
+            <button id="toggleQrInlineBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-cyan-950 hover:bg-cyan-900 text-cyan-200 border border-cyan-800/70 font-semibold">
+              📱 Show/Hide QR
+            </button>
+            <button id="copyAll5CardBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 font-semibold">
+              📄 Copy All 5 Bios Summary
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="shareLinkField" type="text" readonly class="flex-1 bg-stone-950 border border-stone-700 rounded-lg px-3 py-1.5 text-xs text-stone-300 font-mono" />
+          <button id="copyLinkInlineBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">
+            Copy Link
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <button type="button" data-quickplat="facebook" class="quick-plat-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-200 border border-stone-700">📘 FB Preview</button>
+          <button type="button" data-quickplat="instagram" class="quick-plat-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-200 border border-stone-700">📸 IG Preview</button>
+          <button type="button" data-quickplat="tiktok" class="quick-plat-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-200 border border-stone-700">🎵 TikTok Preview</button>
+          <button type="button" data-quickplat="linkedin" class="quick-plat-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-200 border border-stone-700">💼 LinkedIn Preview</button>
+          <button type="button" data-quickplat="kofi" class="quick-plat-btn text-[11px] px-2.5 py-1 rounded-lg bg-stone-950 hover:bg-stone-800 text-stone-200 border border-stone-700">☕ Ko-fi Preview</button>
+        </div>
+
+        <!-- Collapsible QR Share Panel -->
+        <div id="qrSharePanel" class="hidden pt-2 border-t border-stone-800 flex flex-col sm:flex-row items-center gap-4">
+          <div class="bg-white p-2.5 rounded-xl border border-stone-700 shrink-0">
+            <canvas id="qrCanvas" width="528" height="528" class="block" style="width:176px;height:176px"></canvas>
+          </div>
+          <div class="space-y-1.5 text-xs text-stone-300 flex-1 min-w-0">
+            <div class="font-bold text-cyan-300">📱 Scan or Save Profile QR Code</div>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Encoded directly from your current 5-social share link and active platform preview. Download as PNG to attach to posts, cards, or bio pages.
+            </p>
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="downloadQrBtn" class="text-[11px] px-2.5 py-1 rounded-lg bg-cyan-800 hover:bg-cyan-700 text-white font-semibold">
+                ⬇️ Download QR PNG
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notion-Peg Profile Canvas -->
+      <div id="notionCanvas" class="notion-canvas ui-notion anim-float bg-mode-none shadow-2xl overflow-hidden">
+        <div class="canvas-bg-layer" aria-hidden="true">
+          <div class="canvas-bg-blobs">
+            <div class="bg-blob-a"></div>
+            <div class="bg-blob-b"></div>
+          </div>
+          <div class="canvas-bg-grid"></div>
+        </div>
+
+        <!-- Notion Top Breadcrumb Bar -->
+        <div class="px-5 py-2.5 border-b flex items-center justify-between text-xs" style="border-color: var(--p-border); color: var(--p-muted);">
+          <div class="flex items-center gap-1.5 truncate">
+            <span id="crumbIcon">🍵</span>
+            <span id="crumbName" class="font-medium truncate">Matcha &amp; Code Desk</span>
+            <span>/</span>
+            <span id="crumbPlatform" class="font-semibold" style="color: var(--p-accent);">Facebook Profile</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-2 h-2 rounded-full" style="background: var(--p-red);"></span>
+            <span id="crumbThemeName" class="text-[11px]">Warm Paper • NOTION</span>
+          </div>
+        </div>
+
+        <!-- Notion Cover Banner -->
+        <div id="notionCoverBanner" class="notion-cover h-28 sm:h-36 w-full relative overflow-hidden">
+          <img id="previewCoverImg" alt="Cover photo" class="hidden w-full h-full object-cover" />
+          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold border z-10" style="background: var(--p-card); border-color: var(--p-border); color: var(--p-text);">
+            <span id="coverPlatformBadge">📘 Facebook Mode</span>
+          </div>
+        </div>
+
+        <!-- Profile Header & Notion Properties -->
+        <div class="px-6 sm:px-9 pb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-10 sm:-mt-12">
+            <div class="flex items-end gap-4">
+              <div id="previewAvatarBox" class="anim-avatar w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-4 flex items-center justify-center text-3xl sm:text-4xl shadow-md overflow-hidden shrink-0" style="background: var(--p-card); border-color: var(--p-bg);">
+                🍵
+              </div>
+              <div class="pb-1">
+                <h2 id="prevDisplayName" class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">
+                  Matcha &amp; Code Desk
+                </h2>
+                <p id="prevHandleLine" class="text-xs font-medium mt-0.5" style="color: var(--p-muted);">
+                  @handlevaultofficial • Baguio, Philippines
+                </p>
+              </div>
+            </div>
+
+            <!-- Platform Action Button Preview -->
+            <div id="platformActionGroup" class="flex items-center gap-2"></div>
+          </div>
+
+          <!-- Notion Property Pills Row -->
+          <div id="propertyPillsRow" class="flex flex-wrap gap-2 mt-5 pt-4 border-t" style="border-color: var(--p-border);"></div>
+
+          <!-- Notion Callout Block: Platform-Fitted Bio -->
+          <div class="notion-callout p-4 mt-5 flex items-start gap-3">
+            <span id="calloutPlatformIcon" class="text-lg leading-none mt-0.5">📘</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="calloutTitle" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--p-accent);">
+                  Facebook Bio Preview (101 chars max)
+                </span>
+                <span id="calloutCountTag" class="text-[10px] font-semibold px-2 py-0.5 rounded-full notion-tag">
+                  0 / 101
+                </span>
+              </div>
+              <p id="prevFittedBio" class="text-sm leading-relaxed whitespace-pre-line break-words">
+                A calm matcha mug &amp; desk workspace persona sharing clean web apps, Notion packs &amp; cozy workflows. 🍵✨
+              </p>
+            </div>
+          </div>
+
+          <!-- Platform-Specific Extra Module -->
+          <div id="platformModuleBox" class="mt-5"></div>
+
+          <!-- Notion Modular Links Grid -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--p-muted);">
+                <span class="w-1.5 h-1.5 rounded-full" style="background: var(--p-red);"></span>
+                Featured Links &amp; Notion Cards
+              </h3>
+              <span class="text-[11px]" style="color: var(--p-muted);">Click to preview</span>
+            </div>
+            <div id="previewLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Notion Extended Note / Persona Story Block -->
+          <div class="mt-5 pt-4 border-t text-xs leading-relaxed" style="border-color: var(--p-border); color: var(--p-muted);">
+            <span class="font-bold uppercase tracking-wider mr-1.5" style="color: var(--p-accent);">Persona / Workspace Note:</span>
+            <span id="prevFooterNote">[Cozy Cafe &amp; Study Object] Inanimate object persona for Crisp Suite &amp; HandleVault—turning everyday objects, setups, and brand marks into clean Notion-style profiles.</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="bg-stone-900 border-t border-stone-800 py-3.5 text-center text-xs text-stone-400 no-print mt-auto">
+    <span>Crisp Suite 5-in-1 Notion Profiler Studio (App #7 of 33) • HandleVault Official</span>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "crisp_app7_notion_profiler_v5";
+    const THEME_LIB_KEY = "crisp_app7_saved_themes_v5";
+
+    // ---- Safety helpers: escape user text, normalise URLs, validate themes ----
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const normUrl = u => {
+      const v = String(u || "").trim();
+      if (!v) return "#";
+      if (/^(https?:\/\/|mailto:|tel:|#)/i.test(v)) return v;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return "#";
+      return "https://" + v;
+    };
+    const HEX_RE = /^#[0-9a-f]{3,8}$/i;
+    function sanitizeTheme(t) {
+      const out = {};
+      if (!t || typeof t !== "object") return out;
+      ["bg", "card", "callout", "text", "muted", "border", "accent", "red", "tagBg", "tagText"].forEach(k => {
+        if (typeof t[k] === "string" && HEX_RE.test(t[k].trim())) out[k] = t[k].trim();
+      });
+      if (typeof t.cover === "string" && /^linear-gradient\([#0-9a-zA-Z%,.\s()-]{1,200}\)$/.test(t.cover) && !/url\s*\(/i.test(t.cover)) out.cover = t.cover;
+      if (typeof t.themeName === "string") out.themeName = t.themeName.slice(0, 40);
+      if (["notion", "pixel", "3d", "holographic"].includes(t.uiStyle)) out.uiStyle = t.uiStyle;
+      if (["none", "float", "pulse", "shimmer"].includes(t.animStyle)) out.animStyle = t.animStyle;
+      if (["none", "aurora", "grid"].includes(t.bgAnimStyle)) out.bgAnimStyle = t.bgAnimStyle;
+      const sp = Number(t.animSpeed);
+      if (sp >= 0.5 && sp <= 12) out.animSpeed = sp;
+      if (["sans", "serif", "mono"].includes(t.font)) out.font = t.font;
+      if (typeof t.radius === "string" && /^\d{1,2}px$/.test(t.radius)) out.radius = t.radius;
+      return out;
+    }
+    function fileToScaledDataUrl(file, maxDim, asPng) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const r = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * r)), h = Math.max(1, Math.round(img.naturalHeight * r));
+          const cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          resolve(cv.toDataURL(asPng ? "image/png" : "image/jpeg", 0.85));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+        img.src = url;
+      });
+    }
+
+    const PLATFORMS = {
+      facebook: {
+        name: "Facebook Profile",
+        short: "FB",
+        icon: "📘",
+        limit: 101,
+        hint: "FB Profile & Page (101 chars)",
+        calloutLabel: "Facebook Bio Preview (101 chars max)"
+      },
+      instagram: {
+        name: "Instagram Bio",
+        short: "IG",
+        icon: "📸",
+        limit: 150,
+        hint: "IG Creator & Shop (150 chars)",
+        calloutLabel: "Instagram Bio Preview (150 chars max)"
+      },
+      tiktok: {
+        name: "TikTok Bio",
+        short: "TikTok",
+        icon: "🎵",
+        limit: 80,
+        hint: "TikTok Creator & Seller (80 chars)",
+        calloutLabel: "TikTok Bio Preview (80 chars max)"
+      },
+      linkedin: {
+        name: "LinkedIn Headline",
+        short: "LinkedIn",
+        icon: "💼",
+        limit: 220,
+        hint: "LinkedIn Career & Headline (220 chars)",
+        calloutLabel: "LinkedIn Headline Preview (220 chars max)"
+      },
+      kofi: {
+        name: "Ko-fi & Link Hub",
+        short: "Ko-fi",
+        icon: "☕",
+        limit: 250,
+        hint: "Ko-fi Creator & All-in-One Hub",
+        calloutLabel: "Ko-fi & Link-in-Bio Intro"
+      }
+    };
+
+    const THEME_PRESETS = {
+      handlevault: {
+        themeName: "HandleVault Cute",
+        uiStyle: "notion",
+        animStyle: "float",
+        animSpeed: 3.2,
+        bg: "#FFF0F3",
+        card: "#FFFFFF",
+        callout: "#FFE5EA",
+        text: "#36131B",
+        muted: "#7A3B49",
+        border: "#FFB8C6",
+        accent: "#3F7A10",
+        red: "#D6203F",
+        tagBg: "#E7F8CE",
+        tagText: "#356610",
+        cover: "linear-gradient(120deg, #FFE5EA 0%, #FFF0F3 55%, #E9F8D2 100%)",
+        font: "sans",
+        radius: "18px"
+      },
+      warm: {
+        themeName: "Notion Warm Paper",
+        uiStyle: "notion",
+        animStyle: "float",
+        animSpeed: 3.2,
+        bg: "#fbfbfa",
+        card: "#ffffff",
+        callout: "#f1f1ef",
+        text: "#37352f",
+        muted: "#787774",
+        border: "#e6e5e0",
+        accent: "#4d7c4b",
+        red: "#c84b5a",
+        tagBg: "#eaf2e4",
+        tagText: "#365734",
+        cover: "linear-gradient(120deg, #e7efe2 0%, #f4efe6 60%, #f6e7e9 100%)",
+        font: "sans",
+        radius: "14px"
+      },
+      dark: {
+        themeName: "Notion Dark Workspace",
+        uiStyle: "notion",
+        animStyle: "pulse",
+        animSpeed: 2.8,
+        bg: "#191919",
+        card: "#222222",
+        callout: "#2a2a2a",
+        text: "#ebebeb",
+        muted: "#9b9a97",
+        border: "#363636",
+        accent: "#73a970",
+        red: "#e06c75",
+        tagBg: "#243524",
+        tagText: "#a3d1a0",
+        cover: "linear-gradient(120deg, #243326 0%, #1f2428 65%, #382226 100%)",
+        font: "sans",
+        radius: "12px"
+      },
+      matcha: {
+        themeName: "Matcha Editorial",
+        uiStyle: "3d",
+        animStyle: "float",
+        animSpeed: 3.4,
+        bg: "#f4f7f2",
+        card: "#ffffff",
+        callout: "#e8f0e4",
+        text: "#233025",
+        muted: "#5f7061",
+        border: "#cddcc7",
+        accent: "#3d6b3b",
+        red: "#c84b5a",
+        tagBg: "#dcead6",
+        tagText: "#284b27",
+        cover: "linear-gradient(120deg, #cde0c5 0%, #e9f1e4 65%, #f4dfe2 100%)",
+        font: "serif",
+        radius: "16px"
+      },
+      mono: {
+        themeName: "Mono Minimal Pro",
+        uiStyle: "pixel",
+        animStyle: "none",
+        animSpeed: 3.2,
+        bg: "#ffffff",
+        card: "#fafafa",
+        callout: "#f3f4f6",
+        text: "#111827",
+        muted: "#6b7280",
+        border: "#111827",
+        accent: "#111827",
+        red: "#c84b5a",
+        tagBg: "#f3f4f6",
+        tagText: "#1f2937",
+        cover: "linear-gradient(120deg, #e5e7eb 0%, #f9fafb 70%, #fee2e2 100%)",
+        font: "mono",
+        radius: "0px"
+      }
+    };
+
+    const INANIMATE_PACKS = {
+      matcha_cup: { label: "🍵 Matcha Latte Mug", icon: "🍵", vibe: "Cozy Cafe & Study Object", accent: "#3F7A10", red: "#D6203F", kind: "inanimate" },
+      vintage_cam: { label: "📷 Retro Film Camera", icon: "📷", vibe: "Visual Archive & Creator Gear", accent: "#3f7a68", red: "#D6203F", kind: "inanimate" },
+      desk_lamp: { label: "💡 Minimal Desk Lamp", icon: "💡", vibe: "Late-Night Builder & Focus", accent: "#6b7c37", red: "#D6203F", kind: "inanimate" },
+      botanical_pot: { label: "🪴 Potted Plant & Tag", icon: "🪴", vibe: "Calm Growth & Botanical Shop", accent: "#2d6a4f", red: "#D6203F", kind: "inanimate" },
+      cozy_cat: { label: "🐱 Mascot Cat", icon: "🐱", vibe: "Pet / Mascot Persona", accent: "#3F7A10", red: "#D6203F", kind: "pet" },
+      mini_shop: { label: "🏪 Pocket Shop", icon: "🏪", vibe: "Brand / Mini Shop Persona", accent: "#2d6a4f", red: "#D6203F", kind: "brand" },
+      rainy_window: { label: "🌧️ Study Corner", icon: "🌧️", vibe: "Place / Atmosphere Persona", accent: "#3f7a68", red: "#D6203F", kind: "place" }
+    };
+
+    const DEFAULT_LINKS = [
+      { icon: "☕", title: "Support on Ko-fi", subtitle: "Pay via card or PayPal (no account needed)", url: "ko-fi.com/handlevaultofficial" },
+      { icon: "📄", title: "Crisp Resume & CV Studio", subtitle: "2-page recruiter-ready resume builder", url: "#resume-studio" },
+      { icon: "💼", title: "LinkedIn & Portfolio", subtitle: "Experience, projects & collaborations", url: "#linkedin" },
+      { icon: "🛍️", title: "Featured Digital Templates", subtitle: "Ready-to-use Notion & web tools", url: "#templates" }
+    ];
+
+    let savedThemes = [];
+    let qrVisible = false;
+
+    const state = {
+      activePlatform: "facebook",
+      kofiUrl: "ko-fi.com/handlevaultofficial",
+      kofiRequiresAccount: false,
+      kofiSupportLabel: "Support on Ko-fi",
+      kofiNote: "No Ko-fi account needed for supporters—can pay via card or PayPal.",
+      targetPaymentBuyer: "paypal_stripe",
+      targetPaymentNote: "Target buyers with PayPal, Stripe, or international card—not GCash-only local buyers.",
+
+      kofiUrl: "ko-fi.com/handlevaultofficial",
+      kofiRequiresAccount: false,
+      kofiSupportLabel: "Support on Ko-fi",
+      kofiNote: "No Ko-fi account needed for supporters—can pay via card or PayPal.",
+
+      presetKey: "handlevault",
+      uiStyle: "notion",
+      animStyle: "float",
+      bgAnimStyle: "none",
+      animSpeed: 3.2,
+      personaKind: "inanimate",
+      profileType: "inanimate",
+      inanimateKey: "matcha_cup",
+      theme: { ...THEME_PRESETS.handlevault },
+      icon: "🍵",
+      name: "Matcha & Code Desk",
+      handle: "@handlevaultofficial",
+      role: "Inanimate Object / Brand Persona",
+      location: "Baguio, Philippines",
+      statusTag: "Always On • Object Persona",
+      avatarDataUrl: "",
+      coverDataUrl: "",
+      bio: "A calm matcha mug & desk workspace persona sharing clean web apps, Notion packs & cozy workflows. 🍵✨",
+      extendedAbout: "Inanimate object persona for Crisp Suite & HandleVault—turning everyday objects, setups, and brand marks into clean Notion-style profiles.",
+      links: [
+        { icon: "☕", title: "Support on Ko-fi", subtitle: "Grab Notion Theme Packs & tip jar", url: "ko-fi.com/handlevaultofficial" },
+        { icon: "📄", title: "Crisp Resume & CV Studio", subtitle: "2-page recruiter-ready resume builder", url: "#resume-studio" },
+        { icon: "💼", title: "LinkedIn & Portfolio", subtitle: "Experience, projects & collaborations", url: "#linkedin" },
+        { icon: "🛍️", title: "Featured Digital Templates", subtitle: "Ready-to-use Notion & web tools", url: "#templates" }
+      ]
+    };
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusBar");
+      if (el) el.textContent = msg;
+    }
+
+    function setSaveBadge(statusType, customTimeStr) {
+      const badge = document.getElementById("saveStatusBadge");
+      const dot = document.getElementById("saveStatusDot");
+      const txt = document.getElementById("saveStatusText");
+      if (!badge || !dot || !txt) return;
+
+      if (statusType === "saving") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700/70 font-semibold";
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+        txt.textContent = "Saving edits...";
+      } else if (statusType === "error") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700/70 font-semibold";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        txt.textContent = "Browser storage full/blocked";
+      } else {
+        const nowTime = customTimeStr || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/70 font-semibold";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        txt.textContent = `Saved (${nowTime})`;
+      }
+    }
+
+    let saveBadgeTimer = null;
+    function saveState() {
+      setSaveBadge("saving");
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (saveBadgeTimer) clearTimeout(saveBadgeTimer);
+        saveBadgeTimer = setTimeout(() => {
+          setSaveBadge("saved");
+        }, 140);
+      } catch {
+        setSaveBadge("error");
+        setStatus("⚠️ Puno na ang browser storage. Paliitin ang larawan o i-export ang theme/profile bilang backup.");
+      }
+    }
+
+    function loadSavedThemes() {
+      try {
+        const raw = localStorage.getItem(THEME_LIB_KEY);
+        savedThemes = raw ? JSON.parse(raw) : [];
+      } catch {
+        savedThemes = [];
+      }
+      if (!Array.isArray(savedThemes) || savedThemes.length === 0) {
+        savedThemes = [
+          { ...THEME_PRESETS.warm, themeName: "Notion Warm Paper" },
+          { ...THEME_PRESETS.matcha, themeName: "Matcha 3D Pack" },
+          { ...THEME_PRESETS.dark, uiStyle: "holographic", animStyle: "shimmer", animSpeed: 2.6, themeName: "Holo Glow Pack" }
+        ];
+      }
+    }
+
+    function persistSavedThemes() {
+      try {
+        localStorage.setItem(THEME_LIB_KEY, JSON.stringify(savedThemes));
+      } catch {}
+    }
+
+    function renderSavedThemesDropdown() {
+      const sel = document.getElementById("savedThemeSelect");
+      if (!sel) return;
+      sel.innerHTML = savedThemes
+        .map((th, i) => `<option value="${i}">${esc(th.themeName || `Theme #${i + 1}`)} (${esc((th.uiStyle || "notion").toUpperCase())})</option>`)
+        .join("");
+    }
+
+    function liteCompact(c) {
+      const plat = PLATFORMS[state.activePlatform] || PLATFORMS.facebook;
+      const t = c.t || {};
+      return { x: 1, p: c.p, k: c.k, i: c.i, n: String(c.n || "").slice(0, 40), h: String(c.h || "").slice(0, 30),
+               r: String(c.r || "").slice(0, 40), b: String(c.b || "").slice(0, plat.limit),
+               t: { accent: t.accent, red: t.red, bg: t.bg, card: t.card } };
+    }
+
+    function encodeSharePayload(lite) {
+      const compact = {
+        p: state.activePlatform,
+        k: state.personaKind,
+        i: state.icon,
+        n: state.name,
+        h: state.handle,
+        r: state.role,
+        l: state.location,
+        s: state.statusTag,
+        b: state.bio,
+        e: state.extendedAbout,
+        t: state.theme
+      };
+      try {
+        const jsonStr = JSON.stringify(lite ? liteCompact(compact) : compact);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = "";
+        bytes.forEach(byte => { bin += String.fromCharCode(byte); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      } catch {
+        return "";
+      }
+    }
+
+    function decodeSharePayload(hashStr) {
+      if (!hashStr || !hashStr.includes("profiler=")) return false;
+      const part = hashStr.split("profiler=")[1].split("&")[0];
+      if (!part) return false;
+      try {
+        const norm = part.replace(/-/g, "+").replace(/_/g, "/");
+        const pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
+        const bin = atob(pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder().decode(bytes);
+        const c = JSON.parse(jsonStr);
+        if (c.p && PLATFORMS[c.p]) state.activePlatform = c.p;
+        if (typeof c.k === "string" && ["inanimate", "person", "pet", "brand", "place"].includes(c.k)) { state.personaKind = c.k; state.profileType = c.k; }
+        if (typeof c.i === "string") state.icon = c.i.slice(0, 8);
+        if (typeof c.n === "string") state.name = c.n.slice(0, 60);
+        if (typeof c.h === "string") state.handle = c.h.slice(0, 40);
+        if (typeof c.r === "string") state.role = c.r.slice(0, 80);
+        if (typeof c.l === "string") state.location = c.l.slice(0, 60);
+        if (typeof c.s === "string") state.statusTag = c.s.slice(0, 60);
+        if (typeof c.b === "string") state.bio = c.b.slice(0, 600);
+        if (typeof c.e === "string") state.extendedAbout = c.e.slice(0, 1500);
+        if (c.t && typeof c.t === "object") {
+          state.theme = { ...THEME_PRESETS.handlevault, ...sanitizeTheme(c.t) };
+          if (c.x) { state.location = ""; state.statusTag = ""; state.extendedAbout = ""; }
+          state.uiStyle = state.theme.uiStyle || "notion";
+          state.animStyle = state.theme.animStyle || "float";
+          state.animSpeed = Number(state.theme.animSpeed) || 3.2;
+          state.presetKey = "custom";
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    // ---- Real, scannable QR code (self-contained encoder, works offline) ----
+/* Compact QR Code encoder (byte mode, ECC level L, versions 1-40). Self-contained, works offline. */
+function qrEncode(text) {
+  const data = Array.from(new TextEncoder().encode(text));
+  const ECC = [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
+  const BLK = [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25];
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  let ver = 1;
+  for (; ver <= 40; ver++) { if (4 + (ver < 10 ? 8 : 16) + data.length * 8 <= dataCw(ver) * 8) break; }
+  if (ver > 40) return null;
+  const bits = [];
+  const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(data.length, ver < 10 ? 8 : 16); data.forEach(b => put(b, 8));
+  const cap = dataCw(ver) * 8;
+  put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+  for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  const dcw = [];
+  for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; dcw.push(b); }
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const nb = BLK[ver], bel = ECC[ver], raw = Math.floor(rawMods(ver) / 8);
+  const div = new Array(bel).fill(0); div[bel - 1] = 1;
+  for (let i = 0, root = 1; i < bel; i++) { for (let j = 0; j < bel; j++) { div[j] = mul(div[j], root); if (j + 1 < bel) div[j] ^= div[j + 1]; } root = mul(root, 2); }
+  const rsRem = d => { const r = new Array(bel).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+  const nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), blocks = [];
+  for (let i = 0, k = 0; i < nb; i++) {
+    const dat = dcw.slice(k, k + shortLen - bel + (i < nShort ? 0 : 1)); k += dat.length;
+    const ecc = rsRem(dat); if (i < nShort) dat.push(0); blocks.push(dat.concat(ecc));
+  }
+  const all = [];
+  for (let i = 0; i < blocks[0].length; i++) blocks.forEach((blk, j) => { if (i !== shortLen - bel || j >= nShort) all.push(blk[i]); });
+
+  const size = ver * 4 + 17;
+  const m = Array.from({ length: size }, () => new Array(size).fill(false));
+  const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+  const setF = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+  const bit = (x, i) => ((x >>> i) & 1) !== 0;
+  for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  const na = ver === 1 ? 0 : Math.floor(ver / 7) + 2, pos = [];
+  if (na) { const step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2; pos.push(6); for (let p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p); }
+  for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  }
+  const drawFormat = mask => {
+    const d = (1 << 3) | mask; let r = d;
+    for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    const b = ((d << 10) | r) ^ 0x5412;
+    for (let i = 0; i <= 5; i++) setF(8, i, bit(b, i));
+    setF(8, 7, bit(b, 6)); setF(8, 8, bit(b, 7)); setF(7, 8, bit(b, 8));
+    for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(b, i));
+    for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(b, i));
+    for (let i = 8; i < 15; i++) setF(8, size - 15 + i, bit(b, i));
+    setF(8, size - 8, true);
+  };
+  drawFormat(0);
+  if (ver >= 7) {
+    let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const c = bit(b, i), a = size - 11 + i % 3, d = Math.floor(i / 3); setF(a, d, c); setF(d, a, c); }
+  }
+  let idx = 0;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+      const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+      if (!fn[y][x] && idx < all.length * 8) { m[y][x] = bit(all[idx >>> 3], 7 - (idx & 7)); idx++; }
+    }
+  }
+  const applyMask = mask => {
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      let inv;
+      switch (mask) {
+        case 0: inv = (x + y) % 2 === 0; break;
+        case 1: inv = y % 2 === 0; break;
+        case 2: inv = x % 3 === 0; break;
+        case 3: inv = (x + y) % 3 === 0; break;
+        case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+        case 5: inv = x * y % 2 + x * y % 3 === 0; break;
+        case 6: inv = (x * y % 2 + x * y % 3) % 2 === 0; break;
+        default: inv = ((x + y) % 2 + x * y % 3) % 2 === 0;
+      }
+      if (!fn[y][x] && inv) m[y][x] = !m[y][x];
+    }
+  };
+  const penalty = () => {
+    let p = 0;
+    const lines = [];
+    for (let y = 0; y < size; y++) lines.push(m[y].map(v => (v ? 1 : 0)).join(''));
+    for (let x = 0; x < size; x++) { let s = ''; for (let y = 0; y < size; y++) s += m[y][x] ? 1 : 0; lines.push(s); }
+    for (const s of lines) {
+      const runs = s.match(/(0+|1+)/g) || [];
+      runs.forEach(r => { if (r.length >= 5) p += 3 + (r.length - 5); });
+      const a = s.split('10111010000').length - 1, b = s.split('00001011101').length - 1;
+      p += 40 * (a + b);
+    }
+    for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = m[y][x]; if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) p += 3; }
+    let dark = 0; m.forEach(r => r.forEach(v => { if (v) dark++; }));
+    p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    return p;
+  };
+  let best = 0, bestP = Infinity;
+  for (let k = 0; k < 8; k++) { applyMask(k); drawFormat(k); const p = penalty(); if (p < bestP) { bestP = p; best = k; } applyMask(k); }
+  applyMask(best); drawFormat(best);
+  return { size, version: ver, modules: m };
+}
+
+
+
+    function buildQrText(fullUrl) {
+      const q = qrEncode(fullUrl);
+      if (q && q.version <= 12) return { text: fullUrl, q, lite: false };
+      const base = fullUrl.split("#")[0];
+      const lite = `${base}#profiler=${encodeSharePayload(true)}&platform=${state.activePlatform}`;
+      const ql = qrEncode(lite);
+      return ql ? { text: lite, q: ql, lite: true } : null;
+    }
+
+    function setQrNote(msg, bad) {
+      let note = document.getElementById("qrNote");
+      if (!note) {
+        const btn = document.getElementById("downloadQrBtn");
+        if (!btn || !btn.parentElement) return;
+        note = document.createElement("p");
+        note.id = "qrNote";
+        note.className = "text-[10px] leading-snug";
+        btn.parentElement.insertAdjacentElement("beforebegin", note);
+      }
+      note.textContent = msg;
+      note.style.color = bad ? "#D6203F" : "";
+    }
+
+    function drawQrMatrixToCanvas(fullUrl) {
+      const canvas = document.getElementById("qrCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const pick = buildQrText(fullUrl);
+      if (!pick) {
+        setQrNote("⚠️ Masyadong mahaba ang profile para sa QR. Paikliin ang bio o gamitin ang Copy Share Link.", true);
+        return;
+      }
+      const n = pick.q.size, quiet = 4;
+      const px = Math.max(1, Math.floor(canvas.width / (n + quiet * 2)));
+      const off = Math.floor((canvas.width - px * n) / 2);
+      ctx.fillStyle = "#1C0F13";
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (pick.q.modules[y][x]) ctx.fillRect(off + x * px, off + y * px, px, px);
+      setQrNote(pick.lite
+        ? "ℹ️ Compact link ang nasa QR (pangalan, handle, role, bio at kulay) para madaling i-scan. Buong profile ang nasa Copy Share Link."
+        : "✅ Buong share link ang nasa QR.", false);
+    }
+
+    function updateShareLinkField() {
+      const field = document.getElementById("shareLinkField");
+      if (!field) return;
+      const token = encodeSharePayload();
+      const base = `${window.location.origin && window.location.origin !== "null" ? window.location.origin + window.location.pathname : "https://handlevault.app/profiler-7"}`;
+      const fullUrl = `${base}#profiler=${token}&platform=${state.activePlatform}`;
+      field.value = fullUrl;
+      if (qrVisible) {
+        drawQrMatrixToCanvas(fullUrl);
+      }
+    }
+
+    function ensureKofiLinkInState() {
+      if (!Array.isArray(state.links)) state.links = [...DEFAULT_LINKS];
+      const hasKofi = state.links.some(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
+      if (!hasKofi) {
+        state.links.unshift({
+          icon: "☕",
+          title: state.kofiSupportLabel || "Support on Ko-fi",
+          subtitle: state.kofiRequiresAccount ? "Ko-fi account sign-in noted" : "Pay via card or PayPal (no account needed)",
+          url: state.kofiUrl || "ko-fi.com/handlevaultofficial"
+        });
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+          if (parsed.theme) state.theme = { ...THEME_PRESETS.handlevault, ...parsed.theme, ...sanitizeTheme(parsed.theme) };
+          if (state.kofiUrl === "ko-fi.com/handlevault") state.kofiUrl = "ko-fi.com/handlevaultofficial";
+          if (Array.isArray(state.links)) state.links.forEach(l => { if (l && l.url === "ko-fi.com/handlevault") l.url = "ko-fi.com/handlevaultofficial"; });
+        }
+      } catch {}
+      decodeSharePayload(window.location.hash || "");
+      ensureKofiLinkInState();
+    }
+
+    function fontFamilyCss(fontKey) {
+      if (fontKey === "serif") return "'Lora', Georgia, serif";
+      if (fontKey === "mono") return "'JetBrains Mono', monospace";
+      return "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+    }
+
+    function formatSpeedLabel(sec) {
+      const n = Number(sec) || 3.2;
+      if (n <= 2.0) return `Snappy (${n.toFixed(1)}s)`;
+      if (n >= 4.5) return `Dreamy Slow (${n.toFixed(1)}s)`;
+      return `Normal (${n.toFixed(1)}s)`;
+    }
+
+    function applyThemeVariables() {
+      const t = state.theme;
+      const uiStyle = t.uiStyle || state.uiStyle || "notion";
+      const animStyle = t.animStyle || state.animStyle || "float";
+      const bgAnimStyle = t.bgAnimStyle || state.bgAnimStyle || "none";
+      const animSpeed = Number(t.animSpeed || state.animSpeed || 3.2);
+      const canvas = document.getElementById("notionCanvas");
+      if (canvas) {
+        canvas.classList.remove("ui-notion", "ui-pixel", "ui-3d", "ui-holographic", "anim-none", "anim-float", "anim-pulse", "anim-shimmer", "bg-mode-none", "bg-mode-aurora", "bg-mode-grid");
+        canvas.classList.add(`ui-${uiStyle}`, `anim-${animStyle}`, `bg-mode-${bgAnimStyle}`);
+      }
+      document.querySelectorAll(".uistyle-btn").forEach(btn => {
+        const active = btn.dataset.uistyle === uiStyle;
+        btn.className = active
+          ? "uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-emerald-700 text-white"
+          : "uistyle-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-stone-900 text-stone-300 border border-stone-700";
+      });
+
+      const root = document.documentElement;
+      root.style.setProperty("--p-bg", t.bg);
+      root.style.setProperty("--p-card", t.card);
+      root.style.setProperty("--p-callout", t.callout);
+      root.style.setProperty("--p-text", t.text);
+      root.style.setProperty("--p-muted", t.muted);
+      root.style.setProperty("--p-border", t.border);
+      root.style.setProperty("--p-accent", t.accent);
+      root.style.setProperty("--p-red", t.red);
+      root.style.setProperty("--p-tag-bg", t.tagBg);
+      root.style.setProperty("--p-tag-text", t.tagText);
+      root.style.setProperty("--p-cover", t.cover);
+      root.style.setProperty("--p-radius", t.radius);
+      root.style.setProperty("--p-font", fontFamilyCss(t.font));
+      root.style.setProperty("--p-anim-dur", `${animSpeed.toFixed(1)}s`);
+
+      const speedLbl = document.getElementById("animSpeedLabel");
+      if (speedLbl) speedLbl.textContent = formatSpeedLabel(animSpeed);
+      if (typeof updateContrastNote === "function") updateContrastNote();
+    }
+
+    function renderLinksEditor() {
+      const container = document.getElementById("linksEditorList");
+      container.innerHTML = "";
+      state.links.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-1.5";
+        row.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-idx="${idx}" data-field="icon" value="${esc(item.icon || "🔗")}" maxlength="4" class="link-input w-11 bg-stone-900 border border-stone-700 rounded px-2 py-1 text-xs text-center text-stone-100" />
+            <input type="text" data-idx="${idx}" data-field="title" value="${esc(item.title || "")}" placeholder="Card Title" class="link-input flex-1 bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-xs text-stone-100" />
+            <button type="button" data-del="${idx}" class="del-link-btn text-xs text-rose-400 hover:text-rose-300 px-1.5 font-bold" title="Remove">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-idx="${idx}" data-field="subtitle" value="${esc(item.subtitle || "")}" placeholder="Short subtitle" class="link-input bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-[11px] text-stone-300" />
+            <input type="text" data-idx="${idx}" data-field="url" value="${esc(item.url || "")}" placeholder="https://..." class="link-input bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-[11px] text-stone-300" />
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll(".link-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          if (state.links[i]) {
+            state.links[i][f] = e.target.value;
+            saveState();
+            renderPreviewOnly();
+          }
+        });
+      });
+
+      container.querySelectorAll(".del-link-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const i = Number(e.target.dataset.del);
+          state.links.splice(i, 1);
+          saveState();
+          renderLinksEditor();
+          renderPreviewOnly();
+        });
+      });
+    }
+
+    function renderPlatformModule(platKey) {
+      const box = document.getElementById("platformModuleBox");
+      if (platKey === "facebook") {
+        box.innerHTML = `
+          <div class="notion-card p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--p-accent);">📘 Facebook Intro &amp; Page Details</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div><span style="color: var(--p-muted);">Profile Type:</span> <strong>${esc((state.personaKind || "inanimate").toUpperCase())}</strong></div>
+              <div><span style="color: var(--p-muted);">Category:</span> <strong>${esc(state.role || "Digital Creator")}</strong></div>
+              <div><span style="color: var(--p-muted);">Based in:</span> <strong>${esc(state.location || "Philippines")}</strong></div>
+              <div><span style="color: var(--p-muted);">Status:</span> <strong>${esc(state.statusTag || "Active")}</strong></div>
+            </div>
+          </div>
+        `;
+      } else if (platKey === "instagram") {
+        const highlights = ["About", "Apps", "Themes", "Reviews", "Ko-fi"];
+        box.innerHTML = `
+          <div class="notion-card p-4">
+            <div class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--p-accent);">📸 Instagram Story Highlights Preview</div>
+            <div class="flex items-center gap-3 overflow-x-auto pb-1">
+              ${highlights.map(h => `
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <div class="w-11 h-11 rounded-full border-2 flex items-center justify-center text-xs font-bold" style="border-color: var(--p-accent); background: var(--p-callout);">
+                    ${esc(h.slice(0, 2).toUpperCase())}
+                  </div>
+                  <span class="text-[10px]" style="color: var(--p-muted);">${esc(h)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (platKey === "tiktok") {
+        box.innerHTML = `
+          <div class="notion-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--p-accent);">🎵 TikTok Creator &amp; Showcase Strip</div>
+              <p class="text-xs mt-1" style="color: var(--p-muted);">Short-form hook bio (80 chars) + direct showcase link for digital products &amp; apps.</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1.5 rounded-lg notion-tag">🛍️ Showcase Ready</span>
+          </div>
+        `;
+      } else if (platKey === "linkedin") {
+        box.innerHTML = `
+          <div class="notion-card p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--p-accent);">💼 LinkedIn About / Summary</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full notion-tag">#OpenToWork / Collab</span>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--p-text);">${esc(state.extendedAbout || state.bio)}</p>
+          </div>
+        `;
+      } else {
+        const acctNote = state.kofiRequiresAccount
+          ? "Supporters may be prompted to sign in to a Ko-fi account."
+          : "Supporters can pay directly via card or PayPal without creating a Ko-fi account.";
+        box.innerHTML = `
+          <div class="notion-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--p-accent);">☕ Ko-fi Creator &amp; Theme Shop Spotlight</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background: var(--p-red);">${esc(state.kofiSupportLabel || "Support & Shop")}</span>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--p-text);">${esc(state.extendedAbout || state.bio)}</p>
+            <div class="pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="border-color: var(--p-border);">
+              <span style="color: var(--p-muted);">💳 <strong>Card Checkout:</strong> ${acctNote}</span>
+              <a href="${esc(normUrl(state.kofiUrl))}" target="_blank" rel="noopener noreferrer" class="font-semibold underline truncate" style="color: var(--p-accent);">${esc(state.kofiUrl || "ko-fi.com/handlevaultofficial")}</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderPreviewOnly() {
+      applyThemeVariables();
+      const plat = PLATFORMS[state.activePlatform] || PLATFORMS.facebook;
+      const uiStyle = (state.theme.uiStyle || state.uiStyle || "notion").toUpperCase();
+
+      document.querySelectorAll(".plat-tab").forEach(btn => {
+        const active = btn.dataset.platform === state.activePlatform;
+        btn.className = active
+          ? "plat-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-700 text-white transition"
+          : "plat-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition";
+      });
+
+      document.getElementById("platformHintBadge").textContent = plat.hint;
+      document.getElementById("activeThemeLabel").textContent = `${esc(state.theme.themeName || "Custom")} • ${uiStyle}`;
+      document.getElementById("crumbIcon").textContent = state.icon || "🍵";
+      document.getElementById("crumbName").textContent = state.name || "Untitled Profile";
+      document.getElementById("crumbPlatform").textContent = plat.name;
+      document.getElementById("crumbThemeName").textContent = `${esc(state.theme.themeName || "Custom")} • ${uiStyle}`;
+      document.getElementById("coverPlatformBadge").textContent = `${plat.icon} ${plat.name} • ${uiStyle}`;
+
+      const avatarBox = document.getElementById("previewAvatarBox");
+      if (state.avatarDataUrl) {
+        avatarBox.innerHTML = `<img src="${esc(state.avatarDataUrl)}" alt="Profile avatar" class="w-full h-full object-cover" />`;
+      } else {
+        avatarBox.textContent = state.icon || "🍵";
+      }
+
+      const coverImg = document.getElementById("previewCoverImg");
+      if (coverImg) {
+        if (state.coverDataUrl) {
+          coverImg.src = state.coverDataUrl;
+          coverImg.classList.remove("hidden");
+        } else {
+          coverImg.removeAttribute("src");
+          coverImg.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("prevDisplayName").textContent = state.name || "Your Display Name";
+      document.getElementById("prevHandleLine").textContent = `${esc(state.handle || "@handle")} • ${esc(state.location || "Philippines")}`;
+
+      const actionBox = document.getElementById("platformActionGroup");
+      if (state.activePlatform === "kofi") {
+        actionBox.innerHTML = `
+          <a href="${esc(normUrl(state.kofiUrl))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm inline-block" style="background: var(--p-red);">☕ ${esc(state.kofiSupportLabel || "Support on Ko-fi")}</a>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border" style="background: var(--p-card); border-color: var(--p-border);">Card / PayPal</span>
+        `;
+      } else if (state.activePlatform === "linkedin") {
+        actionBox.innerHTML = `
+          <span class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm" style="background: var(--p-accent);">Connect</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border" style="background: var(--p-card); border-color: var(--p-border);">Portfolio</span>
+        `;
+      } else {
+        actionBox.innerHTML = `
+          <span class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm" style="background: var(--p-accent);">Follow</span>
+          <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border" style="background: var(--p-card); border-color: var(--p-border);">Message</span>
+        `;
+      }
+
+      const pills = [
+        state.personaKind ? `🧩 Type: ${state.personaKind}` : null,
+        state.role ? `🏷️ ${state.role}` : null,
+        state.statusTag ? `🟢 ${state.statusTag}` : null,
+        state.location ? `📍 ${state.location}` : null
+      ].filter(Boolean);
+      document.getElementById("propertyPillsRow").innerHTML = pills
+        .map(p => `<span class="text-xs font-medium px-2.5 py-1 rounded-md notion-tag">${esc(p)}</span>`)
+        .join("");
+
+      const rawBio = state.bio || "";
+      const len = rawBio.length;
+      const over = len > plat.limit;
+      const counterText = `${plat.short}: ${len} / ${plat.limit}`;
+
+      const topBadge = document.getElementById("charCounterBadge");
+      topBadge.textContent = counterText;
+      topBadge.className = over
+        ? "text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800"
+        : "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800";
+
+      document.getElementById("calloutPlatformIcon").textContent = plat.icon;
+      document.getElementById("calloutTitle").textContent = plat.calloutLabel;
+      const calloutTag = document.getElementById("calloutCountTag");
+      calloutTag.textContent = over ? `${len}/${plat.limit} (Over limit)` : `${len}/${plat.limit} chars`;
+
+      document.getElementById("prevFittedBio").textContent = rawBio || "Add your bio on the left panel to preview how it fits each platform.";
+      const footerNoteEl = document.getElementById("prevFooterNote");
+      if (footerNoteEl) {
+        const pack = INANIMATE_PACKS[state.inanimateKey];
+        const objInfo = pack ? `[${pack.vibe}] ` : "";
+        footerNoteEl.textContent = objInfo + (state.extendedAbout || "Clean Notion-style profile & link workspace.");
+      }
+
+      renderPlatformModule(state.activePlatform);
+
+      const grid = document.getElementById("previewLinksGrid");
+      grid.innerHTML = state.links.map(lk => `
+        <a href="${esc(normUrl(lk.url))}" target="_blank" rel="noopener noreferrer" class="notion-card p-3.5 flex items-start gap-3 hover:opacity-90 transition">
+          <span class="w-9 h-9 rounded-lg flex items-center justify-center text-base shrink-0" style="background: var(--p-callout); border: 1px solid var(--p-border);">
+            ${esc(lk.icon || "🔗")}
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold truncate">${esc(lk.title || "Untitled Link")}</div>
+            <div class="text-[11px] truncate mt-0.5" style="color: var(--p-muted);">${esc(lk.subtitle || lk.url || "Click to visit")}</div>
+          </div>
+        </a>
+      `).join("");
+
+      updateShareLinkField();
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("themePackName").value = state.theme.themeName || "";
+      document.getElementById("pickBg").value = state.theme.bg;
+      document.getElementById("pickCard").value = state.theme.card;
+      document.getElementById("pickAccent").value = state.theme.accent;
+      document.getElementById("pickRed").value = state.theme.red;
+      document.getElementById("pickFont").value = state.theme.font || "sans";
+      document.getElementById("pickAnim").value = state.theme.animStyle || state.animStyle || "float";
+      const bgSel = document.getElementById("pickBgAnim");
+      if (bgSel) bgSel.value = state.theme.bgAnimStyle || state.bgAnimStyle || "none";
+      const spd = Number(state.theme.animSpeed || state.animSpeed || 3.2);
+      document.getElementById("pickAnimSpeed").value = spd;
+      document.getElementById("animSpeedLabel").textContent = formatSpeedLabel(spd);
+
+      document.getElementById("personaKindSelect").value = state.personaKind || state.profileType || "inanimate";
+      document.getElementById("inanimateSelect").value = state.inanimateKey || "matcha_cup";
+      document.getElementById("inIcon").value = state.icon;
+      document.getElementById("inName").value = state.name;
+      document.getElementById("inHandle").value = state.handle;
+      document.getElementById("inRole").value = state.role;
+      document.getElementById("inLocation").value = state.location;
+      document.getElementById("inStatusTag").value = state.statusTag;
+      document.getElementById("inBio").value = state.bio;
+      document.getElementById("inExtendedAbout").value = state.extendedAbout;
+      document.getElementById("inKofiUrl").value = state.kofiUrl || "ko-fi.com/handlevaultofficial";
+      document.getElementById("inKofiLabel").value = state.kofiSupportLabel || "Support on Ko-fi";
+      document.getElementById("inKofiRequiresAccount").checked = Boolean(state.kofiRequiresAccount);
+            document.getElementById("inKofiUrl").value = state.kofiUrl || "ko-fi.com/handlevaultofficial";
+      document.getElementById("inKofiLabel").value = state.kofiSupportLabel || "Support on Ko-fi";
+      document.getElementById("inKofiRequiresAccount").checked = Boolean(state.kofiRequiresAccount);
+
+      const inBtn = document.getElementById("modeInanimateBtn");
+      const huBtn = document.getElementById("modeHumanBtn");
+      if ((state.personaKind || state.profileType) === "person") {
+        huBtn.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-700 text-white";
+        inBtn.className = "text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700";
+      } else {
+        inBtn.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-700 text-white";
+        huBtn.className = "text-[10px] font-semibold px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700";
+      }
+
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        const isSelected = b.dataset.preset === state.presetKey;
+        b.className = isSelected
+          ? "preset-btn text-left p-2.5 rounded-xl border border-emerald-500 bg-stone-950 hover:bg-stone-800 transition"
+          : "preset-btn text-left p-2.5 rounded-xl border border-stone-700 bg-stone-950 hover:bg-stone-800 transition";
+      });
+    }
+
+    function toggleQrPanel() {
+      qrVisible = !qrVisible;
+      const panel = document.getElementById("qrSharePanel");
+      if (panel) {
+        panel.classList.toggle("hidden", !qrVisible);
+      }
+      if (qrVisible) {
+        updateShareLinkField();
+        setStatus("📱 QR Code share panel opened.");
+      } else {
+        setStatus("📱 QR Code share panel hidden.");
+      }
+    }
+
+    document.getElementById("toggleQrBtn").addEventListener("click", toggleQrPanel);
+    document.getElementById("toggleQrInlineBtn").addEventListener("click", toggleQrPanel);
+
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
+      updateShareLinkField();
+      const canvas = document.getElementById("qrCanvas");
+      if (!canvas) return;
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      const slug = (state.name || "profile_qr").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      a.download = `${slug}_${state.activePlatform}_qr.png`;
+      a.click();
+      setStatus("⬇️ Downloaded QR Code PNG!");
+    });
+
+    // Platform & Quick Launchers
+    document.querySelectorAll(".plat-tab, .quick-plat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.platform || btn.dataset.quickplat;
+        if (target && PLATFORMS[target]) {
+          state.activePlatform = target;
+          saveState();
+          renderPreviewOnly();
+          setStatus(`👁️ Previewing ${PLATFORMS[target].name} (${PLATFORMS[target].limit} chars).`);
+        }
+      });
+    });
+
+    document.querySelectorAll(".uistyle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.uistyle;
+        state.uiStyle = chosen;
+        state.theme.uiStyle = chosen;
+        if (chosen === "pixel") {
+          state.theme.radius = "0px";
+          state.theme.font = "mono";
+        } else if (chosen === "3d") {
+          state.theme.radius = "18px";
+        } else if (chosen === "holographic") {
+          state.theme.radius = "16px";
+          state.theme.animStyle = "shimmer";
+          state.animStyle = "shimmer";
+        } else {
+          state.theme.radius = "14px";
+        }
+        saveState();
+        syncInputsFromState();
+        renderPreviewOnly();
+        setStatus(`✨ UI surface style set to ${chosen.toUpperCase()}!`);
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        if (THEME_PRESETS[key]) {
+          state.presetKey = key;
+          state.theme = { ...THEME_PRESETS[key] };
+          state.uiStyle = state.theme.uiStyle || "notion";
+          state.animStyle = state.theme.animStyle || "float";
+          state.animSpeed = Number(state.theme.animSpeed) || 3.2;
+          saveState();
+          syncInputsFromState();
+          renderPreviewOnly();
+          setStatus(`🎨 Applied "${state.theme.themeName}" theme!`);
+        }
+      });
+    });
+
+    document.getElementById("saveThemeToLibraryBtn").addEventListener("click", () => {
+      const copyTheme = {
+        ...state.theme,
+        themeName: state.theme.themeName || `Theme Pack ${savedThemes.length + 1}`,
+        uiStyle: state.theme.uiStyle || state.uiStyle || "notion",
+        animStyle: state.theme.animStyle || state.animStyle || "float",
+        animSpeed: Number(state.theme.animSpeed || state.animSpeed || 3.2)
+      };
+      savedThemes.unshift(copyTheme);
+      persistSavedThemes();
+      renderSavedThemesDropdown();
+      setStatus(`💾 Saved "${copyTheme.themeName}" into Theme Packs list!`);
+    });
+
+    document.getElementById("applySavedThemeBtn").addEventListener("click", () => {
+      const idx = Number(document.getElementById("savedThemeSelect").value);
+      const chosen = savedThemes[idx];
+      if (!chosen) return;
+      state.theme = { ...THEME_PRESETS.warm, ...chosen };
+      state.uiStyle = state.theme.uiStyle || "notion";
+      state.animStyle = state.theme.animStyle || "float";
+      state.animSpeed = Number(state.theme.animSpeed) || 3.2;
+      state.presetKey = "custom";
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus(`🎨 Applied saved theme "${state.theme.themeName}"!`);
+    });
+
+    document.getElementById("themePackName").addEventListener("input", e => {
+      state.theme.themeName = e.target.value || "Custom Theme";
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickBg").addEventListener("input", e => {
+      state.theme.bg = e.target.value;
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickCard").addEventListener("input", e => {
+      state.theme.card = e.target.value;
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickAccent").addEventListener("input", e => {
+      state.theme.accent = e.target.value;
+      state.theme.tagText = e.target.value;
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickRed").addEventListener("input", e => {
+      state.theme.red = e.target.value;
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickFont").addEventListener("change", e => {
+      state.theme.font = e.target.value;
+      state.presetKey = "custom";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("pickAnim").addEventListener("change", e => {
+      state.animStyle = e.target.value;
+      state.theme.animStyle = e.target.value;
+      saveState();
+      renderPreviewOnly();
+      setStatus(`🎞️ Profile motion set to: ${e.target.value}`);
+    });
+
+    document.getElementById("pickBgAnim").addEventListener("change", e => {
+      state.bgAnimStyle = e.target.value;
+      state.theme.bgAnimStyle = e.target.value;
+      saveState();
+      renderPreviewOnly();
+      setStatus(`✨ Animated background set to: ${e.target.value}`);
+    });
+    document.getElementById("pickAnimSpeed").addEventListener("input", e => {
+      const spd = Number(e.target.value) || 3.2;
+      state.animSpeed = spd;
+      state.theme.animSpeed = spd;
+      saveState();
+      applyThemeVariables();
+      setStatus(`⚡ Animation speed set to ${formatSpeedLabel(spd)}`);
+    });
+
+    document.getElementById("modeInanimateBtn").addEventListener("click", () => {
+      state.personaKind = "inanimate";
+      state.profileType = "inanimate";
+      const pack = INANIMATE_PACKS[state.inanimateKey] || INANIMATE_PACKS.matcha_cup;
+      if (!state.avatarDataUrl) state.icon = pack.icon;
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus("🪴 Inanimate / Object mode active.");
+    });
+
+    document.getElementById("modeHumanBtn").addEventListener("click", () => {
+      state.personaKind = "person";
+      state.profileType = "person";
+      if (!state.avatarDataUrl) state.icon = "🧑";
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus("🧑 Person / Creator mode active.");
+    });
+
+    document.getElementById("personaKindSelect").addEventListener("change", e => {
+      state.personaKind = e.target.value;
+      state.profileType = e.target.value;
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus(`🧩 Profile type set to: ${e.target.value}`);
+    });
+
+    document.getElementById("inanimateSelect").addEventListener("change", e => {
+      state.inanimateKey = e.target.value;
+      const pack = INANIMATE_PACKS[state.inanimateKey];
+      if (pack) {
+        if (!state.avatarDataUrl) state.icon = pack.icon;
+        state.personaKind = pack.kind;
+        state.profileType = pack.kind;
+        state.theme.accent = pack.accent;
+        state.theme.red = pack.red;
+        state.presetKey = "custom";
+      }
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus(`✨ Applied persona: ${pack ? pack.label : state.inanimateKey}`);
+    });
+
+    const textBindings = [
+      ["inIcon", "icon"],
+      ["inName", "name"],
+      ["inHandle", "handle"],
+      ["inRole", "role"],
+      ["inLocation", "location"],
+      ["inStatusTag", "statusTag"],
+      ["inBio", "bio"],
+      ["inExtendedAbout", "extendedAbout"]
+    ];
+    textBindings.forEach(([elId, key]) => {
+      document.getElementById(elId).addEventListener("input", e => {
+        state[key] = e.target.value;
+        saveState();
+        renderPreviewOnly();
+      });
+    });
+
+    document.getElementById("avatarUpload").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      fileToScaledDataUrl(file, 320, file.type === "image/png").then(url => {
+        state.avatarDataUrl = url;
+        saveState();
+        renderPreviewOnly();
+        setStatus("🖼️ Avatar uploaded (auto-resized para hindi mapuno ang browser storage).");
+      }).catch(() => setStatus("⚠️ Hindi mabasa ang larawan. Subukan ang JPG o PNG."));
+    });
+
+    document.getElementById("clearAvatarBtn").addEventListener("click", () => {
+      state.avatarDataUrl = "";
+      document.getElementById("avatarUpload").value = "";
+      saveState();
+      renderPreviewOnly();
+      setStatus("🗑️ Avatar cleared.");
+    });
+
+    document.getElementById("coverUpload").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      fileToScaledDataUrl(file, 1200, false).then(url => {
+        state.coverDataUrl = url;
+        saveState();
+        renderPreviewOnly();
+        setStatus("🖼️ Cover photo uploaded (auto-resized).");
+      }).catch(() => setStatus("⚠️ Hindi mabasa ang larawan. Subukan ang JPG o PNG."));
+    });
+
+    document.getElementById("clearCoverBtn").addEventListener("click", () => {
+      state.coverDataUrl = "";
+      document.getElementById("coverUpload").value = "";
+      saveState();
+      renderPreviewOnly();
+      setStatus("🗑️ Cover photo cleared.");
+    });
+
+    document.getElementById("trimForPlatformBtn").addEventListener("click", () => {
+      const plat = PLATFORMS[state.activePlatform] || PLATFORMS.facebook;
+      if (state.bio.length <= plat.limit) {
+        setStatus(`✓ Bio already fits within ${plat.name} (${plat.limit} chars).`);
+        return;
+      }
+      state.bio = state.bio.slice(0, plat.limit - 1).trimEnd() + "…";
+      document.getElementById("inBio").value = state.bio;
+      saveState();
+      renderPreviewOnly();
+      setStatus(`✂️ Trimmed bio to fit ${plat.name} (${plat.limit} chars).`);
+    });
+
+    document.getElementById("insertTemplateBtn").addEventListener("click", () => {
+      const templates = {
+        facebook: "Matcha & Code Desk 🍵 Sharing clean apps, Notion theme packs & cozy workflows. Check links below! ✨",
+        instagram: "🍵 Desk & object persona for Crisp Suite\n✨ Notion, Pixel, 3D & Holo theme packs\n👇 Explore tools & Ko-fi below",
+        tiktok: "Cozy desk & object persona 🍵✨ Theme packs & apps in bio! 👇",
+        linkedin: "Creative Product & Workspace Persona | Exploring multi-type digital profiles, Notion-style hubs & theme systems.",
+        kofi: "Welcome to my Notion workspace hub! ☕ Grab UI & Theme Packs or support my 33-app build."
+      };
+      state.bio = templates[state.activePlatform] || templates.facebook;
+      document.getElementById("inBio").value = state.bio;
+      saveState();
+      renderPreviewOnly();
+      setStatus(`✨ Inserted template for ${PLATFORMS[state.activePlatform].name}!`);
+    });
+
+    document.getElementById("inKofiUrl").addEventListener("input", e => {
+      state.kofiUrl = e.target.value;
+      const firstKofi = state.links.find(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
+      if (firstKofi) firstKofi.url = state.kofiUrl;
+      saveState();
+      renderLinksEditor();
+      renderPreviewOnly();
+    });
+    document.getElementById("inKofiLabel").addEventListener("input", e => {
+      state.kofiSupportLabel = e.target.value || "Support on Ko-fi";
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("inKofiRequiresAccount").addEventListener("change", e => {
+      state.kofiRequiresAccount = Boolean(e.target.checked);
+      saveState();
+      renderPreviewOnly();
+    });
+    document.getElementById("applyKofiPresetBtn").addEventListener("click", () => {
+      const urlVal = state.kofiUrl || "ko-fi.com/handlevaultofficial";
+      const lblVal = state.kofiSupportLabel || "Support on Ko-fi";
+      const existingIdx = state.links.findIndex(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
+      const kofiCard = {
+        icon: "☕",
+        title: lblVal,
+        subtitle: state.kofiRequiresAccount ? "Ko-fi account sign-in noted" : "Pay via card or PayPal (no account needed)",
+        url: urlVal
+      };
+      if (existingIdx >= 0) {
+        state.links[existingIdx] = kofiCard;
+      } else {
+        state.links.unshift(kofiCard);
+      }
+      state.activePlatform = "kofi";
+      saveState();
+      renderLinksEditor();
+      renderPreviewOnly();
+      setStatus("☕ Synced Ko-fi link card & switched to Ko-fi preview!");
+    });
+
+    document.getElementById("addLinkBtn").addEventListener("click", () => {
+      state.links.push({ icon: "🔗", title: "New Resource Link", subtitle: "Short description here", url: "https://" });
+      saveState();
+      renderLinksEditor();
+      renderPreviewOnly();
+    });
+
+    async function copyTextSafe(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus(okMsg);
+      } catch {
+        setStatus("⚠️ Clipboard blocked—copy directly from the text field.");
+      }
+    }
+
+    document.getElementById("copyBioBtn").addEventListener("click", () => {
+      copyTextSafe(state.bio, `📋 Copied bio for ${PLATFORMS[state.activePlatform].name}!`);
+    });
+
+    document.getElementById("copyShareLinkBtn").addEventListener("click", () => {
+      updateShareLinkField();
+      const linkVal = document.getElementById("shareLinkField").value;
+      copyTextSafe(linkVal, "🔗 Copied 5-Social shareable profile link!");
+    });
+
+    document.getElementById("copyLinkInlineBtn").addEventListener("click", () => {
+      updateShareLinkField();
+      const linkVal = document.getElementById("shareLinkField").value;
+      copyTextSafe(linkVal, "🔗 Copied shareable profile link!");
+    });
+
+    document.getElementById("copyAll5CardBtn").addEventListener("click", () => {
+      const lines = Object.entries(PLATFORMS).map(([k, p]) => {
+        const fitted = state.bio.length > p.limit ? state.bio.slice(0, p.limit - 1).trimEnd() + "…" : state.bio;
+        return `${p.icon} ${p.name} (${p.limit}): ${fitted}`;
+      });
+      copyTextSafe(lines.join("\n\n"), "📄 Copied fitted bio versions for all 5 platforms!");
+    });
+
+    document.getElementById("exportThemeBtn").addEventListener("click", () => {
+      const themePayload = {
+        packType: "crisp_notion_theme_v5",
+        exportedAt: new Date().toISOString().slice(0, 10),
+        theme: {
+          ...state.theme,
+          uiStyle: state.theme.uiStyle || state.uiStyle || "notion",
+          animStyle: state.theme.animStyle || state.animStyle || "float",
+          animSpeed: Number(state.theme.animSpeed || state.animSpeed || 3.2)
+        }
+      };
+      const blob = new Blob([JSON.stringify(themePayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const slug = (state.theme.themeName || "notion_theme").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      a.download = `${slug}_${themePayload.theme.uiStyle}_pack.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`🎨 Exported Theme Pack "${state.theme.themeName}"!`);
+    });
+
+    document.getElementById("importThemeTrigger").addEventListener("click", () => {
+      document.getElementById("themeFileInput").click();
+    });
+
+    function applyParsedThemeData(rawText) {
+      const cleaned = String(rawText || "").replace(/^﻿/, "").trim();
+      const parsed = JSON.parse(cleaned);
+      const incomingTheme = parsed.theme || (parsed.bg && parsed.accent ? parsed : null);
+      if (!incomingTheme) {
+        setStatus("⚠️ Na-parse ang JSON, pero walang theme/color fields. Na-apply pa rin ang light preview.");
+        return false;
+      }
+      const merged = { ...THEME_PRESETS.handlevault, ...sanitizeTheme(incomingTheme) };
+      state.theme = merged;
+      state.uiStyle = merged.uiStyle || "notion";
+      state.animStyle = merged.animStyle || "float";
+      state.animSpeed = Number(merged.animSpeed) || 3.2;
+      state.presetKey = "custom";
+      savedThemes.unshift(merged);
+      persistSavedThemes();
+      renderSavedThemesDropdown();
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus(`📥 Na-import at na-apply na ang Theme Pack: "${merged.themeName || "Imported Theme"}"!`);
+      return true;
+    }
+
+    document.getElementById("themeFileInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyParsedThemeData(reader.result);
+        } catch {
+          setStatus("⚠️ Hindi mabasa ang napiling file bilang JSON—i-check na `.json` ito o gamitin ang '🍓🍵 Apply Red + Matcha + Font' nang hindi nag-i-import.");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      if (window.location.hash && window.location.hash.includes("profiler=")) {
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch {}
+      }
+      state.activePlatform = "facebook";
+      state.kofiUrl = "ko-fi.com/handlevaultofficial";
+      state.kofiRequiresAccount = false;
+      state.kofiSupportLabel = "Support on Ko-fi";
+      state.presetKey = "handlevault";
+      state.uiStyle = "notion";
+      state.animStyle = "float";
+      state.bgAnimStyle = "none";
+      state.animSpeed = 3.2;
+      state.personaKind = "inanimate";
+      state.profileType = "inanimate";
+      state.inanimateKey = "matcha_cup";
+      state.theme = { ...THEME_PRESETS.handlevault };
+      state.icon = "🍵";
+      state.name = "Matcha & Code Desk";
+      state.handle = "@handlevaultofficial";
+      state.role = "Inanimate Object / Brand Persona";
+      state.location = "Baguio, Philippines";
+      state.statusTag = "Always On • Object Persona";
+      state.avatarDataUrl = "";
+      state.bio = "A calm matcha mug & desk workspace persona sharing clean web apps, Notion packs & cozy workflows. 🍵✨";
+      state.extendedAbout = "Inanimate object persona for Crisp Suite & HandleVault—turning everyday objects, setups, and brand marks into clean Notion-style profiles.";
+      state.links = [...DEFAULT_LINKS];
+      saveState();
+      syncInputsFromState();
+      renderLinksEditor();
+      renderPreviewOnly();
+      setStatus("↺ Reset to default values and saved to browser.");
+    });
+
+    loadSavedThemes();
+    renderSavedThemesDropdown();
+    loadState();
+    syncInputsFromState();
+    renderLinksEditor();
+    renderPreviewOnly();
+    let studioLightMode = localStorage.getItem("crisp_app7_light_mode") !== "0";
+    function applyStudioLightMode() {
+      document.body.classList.toggle("studio-light", studioLightMode);
+      if (typeof updateContrastNote === "function") updateContrastNote();
+      const btn = document.getElementById("toggleStudioLightBtn");
+      if (!btn) return;
+      if (studioLightMode) {
+        btn.textContent = "🌙 Dark Studio";
+        btn.className = "bg-stone-800 hover:bg-stone-700 text-white border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow transition";
+      } else {
+        btn.textContent = "☀️ White / Light Mode";
+        btn.className = "bg-amber-200 hover:bg-amber-100 text-stone-900 border border-amber-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow transition";
+      }
+    }
+    applyStudioLightMode();
+
+    document.getElementById("toggleStudioLightBtn").addEventListener("click", () => {
+      studioLightMode = !studioLightMode;
+      try { localStorage.setItem("crisp_app7_light_mode", studioLightMode ? "1" : "0"); } catch {}
+      applyStudioLightMode();
+      setStatus(studioLightMode
+        ? "☀️ White / Light Studio mode active — malinaw at madaling basahin!"
+        : "🌙 Dark Studio mode active.");
+    });
+
+    document.getElementById("applyRedMatchaPackBtn").addEventListener("click", () => {
+      const chosenFont = document.getElementById("pickFont").value || "serif";
+      const chosenAnim = document.getElementById("pickAnim").value || "float";
+      const chosenSpeed = Number(document.getElementById("pickAnimSpeed").value) || 3.2;
+      const customName = (document.getElementById("themePackName").value || "").trim() || "Red + Matcha Green Pack";
+
+      state.presetKey = "custom";
+      state.uiStyle = "notion";
+      state.animStyle = chosenAnim;
+      state.animSpeed = chosenSpeed;
+      state.theme = {
+        ...state.theme,
+        themeName: customName,
+        uiStyle: "notion",
+        animStyle: chosenAnim,
+        animSpeed: chosenSpeed,
+        bg: "#FFF7F8",
+        card: "#FFFFFF",
+        callout: "#FFE5EA",
+        text: "#36131B",
+        muted: "#7A3B49",
+        border: "#FFB8C6",
+        accent: "#3F7A10",
+        red: "#D6203F",
+        tagBg: "#E7F8CE",
+        tagText: "#356610",
+        cover: "linear-gradient(120deg, #E7F8CE 0%, #FFF0F3 55%, #FFD3DC 100%)",
+        font: chosenFont,
+        radius: "14px"
+      };
+
+      studioLightMode = true;
+      try { localStorage.setItem("crisp_app7_light_mode", "1"); } catch {}
+      applyStudioLightMode();
+      saveState();
+      syncInputsFromState();
+      renderPreviewOnly();
+      setStatus(`🍓🍵 Na-apply na ang "${customName}" (Red + Matcha Green + Font) at White/Light mode!`);
+    });
+
+
+    // ---- Copy / download the profile as Notion-ready Markdown ----
+    function buildNotionMarkdown() {
+      const L = [];
+      L.push(`# ${state.icon || ""} ${state.name || "Untitled Profile"}`.replace(/\s+/g, " ").trim());
+      const meta = [state.handle, state.role, state.statusTag, state.location].filter(Boolean).join(" · ");
+      if (meta) L.push(`> ${meta}`);
+      if (state.bio) L.push("", state.bio);
+      if (state.extendedAbout) L.push("", "## About", state.extendedAbout);
+      const links = (state.links || []).filter(l => l && (l.title || l.url));
+      if (links.length) {
+        L.push("", "## Links");
+        links.forEach(l => L.push(`- ${l.icon || "🔗"} [${l.title || l.url}](${normUrl(l.url)})${l.subtitle ? " — " + l.subtitle : ""}`));
+      }
+      L.push("", "## Bio per platform");
+      Object.values(PLATFORMS).forEach(p => {
+        const fitted = state.bio.length > p.limit ? state.bio.slice(0, p.limit - 1).trimEnd() + "…" : state.bio;
+        L.push(`**${p.icon} ${p.name}** (${p.limit} chars)`, fitted, "");
+      });
+      return L.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+    }
+    document.getElementById("copyNotionBtn").addEventListener("click", () => {
+      copyTextSafe(buildNotionMarkdown(), "📝 Na-copy! I-paste sa Notion page: lalabas bilang headings, links at blocks.");
+    });
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      const blob = new Blob([buildNotionMarkdown()], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(state.name || "profile").toLowerCase().replace(/[^a-z0-9]+/g, "_")}_notion_profile.md`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      setStatus("⬇️ Na-download ang Notion Markdown (.md).");
+    });
+
+    // ---- Theme contrast checker (WCAG) ----
+    function lumOf(hex) {
+      const h = hex.replace("#", "");
+      const f = h.length === 3 ? h.split("").map(c => c + c).join("") : h;
+      const v = [0, 2, 4].map(i => parseInt(f.substr(i, 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    }
+    function contrastOf(a, b) {
+      const x = lumOf(a), y = lumOf(b);
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    }
+    function updateContrastNote() {
+      const t = state.theme;
+      const anchor = document.getElementById("pickRed");
+      const grid = anchor && anchor.closest(".grid");
+      if (!grid) return;
+      let note = document.getElementById("contrastNote");
+      if (!note) {
+        note = document.createElement("p");
+        note.id = "contrastNote";
+        note.className = "text-[10px] leading-snug";
+        grid.insertAdjacentElement("afterend", note);
+      }
+      const ok6 = v => typeof v === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
+      if (![t.text, t.bg, t.card, t.accent, t.red].every(ok6)) { note.textContent = ""; return; }
+      const checks = [
+        ["Text sa Page Bg", contrastOf(t.text, t.bg)],
+        ["Text sa Card", contrastOf(t.text, t.card)],
+        ["Puting text sa Accent button", contrastOf("#ffffff", t.accent)],
+        ["Puting text sa Red button", contrastOf("#ffffff", t.red)]
+      ];
+      const bad = checks.filter(c => c[1] < 4.5);
+      if (bad.length) {
+        note.textContent = "⚠️ Mababa ang contrast (mahirap basahin): " + bad.map(c => `${c[0]} ${c[1].toFixed(1)}:1`).join(" · ") + ". Dagdagan ang dilim o liwanag.";
+        note.style.color = document.body.classList.contains("studio-light") ? "#D6203F" : "#FF8FA5";
+      } else {
+        note.textContent = `✅ Malinaw ang contrast (pinakamababa ${Math.min(...checks.map(c => c[1])).toFixed(1)}:1, target 4.5:1).`;
+        note.style.color = document.body.classList.contains("studio-light") ? "#3F7A10" : "#9BE63B";
+      }
+    }
+    updateContrastNote();
+    setSaveBadge("saved", "Ready");
+  </script>
+</body>
+</html>
