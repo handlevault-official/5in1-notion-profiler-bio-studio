@@ -3,8 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault Specialized Store Profiler — Digital Atelier &amp; App Vault</title>
-  <meta name="description" content="Official HandleVault Digital &amp; Delusional &amp; Organized curated storefront — single-file apps, Notion theme packs, receptionist pet showcase, and locked Ko-fi checkout." />
+  <title>HandleVault Digital Atelier — Curated Web Apps &amp; Theme Store</title>
+  <meta name="description" content="Explore HandleVault's curated single-file web apps, printable planners, Notion theme packs, and 5-in-1 bio profiler with locked Ko-fi checkout." />
+  <meta name="theme-color" content="#2D5A27" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HandleVault Digital Atelier" />
+  <meta property="og:title" content="HandleVault Digital Atelier — Curated Web Apps &amp; Theme Store" />
+  <meta property="og:description" content="Explore HandleVault's curated single-file web apps, printable planners, Notion theme packs, and 5-in-1 bio profiler." />
+  <meta property="og:image" content="./handlevault-share-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HandleVault Digital Atelier — Curated Web Apps &amp; Theme Store" />
+  <meta name="twitter:description" content="Explore HandleVault's curated single-file web apps, printable planners, Notion theme packs, and 5-in-1 bio profiler." />
+  <meta name="twitter:image" content="./handlevault-share-card.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HandleVault Digital Atelier",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "description": "Curated single-file web apps, Notion theme packs, and 5-in-1 bio profiler storefront by HandleVault.",
+    "url": "https://ko-fi.com/handlevaultofficial"
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (typeof tailwind !== 'undefined') tailwind.config = {
@@ -22,7 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232D5A27%22/%3E%3Ccircle cx=%2276%22 cy=%2224%22 r=%2212%22 fill=%22%23B91C3C%22/%3E%3Ctext y=%22.86em%22 font-size=%2254%22 x=%2218%22%3E🏺%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22hvBg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%232D5A27%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%231A3B17%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22url(%23hvBg)%22/%3E%3Crect x=%227%22 y=%227%22 width=%2286%22 height=%2286%22 rx=%2218%22 fill=%22none%22 stroke=%22%23DCEAD5%22 stroke-opacity=%220.35%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M22 30V70M46 30V70M22 50H46%22 stroke=%22%23FBF9F4%22 stroke-width=%227.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M55 30L66.5 70L78 30%22 stroke=%22%23FBF9F4%22 stroke-width=%227.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Ccircle cx=%2280%22 cy=%2220%22 r=%229.5%22 fill=%22%23B91C3C%22 stroke=%22%23FBF9F4%22 stroke-width=%222%22/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232D5A27%22/%3E%3Cpath d=%22M22 30V70M46 30V70M22 50H46%22 stroke=%22%23FBF9F4%22 stroke-width=%227.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M55 30L66.5 70L78 30%22 stroke=%22%23FBF9F4%22 stroke-width=%227.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 fill=%22none%22/%3E%3Ccircle cx=%2280%22 cy=%2220%22 r=%229.5%22 fill=%22%23B91C3C%22 stroke=%22%23FBF9F4%22 stroke-width=%222%22/%3E%3C/svg%3E" />
   <style>
     :root {
       --s-bg: #FBF9F4;
@@ -235,12 +257,13 @@
   <header class="sticky top-0 z-30 border-b backdrop-blur-md no-print" style="background: color-mix(in srgb, var(--s-surface) 88%, transparent); border-color: var(--s-border);">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Decorative SVG Crest -->
+        <!-- Decorative SVG HV Crest -->
         <div class="w-10 h-10 rounded-xl flex items-center justify-center border shadow-sm shrink-0" style="background: var(--s-callout); border-color: var(--s-border);">
-          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="1.6" style="color: var(--s-accent);" />
-            <path d="M10 10V22M22 10V22M10 16H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color: var(--s-accent);" />
-            <circle cx="24" cy="8" r="3" style="fill: var(--s-crimson);" />
+          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="31" height="31" rx="8" stroke="currentColor" stroke-width="1.6" style="color: var(--s-accent);" />
+            <path d="M8.5 11.5V24.5M16.5 11.5V24.5M8.5 18H16.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--s-accent);" />
+            <path d="M19.8 11.5L23.5 24.5L27.2 11.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--s-accent);" />
+            <circle cx="29" cy="7" r="3" style="fill: var(--s-crimson);" />
           </svg>
         </div>
         <div>
