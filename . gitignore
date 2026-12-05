@@ -1,0 +1,28 @@
+# OS & editor clutter
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Common local build / dependency folders (if ever added later)
+node_modules/
+dist/
+.vercel/
+.cache/
+
+# Keep JSON theme packs and data files
+!*.json
+!themes/
+!themes/*.json
