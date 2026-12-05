@@ -259,7 +259,7 @@
         <a id="hdrLockedKofiBtn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white shadow-sm transition hover:opacity-90" style="background: var(--s-crimson);">
           ☕ Visit Ko-fi Shop
         </a>
-        <button type="button" id="toggleEditModeBtn" class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white shadow-sm transition hover:opacity-90" style="background: var(--s-accent);">
+        <button type="button" id="toggleEditModeBtn" class="hidden text-xs font-bold px-3.5 py-1.5 rounded-full text-white shadow-sm transition hover:opacity-90" style="background: var(--s-accent);">
           ✏️ Store Editor
         </button>
       </div>
@@ -383,12 +383,20 @@
 
         <!-- Column 2: Store Apps & Links Catalog Editor -->
         <div class="lg:col-span-7 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--s-accent);">3. Store Apps &amp; Showcase Catalog (<span id="edAppsCount">7</span>)</h3>
-            <button type="button" id="addStoreAppBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white" style="background: var(--s-accent);">
-              + Add App / Product
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggleAppsLockBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition" style="background: var(--s-surface); border-color: var(--s-crimson); color: var(--s-crimson);">
+                🔒 Apps Locked
+              </button>
+              <button type="button" id="addStoreAppBtn" disabled class="text-xs font-bold px-3 py-1.5 rounded-lg text-white opacity-50 cursor-not-allowed" style="background: var(--s-accent);">
+                + Add App / Product
+              </button>
+            </div>
           </div>
+          <p id="appsLockNotice" class="text-[11px] px-3 py-1.5 rounded-lg border" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-crimson);">
+            🔒 Visitor Protection Active: Apps catalog is locked and read-only. Click <strong>🔒 Apps Locked</strong> only when you want to add or edit apps.
+          </p>
           <div id="storeAppsEditorList" class="max-h-[440px] overflow-y-auto space-y-2.5 pr-1"></div>
         </div>
       </div>
@@ -503,7 +511,10 @@
     <section id="storeCatalogSection" class="space-y-4">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
-          <h2 class="store-display text-2xl sm:text-3xl">Featured Apps &amp; Digital Studio Vault</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="store-display text-2xl sm:text-3xl">Featured Apps &amp; Digital Studio Vault</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-crimson);">🔒 Verified Locked Catalog</span>
+          </div>
           <p class="text-xs sm:text-sm mt-0.5" style="color: var(--s-muted);">Filter by category or search any HandleVault &amp; Delusional &amp; Organized release</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -542,8 +553,18 @@
   </main>
 
   <!-- Store Footer -->
-  <footer class="relative z-10 border-t py-3 text-center text-xs no-print" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">
-    <span>HandleVault Specialized Store Profiler • Locked Official Shop: ko-fi.com/handlevaultofficial</span>
+  <footer class="relative z-10 border-t py-3 px-4 text-center text-xs no-print space-y-2" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <span>HandleVault Specialized Store Profiler • Locked Official Shop: ko-fi.com/handlevaultofficial</span>
+      <button type="button" id="footerOwnerLockBtn" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-muted);">
+        🔒 Catalog Locked
+      </button>
+    </div>
+    <div id="ownerConfirmBar" class="hidden max-w-md mx-auto rounded-xl border px-3 py-2 flex flex-wrap items-center justify-center gap-2 text-[11px]" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-text);">
+      <span>Owner Studio Mode only (apps stay locked until unlocked):</span>
+      <button type="button" id="confirmOpenOwnerBtn" class="font-bold px-2.5 py-1 rounded-lg text-white" style="background: var(--s-accent);">Open Owner Editor</button>
+      <button type="button" id="cancelOpenOwnerBtn" class="px-2 py-1 rounded-lg border" style="background: var(--s-surface); border-color: var(--s-border);">Cancel</button>
+    </div>
   </footer>
 
   <!-- Bottom Flashing Newsletter / Promo Strip -->
@@ -559,7 +580,7 @@
         <button type="button" id="storeNewsletterBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-full text-white transition hover:opacity-90" style="background: var(--s-accent);">
           📩 Join List
         </button>
-        <button type="button" id="quickOpenEditorBtn" class="text-[10px] font-semibold px-2.5 py-1 rounded-full border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border);">
+        <button type="button" id="quickOpenEditorBtn" class="hidden text-[10px] font-semibold px-2.5 py-1 rounded-full border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border);">
           ✏️ Edit Store
         </button>
       </div>
@@ -902,10 +923,12 @@
       petId: "sp_01",
       activeSeasonSlotId: "none",
       customEarthSlots: {},
+      appsLocked: true,
       apps: DEFAULT_STORE_APPS.map(a => ({ ...a }))
     };
 
     let editorOpen = false;
+    let ownerModeActive = false;
     let activeCategory = "all";
     let activeSeasonCategory = "all";
     let searchQuery = "";
@@ -954,9 +977,13 @@
             if (!storeState.customEarthSlots || typeof storeState.customEarthSlots !== "object") {
               storeState.customEarthSlots = {};
             }
+            if (typeof parsed.appsLocked !== "boolean") {
+              storeState.appsLocked = true;
+            }
           }
         }
       } catch {}
+      if (typeof storeState.appsLocked !== "boolean") storeState.appsLocked = true;
       enforceLockedStoreKofi();
     }
 
@@ -1214,34 +1241,59 @@
     function renderAppsEditor() {
       const list = document.getElementById("storeAppsEditorList");
       const countEl = document.getElementById("edAppsCount");
+      const lockBtn = document.getElementById("toggleAppsLockBtn");
+      const addBtn = document.getElementById("addStoreAppBtn");
+      const lockNotice = document.getElementById("appsLockNotice");
+      const locked = storeState.appsLocked !== false;
+
       if (countEl) countEl.textContent = String(storeState.apps.length);
+      if (lockBtn) {
+        lockBtn.textContent = locked ? "🔒 Apps Locked" : "🔓 Apps Unlocked";
+        lockBtn.style.borderColor = locked ? "var(--s-crimson)" : "var(--s-accent)";
+        lockBtn.style.color = locked ? "var(--s-crimson)" : "var(--s-accent)";
+      }
+      if (addBtn) {
+        addBtn.disabled = locked;
+        addBtn.classList.toggle("opacity-50", locked);
+        addBtn.classList.toggle("cursor-not-allowed", locked);
+      }
+      if (lockNotice) {
+        lockNotice.innerHTML = locked
+          ? '🔒 Visitor Protection Active: Apps catalog is locked and read-only. Click <strong>🔒 Apps Locked</strong> only when you want to add or edit apps.'
+          : '🔓 Apps Unlocked (Owner Editing): You can add, edit, or delete apps now. Click <strong>🔓 Apps Unlocked</strong> to re-lock when finished.';
+        lockNotice.style.color = locked ? "var(--s-crimson)" : "var(--s-accent)";
+      }
       if (!list) return;
+
+      const disAttr = locked ? 'disabled aria-disabled="true"' : "";
+      const disCls = locked ? "opacity-75 cursor-not-allowed" : "";
 
       list.innerHTML = storeState.apps.map((app, i) => `
         <div class="art-callout rounded-xl p-3 space-y-2">
           <div class="flex items-center gap-1.5">
-            <input type="text" data-idx="${i}" data-field="icon" value="${esc(app.icon)}" maxlength="4" class="app-ed-inp w-11 rounded border px-1.5 py-1 text-xs text-center" style="background: var(--s-surface); border-color: var(--s-border);" />
-            <input type="text" data-idx="${i}" data-field="name" value="${esc(app.name)}" placeholder="App Name" class="app-ed-inp flex-1 rounded border px-2.5 py-1 text-xs font-semibold" style="background: var(--s-surface); border-color: var(--s-border);" />
-            <input type="text" data-idx="${i}" data-field="badge" value="${esc(app.badge || "")}" placeholder="Badge" class="app-ed-inp w-28 rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
-            <button type="button" data-del="${i}" class="del-app-btn text-xs font-bold px-2 py-1 rounded" style="color: var(--s-crimson);" title="Delete app">✕</button>
+            <input type="text" data-idx="${i}" data-field="icon" value="${esc(app.icon)}" maxlength="4" ${disAttr} class="app-ed-inp w-11 rounded border px-1.5 py-1 text-xs text-center ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="name" value="${esc(app.name)}" placeholder="App Name" ${disAttr} class="app-ed-inp flex-1 rounded border px-2.5 py-1 text-xs font-semibold ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="badge" value="${esc(app.badge || "")}" placeholder="Badge" ${disAttr} class="app-ed-inp w-28 rounded border px-2 py-1 text-xs ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <button type="button" data-del="${i}" ${disAttr} class="del-app-btn text-xs font-bold px-2 py-1 rounded ${locked ? "opacity-40 cursor-not-allowed" : ""}" style="color: var(--s-crimson);" title="${locked ? "Locked" : "Delete app"}">${locked ? "🔒" : "✕"}</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-            <select data-idx="${i}" data-field="category" class="app-ed-inp rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">
+            <select data-idx="${i}" data-field="category" ${disAttr} class="app-ed-inp rounded border px-2 py-1 text-xs ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);">
               <option value="Productivity" ${app.category === "Productivity" ? "selected" : ""}>Productivity</option>
               <option value="Creative & Gifts" ${app.category === "Creative & Gifts" ? "selected" : ""}>Creative &amp; Gifts</option>
               <option value="Notebooks & Logs" ${app.category === "Notebooks & Logs" ? "selected" : ""}>Notebooks &amp; Logs</option>
               <option value="Games" ${app.category === "Games" ? "selected" : ""}>Games</option>
             </select>
-            <input type="text" data-idx="${i}" data-field="brand" value="${esc(app.brand || "")}" placeholder="Brand / Series" class="app-ed-inp rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
-            <input type="text" data-idx="${i}" data-field="url" value="${esc(app.url || "")}" placeholder="https://..." class="app-ed-inp rounded border px-2 py-1 text-xs font-mono" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="brand" value="${esc(app.brand || "")}" placeholder="Brand / Series" ${disAttr} class="app-ed-inp rounded border px-2 py-1 text-xs ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="url" value="${esc(app.url || "")}" placeholder="https://..." ${disAttr} class="app-ed-inp rounded border px-2 py-1 text-xs font-mono ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);" />
           </div>
-          <textarea rows="2" data-idx="${i}" data-field="desc" placeholder="App description..." class="app-ed-inp w-full rounded border px-2.5 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">${esc(app.desc)}</textarea>
+          <textarea rows="2" data-idx="${i}" data-field="desc" placeholder="App description..." ${disAttr} class="app-ed-inp w-full rounded border px-2.5 py-1 text-xs ${disCls}" style="background: var(--s-surface); border-color: var(--s-border);">${esc(app.desc)}</textarea>
         </div>
       `).join("");
 
       list.querySelectorAll(".app-ed-inp").forEach(inp => {
         const evt = inp.tagName === "SELECT" ? "change" : "input";
         inp.addEventListener(evt, e => {
+          if (storeState.appsLocked !== false) return;
           const idx = Number(e.target.dataset.idx);
           const field = e.target.dataset.field;
           if (!storeState.apps[idx]) return;
@@ -1258,6 +1310,10 @@
 
       list.querySelectorAll(".del-app-btn").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (storeState.appsLocked !== false) {
+            setStoreStatus("🔒 Apps catalog is locked. Unlock apps first to remove items.");
+            return;
+          }
           const idx = Number(btn.dataset.del);
           storeState.apps.splice(idx, 1);
           saveStoreState();
@@ -1337,8 +1393,20 @@
       renderCatalog();
     }
 
-    // Event Listeners
+    // Event Listeners & Owner Lock Guard
+    function enableOwnerMode(openPanel) {
+      ownerModeActive = true;
+      const hdrBtn = document.getElementById("toggleEditModeBtn");
+      const qBtn = document.getElementById("quickOpenEditorBtn");
+      const confirmBar = document.getElementById("ownerConfirmBar");
+      if (hdrBtn) hdrBtn.classList.remove("hidden");
+      if (qBtn) qBtn.classList.remove("hidden");
+      if (confirmBar) confirmBar.classList.add("hidden");
+      if (openPanel) toggleEditor(true);
+    }
+
     function toggleEditor(forceState) {
+      if (!ownerModeActive && forceState !== false) return;
       editorOpen = typeof forceState === "boolean" ? forceState : !editorOpen;
       document.getElementById("storeEditorPanel").classList.toggle("hidden", !editorOpen);
       if (editorOpen) syncStoreEditorInputs();
@@ -1349,6 +1417,42 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("closeEditorBtn").addEventListener("click", () => toggleEditor(false));
+
+    const footerLockBtn = document.getElementById("footerOwnerLockBtn");
+    if (footerLockBtn) {
+      footerLockBtn.addEventListener("click", () => {
+        if (ownerModeActive) {
+          toggleEditor(true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          document.getElementById("ownerConfirmBar").classList.toggle("hidden");
+        }
+      });
+    }
+    const confirmOwnerBtn = document.getElementById("confirmOpenOwnerBtn");
+    if (confirmOwnerBtn) {
+      confirmOwnerBtn.addEventListener("click", () => {
+        enableOwnerMode(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    const cancelOwnerBtn = document.getElementById("cancelOpenOwnerBtn");
+    if (cancelOwnerBtn) {
+      cancelOwnerBtn.addEventListener("click", () => {
+        document.getElementById("ownerConfirmBar").classList.add("hidden");
+      });
+    }
+    const toggleAppsLockBtnEl = document.getElementById("toggleAppsLockBtn");
+    if (toggleAppsLockBtnEl) {
+      toggleAppsLockBtnEl.addEventListener("click", () => {
+        storeState.appsLocked = !(storeState.appsLocked !== false);
+        saveStoreState();
+        renderAppsEditor();
+        setStoreStatus(storeState.appsLocked
+          ? "🔒 Apps catalog re-locked (visitors & imports cannot edit apps)."
+          : "🔓 Apps catalog unlocked for owner editing.");
+      });
+    }
 
     [
       ["edStoreName", "storeName"],
@@ -1457,6 +1561,10 @@
     });
 
     document.getElementById("addStoreAppBtn").addEventListener("click", () => {
+      if (storeState.appsLocked !== false) {
+        setStoreStatus("🔒 Apps catalog is locked. Unlock apps first to add new products.");
+        return;
+      }
       storeState.apps.unshift({
         id: "app_" + Date.now(),
         icon: "🆕",
@@ -1526,11 +1634,16 @@
         try {
           const parsed = JSON.parse(String(reader.result || "").trim());
           const src = parsed.store || parsed;
+          const prevApps = storeState.apps.map(a => ({ ...a }));
+          const keepAppsLocked = storeState.appsLocked !== false;
           if (src && typeof src === "object") {
             Object.assign(storeState, src);
             delete storeState.pricingPackages;
             if (src.theme) storeState.theme = { ...STORE_THEMES.matcha_atelier, ...src.theme };
-            if (!Array.isArray(storeState.apps) || !storeState.apps.length) {
+            if (keepAppsLocked) {
+              storeState.apps = prevApps;
+              storeState.appsLocked = true;
+            } else if (!Array.isArray(storeState.apps) || !storeState.apps.length) {
               storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
             }
             if (!storeState.activeSeasonSlotId) storeState.activeSeasonSlotId = "none";
@@ -1542,7 +1655,9 @@
           saveStoreState();
           syncStoreEditorInputs();
           renderStoreAll();
-          setStoreStatus("📥 Imported Store JSON (Ko-fi checkout remains locked to HandleVault)!");
+          setStoreStatus(keepAppsLocked
+            ? "📥 Imported Store JSON (Locked Apps & Ko-fi preserved)!"
+            : "📥 Imported Store JSON (Ko-fi checkout remains locked to HandleVault)!");
         } catch {
           setStoreStatus("⚠️ Could not parse store JSON file.");
         }
@@ -1567,14 +1682,18 @@
       storeState.petId = "sp_01";
       storeState.activeSeasonSlotId = "none";
       storeState.customEarthSlots = {};
+      storeState.appsLocked = true;
       storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
       saveStoreState();
       syncStoreEditorInputs();
       renderStoreAll();
-      setStoreStatus("↺ Store reset to default HandleVault catalog.");
+      setStoreStatus("↺ Store reset to default HandleVault catalog (Apps & Ko-fi locked).");
     });
 
     loadStoreState();
+    if (new URLSearchParams(window.location.search).get("owner") === "1") {
+      enableOwnerMode(false);
+    }
     renderStoreAll();
   </script>
 </body>
