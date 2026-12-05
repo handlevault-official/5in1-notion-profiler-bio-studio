@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">5-in-1 Notion Profiler &amp; Bio Studio</title>
+<desc id="d">Type your bio once in the editor and preview it for Facebook, Instagram, TikTok, LinkedIn and Ko-fi. Includes 33 features, 33 custom ideas, 33 receptionist pets, JSON theme import and export, an animated background and a promo bar linking to Ko-fi.</desc>
+<style>
+.card{animation:lift 3.2s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.flash{animation:fl 1.4s steps(2,jump-none) infinite}
+@keyframes fl{0%{opacity:1}50%{opacity:.55}100%{opacity:1}}
+.cur{animation:cur 1s steps(2,jump-none) infinite}
+@keyframes cur{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.card,.flash,.cur{animation:none}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8F1"/><stop offset="1" stop-color="#FFEFE3"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8465A"/><stop offset=".5" stop-color="#F36B7C"/><stop offset="1" stop-color="#B5D334"/></linearGradient>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<circle cx="1210" cy="60" r="120" fill="#B5D334" opacity=".18"/><circle cx="60" cy="560" r="150" fill="#E8465A" opacity=".08"/>
+<text x="40" y="58" font-family="'DM Serif Display', Georgia, 'Times New Roman', serif" font-size="40" fill="#3A1F2B">5-in-1 Notion Profiler &amp; Bio Studio</text>
+<text x="40" y="92" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="500" font-size="18" fill="#7A5C66">Type your bio once. Preview it on all 5 platforms. Part of HandleVault / Crisp Suite.</text>
+
+<!-- editor -->
+<g>
+  <rect x="40" y="130" width="360" height="318" rx="22" fill="#fff" stroke="#3A1F2B" stroke-width="3"/>
+  <rect x="40" y="130" width="360" height="46" rx="22" fill="#E8465A"/><rect x="40" y="154" width="360" height="22" fill="#E8465A"/>
+  <circle cx="66" cy="153" r="6" fill="#fff"/><circle cx="86" cy="153" r="6" fill="#fff" opacity=".7"/><circle cx="106" cy="153" r="6" fill="#fff" opacity=".45"/>
+  <text x="130" y="159" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="16" fill="#fff">Bio Studio · type once</text>
+  <rect x="62" y="198" width="316" height="14" rx="7" fill="#3A1F2B" opacity=".88"/>
+  <rect x="62" y="224" width="280" height="10" rx="5" fill="#D9C5C9"/>
+  <rect x="62" y="244" width="300" height="10" rx="5" fill="#D9C5C9"/>
+  <rect x="62" y="264" width="200" height="10" rx="5" fill="#D9C5C9"/><rect class="cur" x="268" y="262" width="3" height="14" fill="#E8465A"/>
+  <g font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="14">
+    <rect x="62" y="300" width="132" height="34" rx="17" fill="#B5D334" stroke="#3A1F2B" stroke-width="2"/><text x="128" y="322" text-anchor="middle" fill="#3A1F2B">Live preview</text>
+    <rect x="204" y="300" width="174" height="34" rx="17" fill="#fff" stroke="#3A1F2B" stroke-width="2"/><text x="291" y="322" text-anchor="middle" fill="#3A1F2B">Import / export JSON</text>
+  </g>
+  <rect x="62" y="352" width="316" height="1.5" fill="#EAD6D9"/>
+  <text x="62" y="384" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="14" fill="#7A5C66">Links locked to the HandleVault Ko-fi</text>
+  <rect x="62" y="396" width="190" height="30" rx="15" fill="#E8465A"/><text x="157" y="416" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="13" fill="#fff">ko-fi.com/handlevaultofficial</text>
+</g>
+
+<!-- Mochi at the front desk -->
+<g transform="translate(300 360)">
+  <polygon points="97.0,50.0 90.4,57.1 94.2,66.1 85.5,70.5 86.0,80.2 76.4,81.4 73.5,90.7 64.0,88.5 58.2,96.3 50.0,91.0 41.8,96.3 36.0,88.5 26.5,90.7 23.6,81.4 14.0,80.2 14.5,70.5 5.8,66.1 9.6,57.1 3.0,50.0 9.6,42.9 5.8,33.9 14.5,29.5 14.0,19.8 23.6,18.6 26.5,9.3 36.0,11.5 41.8,3.7 50.0,9.0 58.2,3.7 64.0,11.5 73.5,9.3 76.4,18.6 86.0,19.8 85.5,29.5 94.2,33.9 90.4,42.9" fill="#ECE4DE" transform="scale(1.1)"/>
+  <circle cx="55" cy="55" r="40" fill="#FFFFFF" transform="scale(1.1)"/>
+  <ellipse cx="46" cy="52" rx="4.2" ry="5.2" fill="#3A1F2B" transform="scale(1.1)"/><ellipse cx="68" cy="52" rx="4.2" ry="5.2" fill="#3A1F2B" transform="scale(1.1)"/>
+  <ellipse cx="40" cy="64" rx="6" ry="3.4" fill="#FFC9A8" transform="scale(1.1)"/><ellipse cx="74" cy="64" rx="6" ry="3.4" fill="#FFC9A8" transform="scale(1.1)"/>
+  <path d="M52 63 q5 4 10 0" stroke="#3A1F2B" stroke-width="2.4" fill="none" stroke-linecap="round" transform="scale(1.1)"/>
+  <path d="M58 22 q-14 -16 -22 -4 q8 14 22 4 z M58 22 q14 -16 22 -4 q-8 14 -22 4 z" fill="#FFC9A8" stroke="#F2A67D" stroke-width="1.4" transform="scale(1.1)"/>
+  <circle cx="58" cy="22" r="4.5" fill="#F2A67D" transform="scale(1.1)"/>
+  <rect x="48" y="96" width="30" height="16" rx="4" fill="#E8465A" transform="scale(1.1)"/><rect x="54" y="101" width="18" height="3.5" rx="1.7" fill="#fff" transform="scale(1.1)"/><rect x="57" y="106" width="12" height="3" rx="1.5" fill="#fff" opacity=".8" transform="scale(1.1)"/>
+</g>
+
+<path d="M 400 270 H 470 V 128 H 1182.0" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 606.0 128 V 142 M 600.0 136 L 606.0 144 L 612.0 136" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 750.0 128 V 142 M 744.0 136 L 750.0 144 L 756.0 136" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 894.0 128 V 142 M 888.0 136 L 894.0 144 L 900.0 136" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1038.0 128 V 142 M 1032.0 136 L 1038.0 144 L 1044.0 136" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1182.0 128 V 142 M 1176.0 136 L 1182.0 144 L 1188.0 136" fill="none" stroke="#7E9A12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g class="card" style="animation-delay:0.0s">
+    <rect x="540" y="158" width="132" height="250" rx="18" fill="#fff" stroke="#F0D8D8" stroke-width="2"/>
+    <rect x="540" y="158" width="132" height="52" rx="18" fill="#DCE4FF"/>
+    <rect x="540" y="188" width="132" height="22" fill="#DCE4FF"/>
+    <circle cx="606.0" cy="212" r="22" fill="#3B5BDB" stroke="#fff" stroke-width="4"/>
+    <circle cx="606.0" cy="208" r="6" fill="#fff" opacity=".9"/><path d="M595.0 224 q11 -12 22 0" fill="#fff" opacity=".9"/>
+    <rect x="562" y="254" width="88" height="9" rx="4.5" fill="#3A1F2B" opacity=".85"/>
+    <rect x="554" y="274" width="104" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="554" y="288" width="92" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="554" y="302" width="72" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="562" y="334" width="88" height="26" rx="13" fill="#3B5BDB"/>
+    <rect x="574" y="344" width="64" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <text x="606.0" y="390" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">Facebook</text>
+  </g>
+  <g class="card" style="animation-delay:0.25s">
+    <rect x="684" y="158" width="132" height="250" rx="18" fill="#fff" stroke="#F0D8D8" stroke-width="2"/>
+    <rect x="684" y="158" width="132" height="52" rx="18" fill="#FFE0EC"/>
+    <rect x="684" y="188" width="132" height="22" fill="#FFE0EC"/>
+    <circle cx="750.0" cy="212" r="22" fill="#D6336C" stroke="#fff" stroke-width="4"/>
+    <circle cx="750.0" cy="208" r="6" fill="#fff" opacity=".9"/><path d="M739.0 224 q11 -12 22 0" fill="#fff" opacity=".9"/>
+    <rect x="706" y="254" width="88" height="9" rx="4.5" fill="#3A1F2B" opacity=".85"/>
+    <rect x="698" y="274" width="104" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="698" y="288" width="92" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="698" y="302" width="72" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="706" y="334" width="88" height="26" rx="13" fill="#D6336C"/>
+    <rect x="718" y="344" width="64" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <text x="750.0" y="390" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">Instagram</text>
+  </g>
+  <g class="card" style="animation-delay:0.5s">
+    <rect x="828" y="158" width="132" height="250" rx="18" fill="#fff" stroke="#F0D8D8" stroke-width="2"/>
+    <rect x="828" y="158" width="132" height="52" rx="18" fill="#DDF7F5"/>
+    <rect x="828" y="188" width="132" height="22" fill="#DDF7F5"/>
+    <circle cx="894.0" cy="212" r="22" fill="#1B1B2F" stroke="#fff" stroke-width="4"/>
+    <circle cx="894.0" cy="208" r="6" fill="#fff" opacity=".9"/><path d="M883.0 224 q11 -12 22 0" fill="#fff" opacity=".9"/>
+    <rect x="850" y="254" width="88" height="9" rx="4.5" fill="#3A1F2B" opacity=".85"/>
+    <rect x="842" y="274" width="104" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="842" y="288" width="92" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="842" y="302" width="72" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="850" y="334" width="88" height="26" rx="13" fill="#1B1B2F"/>
+    <rect x="862" y="344" width="64" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <text x="894.0" y="390" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">TikTok</text>
+  </g>
+  <g class="card" style="animation-delay:0.75s">
+    <rect x="972" y="158" width="132" height="250" rx="18" fill="#fff" stroke="#F0D8D8" stroke-width="2"/>
+    <rect x="972" y="158" width="132" height="52" rx="18" fill="#DCEEFB"/>
+    <rect x="972" y="188" width="132" height="22" fill="#DCEEFB"/>
+    <circle cx="1038.0" cy="212" r="22" fill="#1C6EA4" stroke="#fff" stroke-width="4"/>
+    <circle cx="1038.0" cy="208" r="6" fill="#fff" opacity=".9"/><path d="M1027.0 224 q11 -12 22 0" fill="#fff" opacity=".9"/>
+    <rect x="994" y="254" width="88" height="9" rx="4.5" fill="#3A1F2B" opacity=".85"/>
+    <rect x="986" y="274" width="104" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="986" y="288" width="92" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="986" y="302" width="72" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="994" y="334" width="88" height="26" rx="13" fill="#1C6EA4"/>
+    <rect x="1006" y="344" width="64" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <text x="1038.0" y="390" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">LinkedIn</text>
+  </g>
+  <g class="card" style="animation-delay:1.0s">
+    <rect x="1116" y="158" width="132" height="250" rx="18" fill="#fff" stroke="#F0D8D8" stroke-width="2"/>
+    <rect x="1116" y="158" width="132" height="52" rx="18" fill="#FFE3E7"/>
+    <rect x="1116" y="188" width="132" height="22" fill="#FFE3E7"/>
+    <circle cx="1182.0" cy="212" r="22" fill="#E8465A" stroke="#fff" stroke-width="4"/>
+    <circle cx="1182.0" cy="208" r="6" fill="#fff" opacity=".9"/><path d="M1171.0 224 q11 -12 22 0" fill="#fff" opacity=".9"/>
+    <rect x="1138" y="254" width="88" height="9" rx="4.5" fill="#3A1F2B" opacity=".85"/>
+    <rect x="1130" y="274" width="104" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="1130" y="288" width="92" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="1130" y="302" width="72" height="7" rx="3.5" fill="#D9C5C9"/>
+    <rect x="1138" y="334" width="88" height="26" rx="13" fill="#E8465A"/>
+    <rect x="1150" y="344" width="64" height="6" rx="3" fill="#fff" opacity=".85"/>
+    <text x="1182.0" y="390" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">Ko-fi</text>
+  </g>
+<text x="540" y="446" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#7E9A12">LIVE PREVIEW · FACEBOOK · INSTAGRAM · TIKTOK · LINKEDIN · KO-FI</text>
+
+<g><rect x="40" y="478" width="134" height="38" rx="19" fill="#B5D334" stroke="#3A1F2B" stroke-width="2"/><text x="107.0" y="502" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">33 features</text></g><g><rect x="186" y="478" width="169" height="38" rx="19" fill="#FFC9A8" stroke="#3A1F2B" stroke-width="2"/><text x="270.5" y="502" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">33 custom ideas</text></g><g><rect x="367" y="478" width="212" height="38" rx="19" fill="#B5D334" stroke="#3A1F2B" stroke-width="2"/><text x="473.0" y="502" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">33 receptionist pets</text></g><g><rect x="591" y="478" width="263" height="38" rx="19" fill="#FFC9A8" stroke="#3A1F2B" stroke-width="2"/><text x="722.5" y="502" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">JSON theme import / export</text></g><g><rect x="866" y="478" width="203" height="38" rx="19" fill="#B5D334" stroke="#3A1F2B" stroke-width="2"/><text x="967.5" y="502" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="15" fill="#3A1F2B">Animated background</text></g>
+
+<!-- flashing promo bar -->
+<g class="flash"><rect x="0" y="560" width="1280" height="80" fill="url(#bar)"/>
+<text x="640.0" y="607" text-anchor="middle" font-family="'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="24" fill="#fff">Newsletter / promo bar · support on Ko-fi · ko-fi.com/handlevaultofficial</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMjE5OTk2NS0zZjdhLTQ4ZjAtODJiOC1kNTBhMDYyNzAxYjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDjgd23QZtpeL+QFv6gwDcYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOTFhNzEyMi02MWM5LTRiMDAtOTA5OC01NTcxMWRhZDg0YzdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNod+VGO99Oh6R/r0nNfTXYawAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggc570hUgyVyoFtAKHqqrKhC6yMo6WT5dOwpl5eHRl3/KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKnJycad0CIXIMQWuKOxttIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAXcaCrdQYm2N2+pFk8W8D18TK16BdAc000nM8HBhZYXZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTf4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMyMTk5OTY1LTNmN2EtNDhmMC04MmI4LWQ1MGEwNjI3MDFiMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkwYjM5NDEzLWU4YzMtNGU0Mi1iNjRiLTc2MWE0NGEzMWU3ZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBznvSFSDJXKgW0AoeqqsqELrIyjpZPl07CmXl4dGXf8qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggEqi/YFDcZYPOsfpeQxQIrz2O9JRD8g/EaN6pQYhHXleiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggItlCA3NBPg9BCizMMpQXLY4YPD6Fi9n/5ZF9qiU5aXB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKmyLj3nsSXxwHcUGbjKKZUc4GGMrHShJEz+dD/AJNdF7V2A5AfURdtEto0UHec+aiAxXOmNmGNYI9Ry8F2dm1A=</c2pa:manifest></metadata></svg>
