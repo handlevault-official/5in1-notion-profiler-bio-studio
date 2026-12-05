@@ -13,7 +13,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        store: 'handlevault-store.html',
+        profiler: 'customer-profiler.html',
       },
     },
   },
