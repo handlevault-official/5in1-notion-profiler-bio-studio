@@ -36,6 +36,7 @@
       --p-accent: #4d7c4b;
       --p-red: #c84b5a;
       --p-hud-accent: #10b981;
+      --p-occasion-accent: #e11d48;
       --p-scanline-opacity: 0;
       --p-tag-bg: #eaf2e4;
       --p-tag-text: #365734;
@@ -388,10 +389,19 @@
       .pet-motion-orbit,
       .pet-motion-hop,
       .pet-greeting-bubble,
-      .promo-flash-text {
+      .promo-flash-text,
+      .occasion-art-svg {
         animation: none !important;
         opacity: 1 !important;
       }
+    }
+
+    @keyframes occasionMotifFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+    .occasion-art-svg {
+      animation: occasionMotifFloat calc(var(--p-anim-dur) * 1.35) ease-in-out infinite;
     }
 
     /* Bottom Flashing Newsletter / Promo Strip */
@@ -491,9 +501,10 @@
       <div class="flex items-center gap-3 flex-wrap justify-center xl:justify-start">
         <span class="w-9 h-9 rounded-xl bg-emerald-800/80 border border-emerald-600/50 flex items-center justify-center text-lg shadow-sm">🗂️</span>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">5-in-1 Notion Profiler &amp; Bio Studio</h1>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">APP #7 • HUD v6</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/70">🆓 FREE CORE (5-in-1)</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-800 text-stone-300 border border-stone-700">APP #7 • HUD v6</span>
           </div>
           <p class="text-[11px] text-stone-400">Facebook • Instagram • TikTok • LinkedIn • Ko-fi • 16 Presets, 33 Advances, 33 Pets &amp; JSON v6</p>
         </div>
@@ -559,11 +570,14 @@
           <span id="activeThemeLabel" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-800 text-stone-300 border border-stone-700 shrink-0">HandleVault Cute</span>
         </div>
 
-        <!-- Core Presets -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Core Studio Presets (5)</span>
-            <span class="text-[10px] text-stone-400">1-Click Apply</span>
+        <!-- Core Presets (Free Version) -->
+        <div class="bg-stone-950/70 border border-emerald-800/50 rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/70">🆓 FREE VERSION</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-stone-300">Core Studio Presets (5)</span>
+            </div>
+            <span class="text-[10px] font-semibold text-emerald-400">Included Free • 1-Click</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-preset="handlevault" class="preset-btn text-left p-2.5 rounded-xl border border-emerald-600 bg-stone-950 hover:bg-stone-800 transition">
@@ -610,8 +624,11 @@
 
         <!-- Featured Futuristic HUD Preset -->
         <div class="bg-stone-950 border border-emerald-700/70 rounded-xl p-2.5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">⚡ Futuristic HUD v6 Flagship</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700/70">💎 PRO / KO-FI</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">⚡ Futuristic HUD v6 Flagship</span>
+            </div>
             <span class="text-[10px] font-mono text-stone-400">crisp_notion_theme_v6</span>
           </div>
           <button type="button" data-preset="cyber_matcha_hud" class="preset-btn w-full text-left p-2.5 rounded-xl border border-emerald-600/80 bg-stone-900 hover:bg-stone-800 transition">
@@ -627,8 +644,11 @@
         <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Pro Sellable Theme Presets (10)</span>
-              <p class="text-[10px] text-stone-400">Ready-to-sell <span class="font-mono">crisp_notion_theme_v6</span> / v5 packs</p>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700/70">💎 PRO PACKS</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Pro Sellable Theme Presets (10)</span>
+              </div>
+              <p class="text-[10px] text-stone-400 mt-0.5">Ready-to-sell <span class="font-mono">crisp_notion_theme_v6</span> / v5 packs</p>
             </div>
             <button type="button" id="exportAllPresetsBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-300 border border-stone-700 transition shrink-0">
               📦 Export Bundle JSON
@@ -933,16 +953,16 @@
           </button>
         </div>
         <div id="linksEditorList" class="space-y-2"></div>
-        <!-- Ko-fi Quick Setup & Card Payment Notice -->
+        <!-- Ko-fi Quick Setup & Card Payment Notice (Locked Official Shop URL) -->
         <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 space-y-2.5 mt-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-rose-300">☕ Ko-fi Link &amp; Supporter Payment</span>
+            <span class="text-[11px] font-bold text-rose-300">☕ Ko-fi Link &amp; Supporter Payment <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">🔒 Locked</span></span>
             <button type="button" id="applyKofiPresetBtn" class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-900/60 hover:bg-rose-800 text-rose-200 border border-rose-700/60">
               + Sync Ko-fi Card
             </button>
           </div>
           <div class="grid grid-cols-1 gap-1.5">
-            <input type="text" id="inKofiUrl" placeholder="ko-fi.com/yourhandle" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+            <input type="text" id="inKofiUrl" value="https://ko-fi.com/handlevaultofficial" readonly disabled aria-readonly="true" title="Official Ko-fi checkout link is locked to https://ko-fi.com/handlevaultofficial" class="w-full bg-stone-900/70 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono cursor-not-allowed opacity-90" />
             <input type="text" id="inKofiLabel" placeholder="Button / Card Label (e.g. Support on Ko-fi)" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
           </div>
           <label class="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer pt-0.5">
@@ -1051,6 +1071,84 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 7. 33 Customer Life Occasion Slots + SVG Arts -->
+      <div class="border-t border-stone-800 pt-5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">7. 33 Life Occasion Slots</h2>
+            <p class="text-[11px] text-stone-400">Personal milestones, custom SVG art frame &amp; flashing message</p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" id="randomOccasionBtn" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-rose-300 border border-stone-700 transition">🎲 Random</button>
+            <button type="button" id="cycleOccasionBtn" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700 transition">Next →</button>
+          </div>
+        </div>
+
+        <div class="bg-stone-950 border border-stone-800 rounded-xl p-3 space-y-2.5">
+          <select id="occasionSelect" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100"></select>
+
+          <div class="grid grid-cols-12 gap-2 items-end">
+            <div class="col-span-6">
+              <label for="inOccasionTitle" class="block text-[10px] text-stone-400 mb-1">Custom Occasion Label</label>
+              <input type="text" id="inOccasionTitle" placeholder="Milestone title..." class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+            </div>
+            <div class="col-span-4">
+              <label for="pickOccasionMotif" class="block text-[10px] text-stone-400 mb-1">SVG Art Motif</label>
+              <select id="pickOccasionMotif" class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2 py-1.5 text-xs text-stone-100">
+                <option value="celebration">🎉 Celebration</option>
+                <option value="sparkles">✨ Sparkles</option>
+                <option value="floral">🌸 Floral</option>
+                <option value="geometric">💠 Geometric</option>
+                <option value="zen">🌿 Zen Leaf</option>
+              </select>
+            </div>
+            <label class="col-span-2 flex flex-col gap-1 text-[10px] text-stone-400">
+              Mood
+              <input type="color" id="pickOccasionAccent" value="#e11d48" class="w-full h-7 rounded cursor-pointer bg-transparent border border-stone-700" />
+            </label>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="inOccasionPromo" class="block text-[10px] text-stone-400">Occasion Bottom Flashing Message</label>
+            <input type="text" id="inOccasionPromo" placeholder="Custom occasion message for bottom flashing bar..." class="w-full bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button type="button" id="applyOccasionPromoBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white">
+              ✨ Sync Message to Bottom Strip
+            </button>
+            <button type="button" id="resetOccasionSlotBtn" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700">
+              Reset Slot
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Pricing & Packages (Ordinary Users & Business Partnerships • Locked Prices & Ko-fi) -->
+      <div class="border-t border-stone-800 pt-5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">8. Pricing &amp; Packages (Locked)</h2>
+            <p class="text-[11px] text-stone-400">Ordinary Users &amp; Business Partnerships (tipid vs full website) • Ko-fi locked</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="togglePriceLockBtn" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700">
+              🔒 Prices Locked
+            </button>
+            <button type="button" id="resetProfilerPricingBtn" class="text-[10px] font-semibold px-2 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-rose-300 border border-stone-700">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-[11px] text-stone-300 bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" id="showPricingOnCanvas" checked class="rounded border-stone-600 text-emerald-500" />
+          <span>Show Ordinary + Business Partnership Pricing on Profile Canvas</span>
+        </label>
+
+        <div id="profilerPricingEditorList" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -1162,6 +1260,7 @@
         <!-- Notion Cover Banner -->
         <div id="notionCoverBanner" class="notion-cover h-28 sm:h-36 w-full relative overflow-hidden">
           <img id="previewCoverImg" alt="Cover photo" class="hidden w-full h-full object-cover" />
+          <div id="occasionCoverArt" class="pointer-events-none absolute inset-0 overflow-hidden z-[1]" aria-hidden="true"></div>
           <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold border z-10" style="background: var(--p-card); border-color: var(--p-border); color: var(--p-text);">
             <span id="coverPlatformBadge">📘 Facebook Mode</span>
           </div>
@@ -1230,6 +1329,9 @@
           <!-- Active 33 Advances Telemetry & Module Showcase -->
           <div id="activeAdvancesStrip" class="mt-5"></div>
 
+          <!-- Artistic Pricing & Packages Showcase (Ordinary Users & Business Partnerships) -->
+          <div id="profilerPricingSection" class="mt-6"></div>
+
           <!-- Notion Extended Note / Persona Story Block -->
           <div class="mt-5 pt-4 border-t text-xs leading-relaxed" style="border-color: var(--p-border); color: var(--p-muted);">
             <span class="font-bold uppercase tracking-wider mr-1.5" style="color: var(--p-accent);">Persona / Workspace Note:</span>
@@ -1265,10 +1367,10 @@
       </div>
     </div>
 
-    <!-- Inline Promo Text / Link & Newsletter Prompt Drawer -->
+    <!-- Inline Promo Text / Locked Ko-fi Link Drawer -->
     <div id="promoEditDrawer" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t border-stone-800 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
       <input type="text" id="inPromoText" placeholder="Editable flashing newsletter / promo text..." class="md:col-span-6 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
-      <input type="text" id="inPromoUrl" placeholder="Optional Ko-fi or Newsletter URL (https://ko-fi.com/handlevaultofficial)" class="md:col-span-4 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-stone-100" />
+      <input type="text" id="inPromoUrl" value="https://ko-fi.com/handlevaultofficial" readonly disabled aria-readonly="true" title="Ko-fi link is locked to https://ko-fi.com/handlevaultofficial" class="md:col-span-4 bg-stone-900/70 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono cursor-not-allowed opacity-90" />
       <div class="md:col-span-2 flex gap-1.5 justify-end">
         <button type="button" id="resetPromoBtn" class="text-[10px] font-semibold px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700">Reset</button>
         <button type="button" id="closePromoEditBtn" class="text-[10px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white">Done</button>
@@ -1430,6 +1532,43 @@
 
     const ALL_FEATURE_IDS = PRO_FEATURES_33.map(f => f.id);
     const CORE_FEATURE_IDS = PRO_FEATURES_33.filter(f => f.tier === "Core").map(f => f.id);
+
+    // ---- 33 Customer Life Occasion Slots ----
+    const LIFE_OCCASION_SLOTS_33 = [
+      { id: "occ_01", num: 1, title: "Birthday Milestone", icon: "🎂", motif: "celebration", moodAccent: "#E11D48", promoMessage: "🎂 Celebrating a Birthday Milestone — Check out my bio links & wish jar!" },
+      { id: "occ_02", num: 2, title: "Graduation Day", icon: "🎓", motif: "sparkles", moodAccent: "#2563EB", promoMessage: "🎓 Fresh Graduate! Explore my portfolio, resume & next chapter links." },
+      { id: "occ_03", num: 3, title: "Career Promotion", icon: "📈", motif: "geometric", moodAccent: "#059669", promoMessage: "📈 Level Up! Newly promoted—connect with me on LinkedIn & Ko-fi." },
+      { id: "occ_04", num: 4, title: "New Job Chapter", icon: "💼", motif: "geometric", moodAccent: "#0D9488", promoMessage: "💼 Starting a New Role! Say hello and explore my featured projects." },
+      { id: "occ_05", num: 5, title: "Business / Shop Launch", icon: "🚀", motif: "sparkles", moodAccent: "#D97706", promoMessage: "🚀 Grand Launch Day! Support our new shop & digital drops on Ko-fi!" },
+      { id: "occ_06", num: 6, title: "First Home / Moving In", icon: "🏡", motif: "floral", moodAccent: "#16A34A", promoMessage: "🏡 New Keys, New Space! Housewarming links & cozy desk updates below." },
+      { id: "occ_07", num: 7, title: "Engagement Milestone", icon: "💍", motif: "sparkles", moodAccent: "#DB2777", promoMessage: "💍 She/He Said Yes! Sharing our engagement story & celebration links." },
+      { id: "occ_08", num: 8, title: "Wedding Day", icon: "💐", motif: "floral", moodAccent: "#BE185D", promoMessage: "💐 Wedding Celebration Hub — Photo memories, RSVP & gift links inside!" },
+      { id: "occ_09", num: 9, title: "Anniversary Celebration", icon: "🥂", motif: "celebration", moodAccent: "#9333EA", promoMessage: "🥂 Happy Anniversary! Marking another year of love, growth & adventures." },
+      { id: "occ_10", num: 10, title: "Parenthood / Baby Welcome", icon: "🍼", motif: "floral", moodAccent: "#EC4899", promoMessage: "🍼 Welcoming Our Little One! Baby registry, updates & family wish list." },
+      { id: "occ_11", num: 11, title: "Board Exam / License Pass", icon: "📜", motif: "sparkles", moodAccent: "#047857", promoMessage: "📜 Officially Licensed! Thank you for every prayer & coffee treat!" },
+      { id: "occ_12", num: 12, title: "Solo Travel Adventure", icon: "✈️", motif: "geometric", moodAccent: "#0284C7", promoMessage: "✈️ Out Exploring the World! Follow travel dispatches & digital postcards." },
+      { id: "occ_13", num: 13, title: "Creative Launch", icon: "🎨", motif: "sparkles", moodAccent: "#7C3AED", promoMessage: "🎨 New Creative Release Out Now! Grab templates & packs on Ko-fi!" },
+      { id: "occ_14", num: 14, title: "Savings & Debt-Free Win", icon: "🪙", motif: "geometric", moodAccent: "#15803D", promoMessage: "🪙 Financial Milestone Unlocked! Sharing my favorite budgeting tools." },
+      { id: "occ_15", num: 15, title: "Reset & Healing Season", icon: "🌿", motif: "zen", moodAccent: "#2F6B48", promoMessage: "🌿 In a Quiet Reset & Healing Era — Slow mornings, journals & calm vibes." },
+      { id: "occ_16", num: 16, title: "Fitness & Health Goal", icon: "🏃", motif: "sparkles", moodAccent: "#EA580C", promoMessage: "🏃 Consistency Pays Off! Tracking habits, runs & wellness milestones." },
+      { id: "occ_17", num: 17, title: "Scholarship / Academic Win", icon: "📚", motif: "geometric", moodAccent: "#1D4ED8", promoMessage: "📚 New Academic Milestone! Study notes, research & Notion hub inside." },
+      { id: "occ_18", num: 18, title: "Freelance 1st Client", icon: "💻", motif: "geometric", moodAccent: "#0F766E", promoMessage: "💻 Open for Commissions & Projects — Book or support via Ko-fi!" },
+      { id: "occ_19", num: 19, title: "Pet Adoption Day", icon: "🐾", motif: "floral", moodAccent: "#B45309", promoMessage: "🐾 Meet Our New Rescue Buddy! Treats & updates linked below." },
+      { id: "occ_20", num: 20, title: "Family Reunion", icon: "🫶", motif: "floral", moodAccent: "#DC2626", promoMessage: "🫶 Family Reunion Weekend — Shared albums, schedule & greetings!" },
+      { id: "occ_21", num: 21, title: "Housewarming Gathering", icon: "🕯️", motif: "celebration", moodAccent: "#B45309", promoMessage: "🕯️ Warm Hearth & Open Doors — Join our cozy housewarming celebration." },
+      { id: "occ_22", num: 22, title: "Music / Art Showcase", icon: "🎶", motif: "sparkles", moodAccent: "#9333EA", promoMessage: "🎶 Live Art & Music Drop! Listen, view gallery & grab merch on Ko-fi." },
+      { id: "occ_23", num: 23, title: "Language Fluency Win", icon: "🗣️", motif: "geometric", moodAccent: "#0891B2", promoMessage: "🗣️ New Language Unlocked! Sharing study decks & bilingual notes." },
+      { id: "occ_24", num: 24, title: "Clean Habit Streak", icon: "🕊️", motif: "zen", moodAccent: "#059669", promoMessage: "🕊️ Proud of This Daily Streak! One calm step at a time." },
+      { id: "occ_25", num: 25, title: "Slow Living / Detox", icon: "🍵", motif: "zen", moodAccent: "#3F7A10", promoMessage: "🍵 Offline-First & Matcha-Powered — Less noise, more mindful making." },
+      { id: "occ_26", num: 26, title: "Community Volunteer Day", icon: "🤝", motif: "floral", moodAccent: "#166534", promoMessage: "🤝 Giving Back Together — Community links & mutual aid updates." },
+      { id: "occ_27", num: 27, title: "First Published Work", icon: "✍️", motif: "sparkles", moodAccent: "#92400E", promoMessage: "✍️ Just Published! Read my latest zine, essay, or digital guide." },
+      { id: "occ_28", num: 28, title: "Marathon / Trail Finish", icon: "⛰️", motif: "geometric", moodAccent: "#1B4D3E", promoMessage: "⛰️ Crossed the Finish Line! Race recap & next trail goals inside." },
+      { id: "occ_29", num: 29, title: "Golden Decade Milestone", icon: "✨", motif: "celebration", moodAccent: "#BE123C", promoMessage: "✨ Entering a Brand New Decade! Grateful for everyone on this journey." },
+      { id: "occ_30", num: 30, title: "Appreciation & Thank You", icon: "🌺", motif: "floral", moodAccent: "#C81E4A", promoMessage: "🌺 Heartfelt Thank You to All Supporters & Friends — You keep this going!" },
+      { id: "occ_31", num: 31, title: "Retirement / Encore", icon: "🌅", motif: "zen", moodAccent: "#B45309", promoMessage: "🌅 Golden Encore Chapter! Hobbies, travel & passion projects ahead." },
+      { id: "occ_32", num: 32, title: "Gratitude & Reflection", icon: "📓", motif: "zen", moodAccent: "#365734", promoMessage: "📓 Yearly Gratitude Log — Wins, lessons & favorite creations." },
+      { id: "occ_33", num: 33, title: "Personal Reinvention", icon: "🦋", motif: "sparkles", moodAccent: "#6D28D9", promoMessage: "🦋 Reinvented & Ready! New bio, new aesthetic & fresh digital vault." }
+    ];
 
     // ---- 33 Custom Ideas Module ----
     const CUSTOM_IDEAS_33 = [
@@ -1867,8 +2006,10 @@
       rainy_window: { label: "🌧️ Study Corner", icon: "🌧️", vibe: "Place / Atmosphere Persona", accent: "#2B6B58", red: "#D6203F", kind: "place" }
     };
 
+    const LOCKED_KOFI_URL = "https://ko-fi.com/handlevaultofficial";
+
     const DEFAULT_LINKS = [
-      { icon: "☕", title: "Support on Ko-fi", subtitle: "Pay via card or PayPal (no account needed)", url: "ko-fi.com/handlevaultofficial" },
+      { icon: "☕", title: "Support on Ko-fi", subtitle: "Pay via card or PayPal (no account needed)", url: LOCKED_KOFI_URL },
       { icon: "📄", title: "Crisp Resume & CV Studio", subtitle: "2-page recruiter-ready resume builder", url: "#resume-studio" },
       { icon: "💼", title: "LinkedIn & Portfolio", subtitle: "Experience, projects & collaborations", url: "#linkedin" },
       { icon: "🛍️", title: "Featured Digital Templates", subtitle: "Ready-to-use Notion & web tools", url: "#templates" }
@@ -1888,18 +2029,69 @@
     let petGreetingStep = 0;
 
     const DEFAULT_PROMO_TEXT = "✨ New JSON Theme Packs on Ko-fi — Grab the 8-theme bundle or join the HandleVault list!";
-    const DEFAULT_PROMO_URL = "https://ko-fi.com/handlevaultofficial";
+    const DEFAULT_PROMO_URL = LOCKED_KOFI_URL;
+
+    const DEFAULT_PRICING_PACKAGES = [
+      {
+        id: "pkg_ordinary_starter",
+        segment: "ordinary",
+        segmentLabel: "Ordinary Users / Creators",
+        icon: "✨",
+        badge: "Ordinary Starter",
+        title: "Personal Bio & 33 Occasions Pack",
+        priceLabel: "$3",
+        priceNote: "Locked Price • One-time on Ko-fi",
+        ctaLabel: "☕ Grab Starter on Ko-fi",
+        inclusions: [
+          "5-in-1 Bio Fit (FB, IG, TikTok, LinkedIn, Ko-fi)",
+          "16 Presets + 33 Life Occasion Slots & SVG Arts",
+          "Offline QR Code PNG & Shareable Profile Link"
+        ]
+      },
+      {
+        id: "pkg_ordinary_pro",
+        segment: "ordinary",
+        segmentLabel: "Ordinary Users / Creators",
+        icon: "🎨",
+        badge: "Ordinary Creator Pro",
+        title: "Full 33 Pets & JSON v6 Studio",
+        priceLabel: "$6",
+        priceNote: "Locked Price • Instant JSON Bundle",
+        ctaLabel: "☕ Unlock Pro Bundle on Ko-fi",
+        inclusions: [
+          "All 33 Receptionist Pets + Animated Backgrounds",
+          "33 Pro Advances & 33 Custom Ideas Module",
+          "JSON v6 Theme Export & Bottom Promo Strip"
+        ]
+      },
+      {
+        id: "pkg_business_partnership",
+        segment: "business",
+        segmentLabel: "Business Partnerships (Website-Saver)",
+        icon: "🤝",
+        badge: "Business Partnership",
+        title: "Tipid Business & Partner Profiler",
+        priceLabel: "$15",
+        priceNote: "Locked Price • Save vs. Full Website",
+        ctaLabel: "☕ Partner via Ko-fi",
+        inclusions: [
+          "Save on expensive website builds—ready all-in-one profiler",
+          "Custom brand look, business links & flashing promo bar",
+          "33 Life/Campaign Slots, Pet Concierge & Locked Ko-fi Pay"
+        ]
+      }
+    ];
 
     const state = {
       activePlatform: "facebook",
-      kofiUrl: "ko-fi.com/handlevaultofficial",
+      kofiUrl: LOCKED_KOFI_URL,
       kofiRequiresAccount: false,
       kofiSupportLabel: "Support on Ko-fi",
       kofiNote: "No Ko-fi account needed for supporters—can pay via card or PayPal.",
       targetPaymentBuyer: "paypal_stripe",
       targetPaymentNote: "Target buyers with PayPal, Stripe, or international card—not GCash-only local buyers.",
       promoStripText: DEFAULT_PROMO_TEXT,
-      promoStripUrl: DEFAULT_PROMO_URL,
+      promoStripUrl: LOCKED_KOFI_URL,
       newsletterEmailNote: "",
       presetKey: "handlevault",
       uiStyle: "notion",
@@ -1910,6 +2102,11 @@
       scanlineOpacity: 0,
       holoBorder: false,
       petId: "pet_01",
+      occasionId: "none",
+      customOccasions: {},
+      showPricing: true,
+      pricingLocked: true,
+      pricingPackages: DEFAULT_PRICING_PACKAGES.map(p => ({ ...p, inclusions: [...p.inclusions] })),
       enabledFeatures: [...ALL_FEATURE_IDS],
       personaKind: "inanimate",
       profileType: "inanimate",
@@ -1926,12 +2123,45 @@
       bio: "A calm matcha mug & desk workspace persona sharing clean web apps, Notion packs & cozy workflows. 🍵✨",
       extendedAbout: "Inanimate object persona for Crisp Suite & HandleVault—turning everyday objects, setups, and brand marks into clean Notion-style profiles.",
       links: [
-        { icon: "☕", title: "Support on Ko-fi", subtitle: "Grab Notion Theme Packs & tip jar", url: "ko-fi.com/handlevaultofficial" },
+        { icon: "☕", title: "Support on Ko-fi", subtitle: "Grab Notion Theme Packs & tip jar", url: LOCKED_KOFI_URL },
         { icon: "📄", title: "Crisp Resume & CV Studio", subtitle: "2-page recruiter-ready resume builder", url: "#resume-studio" },
         { icon: "💼", title: "LinkedIn & Portfolio", subtitle: "Experience, projects & collaborations", url: "#linkedin" },
         { icon: "🛍️", title: "Featured Digital Templates", subtitle: "Ready-to-use Notion & web tools", url: "#templates" }
       ]
     };
+
+    function isKofiLinkItem(item) {
+      if (!item || typeof item !== "object") return false;
+      const u = String(item.url || "").toLowerCase();
+      const t = String(item.title || "").toLowerCase();
+      return u.includes("ko-fi.com") || t.includes("ko-fi") || t.includes("theme bundle");
+    }
+
+    function enforceLockedKofi() {
+      state.kofiUrl = LOCKED_KOFI_URL;
+      state.promoStripUrl = LOCKED_KOFI_URL;
+      if (state.theme && typeof state.theme === "object") {
+        delete state.theme.kofiUrl;
+        delete state.theme.promoStripUrl;
+      }
+      if (!Array.isArray(state.links)) {
+        state.links = DEFAULT_LINKS.map(l => ({ ...l }));
+      }
+      state.links.forEach(l => {
+        if (l && isKofiLinkItem(l)) {
+          l.url = LOCKED_KOFI_URL;
+        }
+      });
+      if (!Array.isArray(state.pricingPackages) || !state.pricingPackages.length) {
+        state.pricingPackages = DEFAULT_PRICING_PACKAGES.map(p => ({ ...p, inclusions: [...p.inclusions], ctaUrl: LOCKED_KOFI_URL }));
+      } else {
+        state.pricingPackages.forEach(p => {
+          if (p && typeof p === "object") {
+            p.ctaUrl = LOCKED_KOFI_URL;
+          }
+        });
+      }
+    }
 
     function hasFeature(id) {
       return Array.isArray(state.enabledFeatures) && state.enabledFeatures.includes(id);
@@ -1966,6 +2196,7 @@
 
     let saveBadgeTimer = null;
     function saveState() {
+      enforceLockedKofi();
       setSaveBadge("saving");
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -2132,6 +2363,7 @@
           if (Array.isArray(state.theme.enabledFeatures)) state.enabledFeatures = state.theme.enabledFeatures;
           state.presetKey = "custom";
         }
+        enforceLockedKofi();
         return true;
       } catch {
         return false;
@@ -2304,14 +2536,14 @@
     }
 
     function ensureKofiLinkInState() {
-      if (!Array.isArray(state.links)) state.links = [...DEFAULT_LINKS];
-      const hasKofi = state.links.some(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
+      enforceLockedKofi();
+      const hasKofi = state.links.some(l => isKofiLinkItem(l));
       if (!hasKofi) {
         state.links.unshift({
           icon: "☕",
           title: state.kofiSupportLabel || "Support on Ko-fi",
           subtitle: state.kofiRequiresAccount ? "Ko-fi account sign-in noted" : "Pay via card or PayPal (no account needed)",
-          url: state.kofiUrl || "ko-fi.com/handlevaultofficial"
+          url: LOCKED_KOFI_URL
         });
       }
     }
@@ -2323,10 +2555,15 @@
           const parsed = JSON.parse(raw);
           Object.assign(state, parsed);
           if (parsed.theme) state.theme = { ...THEME_PRESETS.handlevault, ...parsed.theme, ...sanitizeTheme(parsed.theme) };
-          if (state.kofiUrl === "ko-fi.com/handlevault") state.kofiUrl = "ko-fi.com/handlevaultofficial";
-          if (Array.isArray(state.links)) state.links.forEach(l => { if (l && l.url === "ko-fi.com/handlevault") l.url = "ko-fi.com/handlevaultofficial"; });
           if (!Array.isArray(state.enabledFeatures)) state.enabledFeatures = [...ALL_FEATURE_IDS];
           if (!state.petId) state.petId = "pet_01";
+          if (!state.occasionId) state.occasionId = "none";
+          if (!state.customOccasions || typeof state.customOccasions !== "object") state.customOccasions = {};
+          if (state.showPricing == null) state.showPricing = true;
+          if (state.pricingLocked == null) state.pricingLocked = true;
+          if (!Array.isArray(state.pricingPackages) || !state.pricingPackages.length) {
+            state.pricingPackages = DEFAULT_PRICING_PACKAGES.map(p => ({ ...p, inclusions: [...p.inclusions] }));
+          }
           if (!state.hudAccent) state.hudAccent = state.theme.hudAccent || state.theme.accent || "#10b981";
           if (state.scanlineOpacity == null) state.scanlineOpacity = Number(state.theme.scanlineOpacity || 0);
           if (state.holoBorder == null) state.holoBorder = Boolean(state.theme.holoBorder);
@@ -2334,6 +2571,7 @@
       } catch {}
       decodeSharePayload(window.location.hash || "");
       ensureKofiLinkInState();
+      enforceLockedKofi();
     }
 
     function fontFamilyCss(fontKey) {
@@ -2405,20 +2643,24 @@
     }
 
     function renderLinksEditor() {
+      enforceLockedKofi();
       const container = document.getElementById("linksEditorList");
       container.innerHTML = "";
       state.links.forEach((item, idx) => {
+        const lockedKofi = isKofiLinkItem(item);
         const row = document.createElement("div");
         row.className = "bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-1.5";
         row.innerHTML = `
           <div class="flex items-center gap-1.5">
             <input type="text" data-idx="${idx}" data-field="icon" value="${esc(item.icon || "🔗")}" maxlength="4" class="link-input w-11 bg-stone-900 border border-stone-700 rounded px-2 py-1 text-xs text-center text-stone-100" />
             <input type="text" data-idx="${idx}" data-field="title" value="${esc(item.title || "")}" placeholder="Card Title" class="link-input flex-1 bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-xs text-stone-100" />
-            <button type="button" data-del="${idx}" class="del-link-btn text-xs text-rose-400 hover:text-rose-300 px-1.5 font-bold" title="Remove">✕</button>
+            ${lockedKofi
+              ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 shrink-0" title="Locked to official HandleVault Ko-fi">🔒</span>`
+              : `<button type="button" data-del="${idx}" class="del-link-btn text-xs text-rose-400 hover:text-rose-300 px-1.5 font-bold" title="Remove">✕</button>`}
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <input type="text" data-idx="${idx}" data-field="subtitle" value="${esc(item.subtitle || "")}" placeholder="Short subtitle" class="link-input bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-[11px] text-stone-300" />
-            <input type="text" data-idx="${idx}" data-field="url" value="${esc(item.url || "")}" placeholder="https://..." class="link-input bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-[11px] text-stone-300" />
+            <input type="text" data-idx="${idx}" data-field="url" value="${esc(lockedKofi ? LOCKED_KOFI_URL : (item.url || ""))}" ${lockedKofi ? 'readonly disabled aria-readonly="true" title="Locked to official HandleVault Ko-fi"' : 'placeholder="https://..."'} class="link-input bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-[11px] ${lockedKofi ? "text-emerald-300 font-mono cursor-not-allowed opacity-90" : "text-stone-300"}" />
           </div>
         `;
         container.appendChild(row);
@@ -2429,7 +2671,12 @@
           const i = Number(e.target.dataset.idx);
           const f = e.target.dataset.field;
           if (state.links[i]) {
-            state.links[i][f] = e.target.value;
+            if (f === "url" && (isKofiLinkItem(state.links[i]) || String(e.target.value || "").toLowerCase().includes("ko-fi.com"))) {
+              state.links[i].url = LOCKED_KOFI_URL;
+              e.target.value = LOCKED_KOFI_URL;
+            } else {
+              state.links[i][f] = e.target.value;
+            }
             saveState();
             renderPreviewOnly();
           }
@@ -2439,6 +2686,7 @@
       container.querySelectorAll(".del-link-btn").forEach(btn => {
         btn.addEventListener("click", e => {
           const i = Number(e.target.dataset.del);
+          if (isKofiLinkItem(state.links[i])) return;
           state.links.splice(i, 1);
           saveState();
           renderLinksEditor();
@@ -2511,7 +2759,7 @@
             <p class="text-xs leading-relaxed" style="color: var(--p-text);">${esc(state.extendedAbout || state.bio)}</p>
             <div class="pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="border-color: var(--p-border);">
               <span style="color: var(--p-muted);">💳 <strong>Card Checkout:</strong> ${acctNote}</span>
-              <a href="${esc(normUrl(state.kofiUrl))}" target="_blank" rel="noopener noreferrer" class="font-semibold underline truncate" style="color: var(--p-accent);">${esc(state.kofiUrl || "ko-fi.com/handlevaultofficial")}</a>
+              <a href="${esc(LOCKED_KOFI_URL)}" target="_blank" rel="noopener noreferrer" class="font-semibold underline truncate" style="color: var(--p-accent);">ko-fi.com/handlevaultofficial</a>
             </div>
           </div>
         `;
@@ -2519,6 +2767,7 @@
     }
 
     function renderPreviewOnly() {
+      enforceLockedKofi();
       applyThemeVariables();
       const plat = PLATFORMS[state.activePlatform] || PLATFORMS.facebook;
       const uiStyle = (state.theme.uiStyle || state.uiStyle || "notion").toUpperCase();
@@ -2562,7 +2811,7 @@
       const actionBox = document.getElementById("platformActionGroup");
       if (state.activePlatform === "kofi") {
         actionBox.innerHTML = `
-          <a href="${esc(normUrl(state.kofiUrl))}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm inline-block" style="background: var(--p-red);">☕ ${esc(state.kofiSupportLabel || "Support on Ko-fi")}</a>
+          <a href="${esc(LOCKED_KOFI_URL)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm inline-block" style="background: var(--p-red);">☕ ${esc(state.kofiSupportLabel || "Support on Ko-fi")}</a>
           <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border" style="background: var(--p-card); border-color: var(--p-border);">Card / PayPal</span>
         `;
       } else if (state.activePlatform === "linkedin") {
@@ -2577,7 +2826,9 @@
         `;
       }
 
+      const activeOcc = typeof getEffectiveOccasion === "function" ? getEffectiveOccasion(state.occasionId) : null;
       const pills = [
+        activeOcc ? `${activeOcc.icon} ${activeOcc.title} (#${activeOcc.num}/33)` : null,
         state.personaKind ? `🧩 Type: ${state.personaKind}` : null,
         state.role ? `🏷️ ${state.role}` : null,
         state.statusTag ? `🟢 ${state.statusTag}` : null,
@@ -2586,6 +2837,8 @@
       document.getElementById("propertyPillsRow").innerHTML = pills
         .map(p => `<span class="text-xs font-medium px-2.5 py-1 rounded-md notion-tag">${esc(p)}</span>`)
         .join("");
+
+      if (typeof renderOccasionArtOnCanvas === "function") renderOccasionArtOnCanvas();
 
       const rawBio = state.bio || "";
       const len = rawBio.length;
@@ -2628,6 +2881,7 @@
 
       renderReceptionistPetOnCanvas();
       renderActiveFeaturesOnCanvas();
+      if (typeof renderProfilerPricingOnCanvas === "function") renderProfilerPricingOnCanvas();
       updateShareLinkField();
     }
 
@@ -2806,6 +3060,7 @@
     }
 
     function renderBottomPromoStrip() {
+      enforceLockedKofi();
       const linkEl = document.getElementById("promoFlashLink");
       const inText = document.getElementById("inPromoText");
       const inUrl = document.getElementById("inPromoUrl");
@@ -2813,23 +3068,16 @@
       const emailIn = document.getElementById("inNewsletterEmail");
 
       const txt = (state.promoStripText || "").trim() || DEFAULT_PROMO_TEXT;
-      const rawUrl = (state.promoStripUrl || "").trim();
-      const safeHref = rawUrl ? normUrl(rawUrl) : "";
 
       if (linkEl) {
         linkEl.textContent = txt;
-        if (safeHref && safeHref !== "#") {
-          linkEl.setAttribute("href", safeHref);
-          linkEl.setAttribute("target", "_blank");
-          linkEl.setAttribute("rel", "noopener noreferrer");
-        } else {
-          linkEl.setAttribute("href", "#bottomPromoStrip");
-          linkEl.removeAttribute("target");
-        }
+        linkEl.setAttribute("href", LOCKED_KOFI_URL);
+        linkEl.setAttribute("target", "_blank");
+        linkEl.setAttribute("rel", "noopener noreferrer");
       }
       if (inText && inText.value !== state.promoStripText) inText.value = state.promoStripText || DEFAULT_PROMO_TEXT;
-      if (inUrl && inUrl.value !== state.promoStripUrl) inUrl.value = state.promoStripUrl || "";
-      if (kofiA) kofiA.href = (safeHref && safeHref !== "#") ? safeHref : DEFAULT_PROMO_URL;
+      if (inUrl) inUrl.value = LOCKED_KOFI_URL;
+      if (kofiA) kofiA.href = LOCKED_KOFI_URL;
       if (emailIn && state.newsletterEmailNote && !emailIn.value) emailIn.value = state.newsletterEmailNote;
     }
 
@@ -3001,6 +3249,118 @@
       });
     }
 
+    function getEffectiveOccasion(occId) {
+      if (!occId || occId === "none") return null;
+      const base = LIFE_OCCASION_SLOTS_33.find(o => o.id === occId);
+      if (!base) return null;
+      const custom = (state.customOccasions && state.customOccasions[occId]) || {};
+      return {
+        ...base,
+        title: (custom.title && custom.title.trim()) ? custom.title.trim() : base.title,
+        moodAccent: HEX_RE.test(custom.moodAccent || "") ? custom.moodAccent : base.moodAccent,
+        motif: ["celebration", "sparkles", "floral", "geometric", "zen"].includes(custom.motif) ? custom.motif : base.motif,
+        promoMessage: (custom.promoMessage && custom.promoMessage.trim()) ? custom.promoMessage.trim() : base.promoMessage
+      };
+    }
+
+    function buildOccasionSvgMarkup(motif, color) {
+      const c = esc(color || "#e11d48");
+      if (motif === "floral") {
+        return `
+          <svg class="occasion-art-svg absolute top-2 left-3 w-16 h-16 opacity-65" viewBox="0 0 64 64" fill="none">
+            <path d="M8 50C12 28 24 14 48 10" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="5" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.4"/>
+            <circle cx="36" cy="14" r="4" fill="${c}" fill-opacity="0.28"/>
+            <circle cx="15" cy="36" r="3.5" fill="${c}" fill-opacity="0.22"/>
+          </svg>
+          <svg class="occasion-art-svg absolute bottom-2 right-3 w-14 h-14 opacity-55 rotate-180" viewBox="0 0 64 64" fill="none">
+            <path d="M8 50C12 28 24 14 48 10" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="4" fill="${c}" fill-opacity="0.25"/>
+          </svg>`;
+      }
+      if (motif === "geometric") {
+        return `
+          <svg class="occasion-art-svg absolute top-2 left-3 w-16 h-16 opacity-60" viewBox="0 0 64 64" fill="none">
+            <path d="M8 46V12H42" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+            <rect x="16" y="18" width="14" height="14" rx="2" stroke="${c}" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <circle cx="16" cy="18" r="2.5" fill="${c}"/>
+          </svg>
+          <svg class="occasion-art-svg absolute bottom-2 right-3 w-14 h-14 opacity-50" viewBox="0 0 64 64" fill="none">
+            <path d="M56 18V52H22" stroke="${c}" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="40,34 48,46 32,46" stroke="${c}" stroke-width="1.4" fill="${c}" fill-opacity="0.16"/>
+          </svg>`;
+      }
+      if (motif === "zen") {
+        return `
+          <svg class="occasion-art-svg absolute top-2 left-3 w-16 h-16 opacity-60" viewBox="0 0 64 64" fill="none">
+            <circle cx="26" cy="26" r="16" stroke="${c}" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <path d="M18 32C24 22 34 18 42 18C38 28 28 36 18 32Z" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="1.4"/>
+          </svg>`;
+      }
+      if (motif === "celebration") {
+        return `
+          <svg class="occasion-art-svg absolute top-2 left-3 w-20 h-16 opacity-70" viewBox="0 0 80 64" fill="none">
+            <path d="M12 48L24 18L44 38L12 48Z" fill="${c}" fill-opacity="0.18" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="52" cy="16" r="3" fill="${c}"/>
+            <circle cx="64" cy="28" r="2.5" fill="${c}" fill-opacity="0.7"/>
+            <path d="M36 14L40 20M58 10L56 17" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`;
+      }
+      // sparkles default
+      return `
+        <svg class="occasion-art-svg absolute top-2 left-3 w-16 h-16 opacity-70" viewBox="0 0 64 64" fill="none">
+          <path d="M24 8L27 21L40 24L27 27L24 40L21 27L8 24L21 21L24 8Z" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="46" cy="16" r="2.5" fill="${c}"/>
+          <circle cx="42" cy="40" r="2" fill="${c}" fill-opacity="0.75"/>
+        </svg>`;
+    }
+
+    function renderOccasionArtOnCanvas() {
+      const container = document.getElementById("occasionCoverArt");
+      if (!container) return;
+      const occ = getEffectiveOccasion(state.occasionId);
+      if (!occ) {
+        container.innerHTML = "";
+        return;
+      }
+      document.documentElement.style.setProperty("--p-occasion-accent", occ.moodAccent);
+      container.innerHTML = `
+        ${buildOccasionSvgMarkup(occ.motif, occ.moodAccent)}
+        <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shadow-sm flex items-center gap-1" style="background: var(--p-card); border-color: ${esc(occ.moodAccent)}; color: var(--p-text);">
+          <span>${esc(occ.icon)}</span>
+          <span>${esc(occ.title)}</span>
+        </div>
+      `;
+    }
+
+    function renderOccasionPicker() {
+      const sel = document.getElementById("occasionSelect");
+      if (sel) {
+        sel.innerHTML = `<option value="none">✨ None (Standard Profile Frame)</option>` +
+          LIFE_OCCASION_SLOTS_33.map(o => {
+            const eff = getEffectiveOccasion(o.id) || o;
+            return `<option value="${esc(o.id)}">#${o.num} ${esc(o.icon)} ${esc(eff.title)}</option>`;
+          }).join("");
+        sel.value = state.occasionId || "none";
+      }
+      const occ = getEffectiveOccasion(state.occasionId);
+      const tIn = document.getElementById("inOccasionTitle");
+      const mSel = document.getElementById("pickOccasionMotif");
+      const cPick = document.getElementById("pickOccasionAccent");
+      const pIn = document.getElementById("inOccasionPromo");
+      if (occ) {
+        if (tIn) tIn.value = occ.title;
+        if (mSel) mSel.value = occ.motif;
+        if (cPick) cPick.value = occ.moodAccent;
+        if (pIn) pIn.value = occ.promoMessage;
+      } else {
+        if (tIn) tIn.value = "";
+        if (mSel) mSel.value = "celebration";
+        if (cPick) cPick.value = "#e11d48";
+        if (pIn) pIn.value = "";
+      }
+    }
+
     function syncInputsFromState() {
       document.getElementById("themePackName").value = state.theme.themeName || "";
       document.getElementById("pickBg").value = state.theme.bg;
@@ -3031,7 +3391,7 @@
       document.getElementById("inStatusTag").value = state.statusTag;
       document.getElementById("inBio").value = state.bio;
       document.getElementById("inExtendedAbout").value = state.extendedAbout;
-      document.getElementById("inKofiUrl").value = state.kofiUrl || "ko-fi.com/handlevaultofficial";
+      document.getElementById("inKofiUrl").value = LOCKED_KOFI_URL;
       document.getElementById("inKofiLabel").value = state.kofiSupportLabel || "Support on Ko-fi";
       document.getElementById("inKofiRequiresAccount").checked = Boolean(state.kofiRequiresAccount);
 
@@ -3058,6 +3418,8 @@
       });
 
       renderPetsPicker();
+      if (typeof renderOccasionPicker === "function") renderOccasionPicker();
+      if (typeof renderProfilerPricingEditor === "function") renderProfilerPricingEditor();
 
       // Sync Saved Themes dropdown highlight if matching active themeName
       const savedSel = document.getElementById("savedThemeSelect");
@@ -3381,6 +3743,94 @@
       setStatus("⚡ Switched to Core Advances preset.");
     });
 
+    // ---- 33 Customer Life Occasion Slots Listeners ----
+    function saveOccasionField(field, val) {
+      if (!state.occasionId || state.occasionId === "none") return;
+      if (!state.customOccasions || typeof state.customOccasions !== "object") state.customOccasions = {};
+      if (!state.customOccasions[state.occasionId]) state.customOccasions[state.occasionId] = {};
+      state.customOccasions[state.occasionId][field] = val;
+      enforceLockedKofi();
+      saveState();
+      renderOccasionPicker();
+      renderPreviewOnly();
+    }
+
+    document.getElementById("occasionSelect").addEventListener("change", e => {
+      state.occasionId = e.target.value || "none";
+      const occ = getEffectiveOccasion(state.occasionId);
+      if (occ) {
+        state.promoStripText = occ.promoMessage;
+      } else {
+        state.promoStripText = DEFAULT_PROMO_TEXT;
+      }
+      enforceLockedKofi();
+      saveState();
+      renderOccasionPicker();
+      renderBottomPromoStrip();
+      renderPreviewOnly();
+      setStatus(occ ? `🎉 Occasion #${occ.num} "${occ.title}" active (Ko-fi locked)!` : "✨ Occasion frame cleared.");
+    });
+    document.getElementById("randomOccasionBtn").addEventListener("click", () => {
+      const pick = LIFE_OCCASION_SLOTS_33[Math.floor(Math.random() * LIFE_OCCASION_SLOTS_33.length)];
+      state.occasionId = pick.id;
+      const occ = getEffectiveOccasion(pick.id);
+      if (occ) state.promoStripText = occ.promoMessage;
+      enforceLockedKofi();
+      saveState();
+      renderOccasionPicker();
+      renderBottomPromoStrip();
+      renderPreviewOnly();
+      setStatus(`🎲 Applied Occasion #${pick.num} ${pick.icon} ${occ ? occ.title : pick.title}!`);
+    });
+    document.getElementById("cycleOccasionBtn").addEventListener("click", () => {
+      const idx = LIFE_OCCASION_SLOTS_33.findIndex(o => o.id === state.occasionId);
+      const next = LIFE_OCCASION_SLOTS_33[(idx + 1) % LIFE_OCCASION_SLOTS_33.length];
+      state.occasionId = next.id;
+      const occ = getEffectiveOccasion(next.id);
+      if (occ) state.promoStripText = occ.promoMessage;
+      enforceLockedKofi();
+      saveState();
+      renderOccasionPicker();
+      renderBottomPromoStrip();
+      renderPreviewOnly();
+      setStatus(`🎉 Next Occasion: #${next.num} ${next.icon} ${occ ? occ.title : next.title}`);
+    });
+    document.getElementById("inOccasionTitle").addEventListener("input", e => saveOccasionField("title", e.target.value));
+    document.getElementById("pickOccasionMotif").addEventListener("change", e => saveOccasionField("motif", e.target.value));
+    document.getElementById("pickOccasionAccent").addEventListener("input", e => saveOccasionField("moodAccent", e.target.value));
+    document.getElementById("inOccasionPromo").addEventListener("input", e => {
+      saveOccasionField("promoMessage", e.target.value);
+      if (state.occasionId && state.occasionId !== "none") {
+        state.promoStripText = e.target.value || DEFAULT_PROMO_TEXT;
+        saveState();
+        renderBottomPromoStrip();
+      }
+    });
+    document.getElementById("applyOccasionPromoBtn").addEventListener("click", () => {
+      const occ = getEffectiveOccasion(state.occasionId);
+      if (!occ) {
+        setStatus("ℹ️ Pumili muna ng Life Occasion slot sa dropdown.");
+        return;
+      }
+      state.promoStripText = occ.promoMessage;
+      enforceLockedKofi();
+      saveState();
+      renderBottomPromoStrip();
+      setStatus(`✨ Updated bottom flashing message for "${occ.title}"!`);
+    });
+    document.getElementById("resetOccasionSlotBtn").addEventListener("click", () => {
+      if (state.occasionId && state.customOccasions) {
+        delete state.customOccasions[state.occasionId];
+      }
+      const occ = getEffectiveOccasion(state.occasionId);
+      if (occ) state.promoStripText = occ.promoMessage;
+      saveState();
+      renderOccasionPicker();
+      renderBottomPromoStrip();
+      renderPreviewOnly();
+      setStatus("↺ Occasion slot customization reset.");
+    });
+
     // ---- Bottom Flashing Newsletter / Promo Strip Listeners ----
     document.getElementById("togglePromoEditBtn").addEventListener("click", () => {
       promoEditOpen = !promoEditOpen;
@@ -3407,17 +3857,12 @@
       saveState();
       renderBottomPromoStrip();
     });
-    document.getElementById("inPromoUrl").addEventListener("input", e => {
-      state.promoStripUrl = e.target.value;
-      saveState();
-      renderBottomPromoStrip();
-    });
     document.getElementById("resetPromoBtn").addEventListener("click", () => {
       state.promoStripText = DEFAULT_PROMO_TEXT;
-      state.promoStripUrl = DEFAULT_PROMO_URL;
+      state.promoStripUrl = LOCKED_KOFI_URL;
       saveState();
       renderBottomPromoStrip();
-      setStatus("↺ Promo strip text and Ko-fi link reset to default.");
+      setStatus("↺ Promo strip text reset to default (Ko-fi link locked to HandleVault).");
     });
     document.getElementById("saveNewsletterNoteBtn").addEventListener("click", () => {
       const val = (document.getElementById("inNewsletterEmail").value || "").trim();
@@ -3426,13 +3871,6 @@
       newsletterPromptOpen = false;
       document.getElementById("promoNewsletterPrompt").classList.add("hidden");
       setStatus(val ? `📩 Saved "${val}" locally! Visit Ko-fi to follow HandleVault updates.` : "📩 Follow HandleVault on Ko-fi for theme bundle drops!");
-    });
-    document.getElementById("promoFlashLink").addEventListener("click", e => {
-      if (!(state.promoStripUrl || "").trim()) {
-        e.preventDefault();
-        newsletterPromptOpen = true;
-        document.getElementById("promoNewsletterPrompt").classList.remove("hidden");
-      }
     });
 
     document.getElementById("modeInanimateBtn").addEventListener("click", () => {
@@ -3566,14 +4004,6 @@
       setStatus(`✨ Inserted template for ${PLATFORMS[state.activePlatform].name}!`);
     });
 
-    document.getElementById("inKofiUrl").addEventListener("input", e => {
-      state.kofiUrl = e.target.value;
-      const firstKofi = state.links.find(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
-      if (firstKofi) firstKofi.url = state.kofiUrl;
-      saveState();
-      renderLinksEditor();
-      renderPreviewOnly();
-    });
     document.getElementById("inKofiLabel").addEventListener("input", e => {
       state.kofiSupportLabel = e.target.value || "Support on Ko-fi";
       saveState();
@@ -3585,14 +4015,13 @@
       renderPreviewOnly();
     });
     document.getElementById("applyKofiPresetBtn").addEventListener("click", () => {
-      const urlVal = state.kofiUrl || "ko-fi.com/handlevaultofficial";
       const lblVal = state.kofiSupportLabel || "Support on Ko-fi";
-      const existingIdx = state.links.findIndex(l => (l.url || "").includes("ko-fi.com") || (l.title || "").toLowerCase().includes("ko-fi"));
+      const existingIdx = state.links.findIndex(l => isKofiLinkItem(l));
       const kofiCard = {
         icon: "☕",
         title: lblVal,
         subtitle: state.kofiRequiresAccount ? "Ko-fi account sign-in noted" : "Pay via card or PayPal (no account needed)",
-        url: urlVal
+        url: LOCKED_KOFI_URL
       };
       if (existingIdx >= 0) {
         state.links[existingIdx] = kofiCard;
@@ -3600,10 +4029,11 @@
         state.links.unshift(kofiCard);
       }
       state.activePlatform = "kofi";
+      enforceLockedKofi();
       saveState();
       renderLinksEditor();
       renderPreviewOnly();
-      setStatus("☕ Synced Ko-fi link card & switched to Ko-fi preview!");
+      setStatus("☕ Synced locked Ko-fi link card (https://ko-fi.com/handlevaultofficial)!");
     });
 
     document.getElementById("addLinkBtn").addEventListener("click", () => {
@@ -3733,11 +4163,14 @@
         if (first.petId) state.petId = first.petId;
         if (Array.isArray(first.enabledFeatures) && first.enabledFeatures.length) state.enabledFeatures = first.enabledFeatures;
         state.presetKey = "custom";
+        enforceLockedKofi();
         saveState();
         syncInputsFromState();
         renderFeaturesDrawer();
+        renderBottomPromoStrip();
+        renderLinksEditor();
         renderPreviewOnly();
-        setStatus(`📥 Na-import ang ${sanitizedList.length} themes (${esc(parsed.packType || "v5/v6")}) at na-apply ang "${first.themeName || "Imported Pack"}"!`);
+        setStatus(`📥 Na-import ang ${sanitizedList.length} themes (${esc(parsed.packType || "v5/v6")}) — locked ang Ko-fi sa HandleVault!`);
         return true;
       }
 
@@ -3762,11 +4195,14 @@
       savedThemes.unshift(merged);
       persistSavedThemes();
       renderSavedThemesDropdown();
+      enforceLockedKofi();
       saveState();
       syncInputsFromState();
       renderFeaturesDrawer();
+      renderBottomPromoStrip();
+      renderLinksEditor();
       renderPreviewOnly();
-      setStatus(`📥 Na-import (${parsed.packType || "v5/v6"}) at na-apply ang Theme Pack: "${merged.themeName || "Imported Theme"}"!`);
+      setStatus(`📥 Na-import (${parsed.packType || "v5/v6"}) at na-apply ang Theme Pack: "${merged.themeName || "Imported Theme"}" (Ko-fi locked)!`);
       return true;
     }
 
@@ -3795,11 +4231,11 @@
         } catch {}
       }
       state.activePlatform = "facebook";
-      state.kofiUrl = "ko-fi.com/handlevaultofficial";
+      state.kofiUrl = LOCKED_KOFI_URL;
       state.kofiRequiresAccount = false;
       state.kofiSupportLabel = "Support on Ko-fi";
       state.promoStripText = DEFAULT_PROMO_TEXT;
-      state.promoStripUrl = DEFAULT_PROMO_URL;
+      state.promoStripUrl = LOCKED_KOFI_URL;
       state.newsletterEmailNote = "";
       state.presetKey = "handlevault";
       state.uiStyle = "notion";
@@ -3810,6 +4246,11 @@
       state.scanlineOpacity = 0;
       state.holoBorder = false;
       state.petId = "pet_01";
+      state.occasionId = "none";
+      state.customOccasions = {};
+      state.showPricing = true;
+      state.pricingLocked = true;
+      state.pricingPackages = DEFAULT_PRICING_PACKAGES.map(p => ({ ...p, inclusions: [...p.inclusions] }));
       state.enabledFeatures = [...ALL_FEATURE_IDS];
       state.personaKind = "inanimate";
       state.profileType = "inanimate";
@@ -3830,11 +4271,164 @@
       syncInputsFromState();
       renderFeaturesDrawer();
       renderIdeasDrawer();
+      renderOccasionPicker();
       renderBottomPromoStrip();
       renderLinksEditor();
       renderPreviewOnly();
       setStatus("↺ Reset to default values and saved to browser.");
     });
+
+    function renderProfilerPricingOnCanvas() {
+      const box = document.getElementById("profilerPricingSection");
+      if (!box) return;
+      if (state.showPricing === false) {
+        box.innerHTML = "";
+        return;
+      }
+      const pkgs = Array.isArray(state.pricingPackages) && state.pricingPackages.length
+        ? state.pricingPackages
+        : DEFAULT_PRICING_PACKAGES;
+      const ordinary = pkgs.filter(p => p.segment !== "business");
+      const business = pkgs.filter(p => p.segment === "business");
+
+      const cardHtml = (pkg, isBiz) => {
+        const bullets = Array.isArray(pkg.inclusions) ? pkg.inclusions : String(pkg.inclusions || "").split("\n").filter(Boolean);
+        return `
+          <div class="notion-card p-3.5 flex flex-col justify-between gap-3 relative overflow-hidden" style="border-width: ${isBiz ? "2px" : "1px"}; border-color: ${isBiz ? "var(--p-red)" : "var(--p-border)"};">
+            <svg class="occasion-art-svg absolute -bottom-2 -right-2 w-14 h-14 opacity-15 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="44" cy="44" r="14" stroke="currentColor" stroke-width="1.6" style="color: ${isBiz ? "var(--p-red)" : "var(--p-accent)"};" />
+              <path d="M18 48L48 18" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" style="color: var(--p-accent);" />
+            </svg>
+            <div class="space-y-2 relative z-10">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: ${isBiz ? "var(--p-red)" : "var(--p-callout)"}; color: ${isBiz ? "#ffffff" : "var(--p-accent)"};">
+                  ${esc(pkg.icon || "✨")} ${esc(pkg.badge || pkg.segmentLabel)}
+                </span>
+                <span class="text-[9px] font-mono" style="color: var(--p-muted);">🔒 Locked</span>
+              </div>
+              <div>
+                <div class="text-xs font-bold leading-snug">${esc(pkg.title)}</div>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span class="text-xl font-extrabold tabular-nums" style="color: ${isBiz ? "var(--p-red)" : "var(--p-accent)"};">${esc(pkg.priceLabel)}</span>
+                  <span class="text-[10px]" style="color: var(--p-muted);">${esc(pkg.priceNote || "")}</span>
+                </div>
+              </div>
+              <ul class="space-y-1 pt-1.5 border-t text-[11px]" style="border-color: var(--p-border);">
+                ${bullets.map(b => `<li class="flex items-start gap-1 leading-snug"><span class="font-bold" style="color: ${isBiz ? "var(--p-red)" : "var(--p-accent)"};">✓</span><span>${esc(b)}</span></li>`).join("")}
+              </ul>
+            </div>
+            <a href="${esc(LOCKED_KOFI_URL)}" target="_blank" rel="noopener noreferrer" class="relative z-10 block text-center px-3 py-1.5 rounded-lg text-[11px] font-bold text-white transition hover:opacity-90" style="background: ${isBiz ? "var(--p-red)" : "var(--p-accent)"};">
+              ${esc(pkg.ctaLabel || "☕ Checkout on Ko-fi")} ↗
+            </a>
+          </div>`;
+      };
+
+      box.innerHTML = `
+        <div class="pt-5 border-t space-y-3" style="border-color: var(--p-border);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--p-muted);">
+                <span class="w-1.5 h-1.5 rounded-full" style="background: var(--p-red);"></span>
+                Profiler Packages • Ordinary Users &amp; Business Partnerships
+              </h3>
+              <p class="text-[11px] mt-0.5" style="color: var(--p-muted);">Built for everyday creators &amp; partner businesses looking to save vs. a full website—locked to Ko-fi.</p>
+            </div>
+            <span class="text-[10px] font-mono" style="color: var(--p-muted);">🔒 ko-fi.com/handlevaultofficial</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${ordinary.map(p => cardHtml(p, false)).join("")}
+            ${business.map(p => cardHtml(p, true)).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderProfilerPricingEditor() {
+      const toggle = document.getElementById("showPricingOnCanvas");
+      if (toggle) toggle.checked = state.showPricing !== false;
+
+      const lockBtn = document.getElementById("togglePriceLockBtn");
+      const locked = state.pricingLocked !== false;
+      if (lockBtn) {
+        lockBtn.textContent = locked ? "🔒 Prices Locked" : "🔓 Editing Prices";
+        lockBtn.className = locked
+          ? "text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700"
+          : "text-[10px] font-bold px-2 py-1 rounded-lg bg-amber-950 text-amber-300 border border-amber-700";
+      }
+
+      const list = document.getElementById("profilerPricingEditorList");
+      if (!list) return;
+      const pkgs = Array.isArray(state.pricingPackages) ? state.pricingPackages : DEFAULT_PRICING_PACKAGES;
+      list.innerHTML = pkgs.map((pkg, idx) => {
+        const incText = Array.isArray(pkg.inclusions) ? pkg.inclusions.join("\n") : String(pkg.inclusions || "");
+        const disAttr = locked ? "readonly disabled aria-readonly=\"true\"" : "";
+        const disCls = locked ? "opacity-75 cursor-not-allowed" : "";
+        return `
+          <div class="bg-stone-950 border border-stone-800 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${pkg.segment === "business" ? "text-rose-300" : "text-emerald-300"}">${esc(pkg.segmentLabel)}</span>
+              <span class="text-[9px] font-mono text-stone-400">${locked ? "🔒 Locked Price" : "✏️ Unlocked"} • Ko-fi locked</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input type="text" data-ppidx="${idx}" data-ppfield="title" value="${esc(pkg.title)}" ${disAttr} placeholder="Tier Title" class="pp-ed-inp ${disCls} col-span-8 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1 text-xs text-stone-100" />
+              <input type="text" data-ppidx="${idx}" data-ppfield="priceLabel" value="${esc(pkg.priceLabel)}" ${disAttr} placeholder="$3" class="pp-ed-inp ${disCls} col-span-4 bg-stone-900 border border-stone-700 rounded-lg px-2 py-1 text-xs font-bold text-rose-300" />
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" data-ppidx="${idx}" data-ppfield="priceNote" value="${esc(pkg.priceNote)}" ${disAttr} placeholder="Price note" class="pp-ed-inp ${disCls} bg-stone-900 border border-stone-700 rounded-lg px-2 py-1 text-[11px] text-stone-200" />
+              <input type="text" data-ppidx="${idx}" data-ppfield="ctaLabel" value="${esc(pkg.ctaLabel)}" ${disAttr} placeholder="CTA label" class="pp-ed-inp ${disCls} bg-stone-900 border border-stone-700 rounded-lg px-2 py-1 text-[11px] text-stone-200" />
+            </div>
+            <textarea rows="2" data-ppidx="${idx}" data-ppfield="inclusions" ${disAttr} placeholder="One bullet per line..." class="pp-ed-inp ${disCls} w-full bg-stone-900 border border-stone-700 rounded-lg px-2 py-1 text-[11px] text-stone-200 leading-snug">${esc(incText)}</textarea>
+          </div>
+        `;
+      }).join("");
+
+      if (!locked) {
+        list.querySelectorAll(".pp-ed-inp").forEach(inp => {
+          inp.addEventListener("input", e => {
+            const i = Number(e.target.dataset.ppidx);
+            const f = e.target.dataset.ppfield;
+            if (!state.pricingPackages[i]) return;
+            if (f === "inclusions") {
+              state.pricingPackages[i].inclusions = e.target.value.split("\n").map(s => s.trim()).filter(Boolean);
+            } else {
+              state.pricingPackages[i][f] = e.target.value;
+            }
+            enforceLockedKofi();
+            saveState();
+            renderProfilerPricingOnCanvas();
+          });
+        });
+      }
+    }
+
+    const showPricingCheckEl = document.getElementById("showPricingOnCanvas");
+    if (showPricingCheckEl) {
+      showPricingCheckEl.addEventListener("change", e => {
+        state.showPricing = Boolean(e.target.checked);
+        saveState();
+        renderProfilerPricingOnCanvas();
+      });
+    }
+    const togglePriceLockBtnEl = document.getElementById("togglePriceLockBtn");
+    if (togglePriceLockBtnEl) {
+      togglePriceLockBtnEl.addEventListener("click", () => {
+        state.pricingLocked = !(state.pricingLocked !== false);
+        saveState();
+        renderProfilerPricingEditor();
+        setStatus(state.pricingLocked ? "🔒 Prices locked (cannot be overwritten by imports)." : "🔓 Price editor unlocked—click 🔒 Prices Locked when done.");
+      });
+    }
+    const resetPricingBtnEl = document.getElementById("resetProfilerPricingBtn");
+    if (resetPricingBtnEl) {
+      resetPricingBtnEl.addEventListener("click", () => {
+        state.pricingPackages = DEFAULT_PRICING_PACKAGES.map(p => ({ ...p, inclusions: [...p.inclusions] }));
+        state.showPricing = true;
+        state.pricingLocked = true;
+        saveState();
+        renderProfilerPricingEditor();
+        renderProfilerPricingOnCanvas();
+        setStatus("↺ Ordinary & Business Partnership prices reset & locked (Ko-fi locked).");
+      });
+    }
 
     loadSavedThemes();
     renderSavedThemesDropdown();
@@ -3842,6 +4436,7 @@
     syncInputsFromState();
     renderFeaturesDrawer();
     renderIdeasDrawer();
+    renderOccasionPicker();
     renderBottomPromoStrip();
     renderLinksEditor();
     renderPreviewOnly();

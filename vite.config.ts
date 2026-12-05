@@ -9,4 +9,12 @@ export default defineConfig({
     port: 3000,
     allowedHosts: true,
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        store: 'handlevault-store.html',
+      },
+    },
+  },
 });

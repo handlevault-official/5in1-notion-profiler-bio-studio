@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandleVault Specialized Store Profiler — Digital Atelier &amp; App Vault</title>
+  <meta name="description" content="Official HandleVault Digital &amp; Delusional &amp; Organized curated storefront — single-file apps, Notion theme packs, receptionist pet showcase, and locked Ko-fi checkout." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['DM Serif Display', 'Lora', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232D5A27%22/%3E%3Ccircle cx=%2276%22 cy=%2224%22 r=%2212%22 fill=%22%23B91C3C%22/%3E%3Ctext y=%22.86em%22 font-size=%2254%22 x=%2218%22%3E🏺%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --s-bg: #FBF9F4;
+      --s-surface: #FFFFFF;
+      --s-callout: #F2EFE6;
+      --s-text: #1F241D;
+      --s-muted: #576053;
+      --s-border: #DDD5C4;
+      --s-accent: #2D5A27;
+      --s-crimson: #B91C3C;
+      --s-hud: #10B981;
+      --s-tag-bg: #E6F2E0;
+      --s-tag-text: #1F451A;
+      --s-cover: linear-gradient(125deg, #E8F2E2 0%, #FBF9F4 52%, #FCE8EC 100%);
+      --s-font-body: 'DM Sans', system-ui, sans-serif;
+      --s-font-display: 'DM Serif Display', 'Lora', Georgia, serif;
+      --s-anim-dur: 3.4s;
+    }
+
+    body {
+      background: var(--s-bg);
+      color: var(--s-text);
+      font-family: var(--s-font-body);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .store-display {
+      font-family: var(--s-font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Animated Store Backdrop */
+    @keyframes storeAuroraA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.08); }
+    }
+    @keyframes storeAuroraB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-20px, 16px, 0) scale(1.06); }
+    }
+    @keyframes storeGridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 36px 36px; }
+    }
+    @keyframes storeStarFloat {
+      0%, 100% { opacity: 0.45; transform: translateY(0px); }
+      50% { opacity: 0.9; transform: translateY(-10px); }
+    }
+    @keyframes storeWavePulse {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.5; }
+      100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+    }
+
+    .store-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .store-bg-aurora, .store-bg-grid, .store-bg-stars, .store-bg-waves { display: none; }
+
+    .bg-aurora .store-bg-aurora { display: block; }
+    .bg-aurora .s-blob-a {
+      position: absolute; top: -60px; left: -60px; width: 340px; height: 340px; border-radius: 9999px;
+      background: color-mix(in srgb, var(--s-hud) 20%, transparent);
+      filter: blur(55px);
+      animation: storeAuroraA calc(var(--s-anim-dur) * 2.5) ease-in-out infinite;
+    }
+    .bg-aurora .s-blob-b {
+      position: absolute; bottom: -70px; right: -50px; width: 360px; height: 360px; border-radius: 9999px;
+      background: color-mix(in srgb, var(--s-crimson) 18%, transparent);
+      filter: blur(60px);
+      animation: storeAuroraB calc(var(--s-anim-dur) * 2.8) ease-in-out infinite;
+    }
+
+    .bg-grid .store-bg-grid {
+      display: block; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--s-hud) 13%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--s-hud) 13%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+      animation: storeGridDrift calc(var(--s-anim-dur) * 2.5) linear infinite;
+    }
+
+    .bg-starfield .store-bg-stars {
+      display: block; position: absolute; inset: -16px;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 20%, color-mix(in srgb, var(--s-hud) 75%, #fff) 50%, transparent 100%),
+        radial-gradient(2px 2px at 42% 65%, color-mix(in srgb, var(--s-crimson) 70%, #fff) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 28%, color-mix(in srgb, var(--s-hud) 80%, #fff) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 76%, color-mix(in srgb, var(--s-crimson) 65%, #fff) 50%, transparent 100%);
+      background-size: 230px 230px;
+      animation: storeStarFloat calc(var(--s-anim-dur) * 2.2) ease-in-out infinite;
+    }
+
+    .bg-pulse-wave .store-bg-waves { display: block; position: absolute; inset: 0; }
+    .bg-pulse-wave .s-wave {
+      position: absolute; top: 35%; left: 50%; width: 460px; height: 460px; border-radius: 9999px;
+      border: 1.5px solid color-mix(in srgb, var(--s-hud) 38%, transparent);
+      animation: storeWavePulse calc(var(--s-anim-dur) * 2.2) ease-out infinite;
+    }
+    .bg-pulse-wave .s-wave.w2 {
+      border-color: color-mix(in srgb, var(--s-crimson) 32%, transparent);
+      animation-delay: calc(var(--s-anim-dur) * 1.1);
+    }
+
+    /* Artistic Store Frames & Cards */
+    .art-frame {
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      box-shadow: 0 12px 32px -12px rgba(20, 24, 18, 0.14);
+      position: relative;
+    }
+    .art-card {
+      background: var(--s-surface);
+      border: 1px solid var(--s-border);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .art-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--s-accent);
+      box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--s-accent) 42%, transparent);
+    }
+    .art-callout {
+      background: var(--s-callout);
+      border: 1px solid var(--s-border);
+    }
+    .art-tag {
+      background: var(--s-tag-bg);
+      color: var(--s-tag-text);
+      border: 1px solid color-mix(in srgb, var(--s-accent) 24%, var(--s-border));
+    }
+
+    /* Pet Motion */
+    @keyframes petStoreBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes petStoreWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+    .pet-bob { animation: petStoreBob var(--s-anim-dur) ease-in-out infinite; }
+    .pet-wave { animation: petStoreWave calc(var(--s-anim-dur) * 0.8) ease-in-out infinite; }
+
+    /* Bottom Flashing Newsletter / Promo Strip */
+    @keyframes promoStoreFlash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .promo-flash-text {
+      animation: promoStoreFlash 1.8s ease-in-out infinite;
+    }
+    .promo-flash-bar:hover .promo-flash-text,
+    .promo-flash-bar:focus-within .promo-flash-text {
+      animation-play-state: paused;
+      opacity: 1;
+    }
+
+    /* Seasonal Inline SVG Art Motion */
+    @keyframes seasonalArtDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    .seasonal-art-svg {
+      animation: seasonalArtDrift calc(var(--s-anim-dur) * 1.4) ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .s-blob-a, .s-blob-b, .store-bg-grid, .store-bg-stars, .s-wave,
+      .pet-bob, .pet-wave, .promo-flash-text, .seasonal-art-svg {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+      .art-card:hover { transform: none; }
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--s-crimson);
+      outline-offset: 2px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-aurora antialiased relative">
+
+  <!-- Animated Store Background Layer -->
+  <div class="store-bg-layer" aria-hidden="true">
+    <div class="store-bg-aurora">
+      <div class="s-blob-a"></div>
+      <div class="s-blob-b"></div>
+    </div>
+    <div class="store-bg-grid"></div>
+    <div class="store-bg-stars"></div>
+    <div class="store-bg-waves">
+      <div class="s-wave"></div>
+      <div class="s-wave w2"></div>
+    </div>
+  </div>
+
+  <!-- Top Store Navigation & Owner Edit Mode Toggle -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md no-print" style="background: color-mix(in srgb, var(--s-surface) 88%, transparent); border-color: var(--s-border);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Decorative SVG Crest -->
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center border shadow-sm shrink-0" style="background: var(--s-callout); border-color: var(--s-border);">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="1.6" style="color: var(--s-accent);" />
+            <path d="M10 10V22M22 10V22M10 16H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color: var(--s-accent);" />
+            <circle cx="24" cy="8" r="3" style="fill: var(--s-crimson);" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="hdrStoreName" class="store-display text-lg font-normal leading-none">HandleVault Digital Atelier</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full art-tag">Official Store</span>
+          </div>
+          <p id="hdrStoreHandle" class="text-[11px] mt-0.5" style="color: var(--s-muted);">@handlevaultofficial • Curated Single-File Apps &amp; Theme Packs</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="./index.html" class="text-xs font-semibold px-3 py-1.5 rounded-full border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-text);">
+          🗂️ 5-in-1 Bio Studio
+        </a>
+        <a id="hdrLockedKofiBtn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white shadow-sm transition hover:opacity-90" style="background: var(--s-crimson);">
+          ☕ Visit Ko-fi Shop
+        </a>
+        <button type="button" id="toggleEditModeBtn" class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white shadow-sm transition hover:opacity-90" style="background: var(--s-accent);">
+          ✏️ Store Editor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Status Bar -->
+  <div id="storeStatusBarWrap" class="hidden relative z-10 border-b px-4 py-1.5 text-center text-xs font-medium no-print" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-text);">
+    <span id="storeStatusBar">✨ Storefront ready.</span>
+  </div>
+
+  <!-- Owner Store Editor Drawer (Collapsible) -->
+  <section id="storeEditorPanel" class="hidden relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="art-frame rounded-2xl p-5 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b" style="border-color: var(--s-border);">
+        <div>
+          <h2 class="store-display text-xl">Store Owner Editor Mode</h2>
+          <p class="text-xs" style="color: var(--s-muted);">Edit your store showcase, theme art colors, receptionist pet, promo text &amp; app catalog. Saved automatically in browser storage.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="exportStoreJsonBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border);">
+            📦 Export Store JSON
+          </button>
+          <button type="button" id="importStoreJsonBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border);">
+            📥 Import JSON
+          </button>
+          <input type="file" id="storeJsonFileInput" accept=".json,application/json" hidden />
+          <button type="button" id="resetStoreBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-crimson);">
+            ↺ Reset Default
+          </button>
+          <button type="button" id="closeEditorBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white" style="background: var(--s-accent);">
+            Done Editing
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Column 1: Store Details, Theme & Pet -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="art-callout rounded-xl p-3.5 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--s-accent);">1. Store Identity &amp; Locked Ko-fi</h3>
+            <input type="text" id="edStoreName" placeholder="Store Name" class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="edStoreHandle" placeholder="@handlevaultofficial" class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+              <input type="text" id="edStoreLocation" placeholder="Location / Studio Badge" class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            </div>
+            <input type="text" id="edStoreTagline" placeholder="Store Tagline" class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <textarea id="edAnnouncement" rows="2" placeholder="Featured Announcement / Store Note" class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);"></textarea>
+
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider mb-1" style="color: var(--s-crimson);">🔒 Locked Official Ko-fi Checkout URL</label>
+              <input type="text" id="edLockedKofi" value="https://ko-fi.com/handlevaultofficial" readonly disabled aria-readonly="true" class="w-full rounded-lg border px-3 py-1.5 text-xs font-mono cursor-not-allowed opacity-85" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-accent);" />
+            </div>
+          </div>
+
+          <div class="art-callout rounded-xl p-3.5 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--s-accent);">2. Artistic Theme &amp; Receptionist Pet</h3>
+            <div class="grid grid-cols-2 gap-1.5" id="storeThemeBtns">
+              <button type="button" data-stheme="matcha_atelier" class="stheme-btn text-left p-2 rounded-lg border text-xs font-semibold">🍵 Matcha Atelier</button>
+              <button type="button" data-stheme="midnight_gallery" class="stheme-btn text-left p-2 rounded-lg border text-xs font-semibold">🌌 Midnight Gallery</button>
+              <button type="button" data-stheme="sakura_boutique" class="stheme-btn text-left p-2 rounded-lg border text-xs font-semibold">🌸 Sakura Boutique</button>
+              <button type="button" data-stheme="espresso_craft" class="stheme-btn text-left p-2 rounded-lg border text-xs font-semibold">☕ Espresso Craft</button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-[10px]" style="color: var(--s-muted);">
+              <label class="flex flex-col gap-1">Page Bg <input type="color" id="edPickBg" class="w-full h-7 rounded border cursor-pointer" /></label>
+              <label class="flex flex-col gap-1">Card Bg <input type="color" id="edPickSurface" class="w-full h-7 rounded border cursor-pointer" /></label>
+              <label class="flex flex-col gap-1">Accent <input type="color" id="edPickAccent" class="w-full h-7 rounded border cursor-pointer" /></label>
+              <label class="flex flex-col gap-1">Crimson <input type="color" id="edPickCrimson" class="w-full h-7 rounded border cursor-pointer" /></label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="edBgAnim" class="block text-[10px] mb-1" style="color: var(--s-muted);">Animated Backdrop</label>
+                <select id="edBgAnim" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">
+                  <option value="aurora">Soft Botanical Aurora</option>
+                  <option value="grid">Atelier Coordinate Grid</option>
+                  <option value="starfield">Twinkling Gallery Stars</option>
+                  <option value="pulse-wave">Sonar Pulse Rings</option>
+                  <option value="none">Clean Static Paper</option>
+                </select>
+              </div>
+              <div>
+                <label for="edStorePet" class="block text-[10px] mb-1" style="color: var(--s-muted);">Store Receptionist Pet</label>
+                <select id="edStorePet" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);"></select>
+              </div>
+            </div>
+
+            <div>
+              <label for="edPromoText" class="block text-[10px] mb-1" style="color: var(--s-muted);">Bottom Flashing Promo / Newsletter Text</label>
+              <input type="text" id="edPromoText" placeholder="Flashing promo text..." class="w-full rounded-lg border px-3 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            </div>
+          </div>
+
+          <div class="art-callout rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--s-accent);">2B. Active Season / Occasion Slot (<span id="edActiveSlotBadge">Base Atelier</span>)</h3>
+              <button type="button" id="resetSeasonSlotBtn" class="text-[10px] font-semibold px-2 py-0.5 rounded border" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-crimson);">↺ Reset Slot</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="edSeasonTitle" placeholder="Custom slot title..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+              <select id="edSeasonMotif" class="w-full rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">
+                <option value="botanical">🌸 Botanical Petals</option>
+                <option value="sunburst">☀️ Solar Sunburst</option>
+                <option value="leaf">🍂 Autumn Foliage</option>
+                <option value="frost">❄️ Winter Frost</option>
+                <option value="festive">✨ Earth Celebration</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-4 gap-2 items-center">
+              <label class="text-[10px] col-span-1 flex flex-col gap-1" style="color: var(--s-muted);">Art Accent
+                <input type="color" id="edSeasonAccent" class="w-full h-7 rounded border cursor-pointer" />
+              </label>
+              <div class="col-span-3">
+                <label for="edSeasonPromo" class="block text-[10px] mb-1" style="color: var(--s-muted);">Slot Flashing Promo Message</label>
+                <input type="text" id="edSeasonPromo" placeholder="Seasonal flashing strip text..." class="w-full rounded-lg border px-2.5 py-1.5 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Store Apps & Links Catalog Editor -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--s-accent);">3. Store Apps &amp; Showcase Catalog (<span id="edAppsCount">7</span>)</h3>
+            <button type="button" id="addStoreAppBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg text-white" style="background: var(--s-accent);">
+              + Add App / Product
+            </button>
+          </div>
+          <div id="storeAppsEditorList" class="max-h-[440px] overflow-y-auto space-y-2.5 pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Artistic Storefront -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-7">
+
+    <!-- Artistic Store Hero Frame with Inline SVG Corner Botanicals -->
+    <section class="art-frame rounded-3xl overflow-hidden">
+      <!-- Top Cover Art Canvas -->
+      <div class="relative px-6 sm:px-10 pt-8 pb-7 border-b overflow-hidden" style="background: var(--s-cover); border-color: var(--s-border);">
+        <!-- Seasonal / Occasion Dynamic Inline SVG Art Layer -->
+        <div id="seasonalHeroArt" class="pointer-events-none absolute inset-0 overflow-hidden z-[1]" aria-hidden="true"></div>
+        <!-- Decorative SVG Filigree Corners -->
+        <svg class="absolute top-3 left-3 w-14 h-14 opacity-35 pointer-events-none z-[2]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54V16C6 10.477 10.477 6 16 6H54" stroke="currentColor" stroke-width="1.6" style="color: var(--s-accent);" />
+          <circle cx="14" cy="14" r="3" style="fill: var(--s-crimson);" />
+          <path d="M18 18C26 18 30 12 30 6" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" style="color: var(--s-accent);" />
+        </svg>
+        <svg class="absolute bottom-3 right-3 w-14 h-14 opacity-35 pointer-events-none rotate-180 z-[2]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 54V16C6 10.477 10.477 6 16 6H54" stroke="currentColor" stroke-width="1.6" style="color: var(--s-accent);" />
+          <circle cx="14" cy="14" r="3" style="fill: var(--s-crimson);" />
+        </svg>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-3 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full art-tag">🌿 HandleVault Digital &amp; Delusional &amp; Organized</span>
+              <span id="heroLocationPill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">📍 Baguio Atelier • Single-File Apps</span>
+              <span id="seasonalSlotPill" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--s-surface); border-color: var(--s-crimson); color: var(--s-crimson);"></span>
+            </div>
+
+            <h1 id="heroTitle" class="store-display text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12]">
+              Handcrafted Single-File Web Apps, Notebooks &amp; Notion Theme Packs
+            </h1>
+
+            <p id="heroTagline" class="text-sm sm:text-base leading-relaxed" style="color: var(--s-muted);">
+              Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white shadow-sm transition hover:opacity-90" style="background: var(--s-crimson);">
+                ☕ Shop &amp; Support on Ko-fi (Card / PayPal)
+              </a>
+              <a href="#storeCatalogSection" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-text);">
+                ✨ Explore 7 Featured Apps ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Store Receptionist Pet Showcase Card -->
+          <div id="storePetCard" class="art-card rounded-2xl p-4 lg:w-80 shrink-0 space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Featured Announcement Strip -->
+      <div class="px-6 sm:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="background: var(--s-surface);">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--s-crimson);"></span>
+          <span id="heroAnnouncement" class="font-medium">💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 7 studio apps below!</span>
+        </div>
+        <span class="text-[11px] font-mono shrink-0" style="color: var(--s-muted);">🔒 ko-fi.com/handlevaultofficial</span>
+      </div>
+    </section>
+
+    <!-- 33 Earth Seasons & Special Occasions Slot Switcher -->
+    <section id="earthSeasonsSection" class="art-frame rounded-2xl p-5 space-y-4 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="store-display text-xl sm:text-2xl">33 Earth Seasons &amp; Special Occasions Showcase</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full art-tag">4 Seasons + 17 Earth Days</span>
+          </div>
+          <p class="text-xs mt-0.5" style="color: var(--s-muted);">Switch the storefront mood across Spring, Summer, Autumn, Winter, and global Earth occasions—complete with seasonal art &amp; promo strip while Ko-fi stays locked.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select id="earthSlotSelect" aria-label="Select Earth Season or Special Occasion Slot" class="rounded-xl border px-3 py-1.5 text-xs font-semibold max-w-[260px]" style="background: var(--s-surface); border-color: var(--s-border);"></select>
+          <button type="button" id="randomEarthSlotBtn" class="text-xs font-bold px-3 py-1.5 rounded-xl border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border);">🎲 Surprise</button>
+          <button type="button" id="cycleEarthSlotBtn" class="text-xs font-bold px-3 py-1.5 rounded-xl text-white transition hover:opacity-90" style="background: var(--s-accent);">⏭ Next Slot</button>
+          <button type="button" id="clearEarthSlotBtn" class="text-xs font-semibold px-2.5 py-1.5 rounded-xl border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">Base Atelier</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5" id="seasonCategoryTabs">
+        <button type="button" data-ecat="all" class="ecat-btn text-xs font-bold px-3 py-1 rounded-full text-white" style="background: var(--s-accent);">🌍 All (33)</button>
+        <button type="button" data-ecat="Spring" class="ecat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">🌸 Spring (4)</button>
+        <button type="button" data-ecat="Summer" class="ecat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">☀️ Summer (4)</button>
+        <button type="button" data-ecat="Autumn" class="ecat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">🍂 Autumn (4)</button>
+        <button type="button" data-ecat="Winter" class="ecat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">❄️ Winter (4)</button>
+        <button type="button" data-ecat="Special Occasion" class="ecat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">🎉 Special Occasions (17)</button>
+      </div>
+
+      <div id="earthSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- Decorative SVG Botanical Divider -->
+    <div class="flex items-center gap-3 px-2" aria-hidden="true">
+      <div class="h-px flex-1" style="background: var(--s-border);"></div>
+      <svg class="w-8 h-5" viewBox="0 0 40 24" fill="none">
+        <path d="M4 12C12 4 28 4 36 12C28 20 12 20 4 12Z" stroke="currentColor" stroke-width="1.4" style="color: var(--s-accent);" />
+        <circle cx="20" cy="12" r="3" style="fill: var(--s-crimson);" />
+      </svg>
+      <div class="h-px flex-1" style="background: var(--s-border);"></div>
+    </div>
+
+    <!-- Curated Store Apps & Showcase Grid -->
+    <section id="storeCatalogSection" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h2 class="store-display text-2xl sm:text-3xl">Featured Apps &amp; Digital Studio Vault</h2>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--s-muted);">Filter by category or search any HandleVault &amp; Delusional &amp; Organized release</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="catalogSearchInput" placeholder="Search apps (e.g. planner, invite, notebook)..." class="rounded-xl border px-3 py-1.5 text-xs w-56" style="background: var(--s-surface); border-color: var(--s-border);" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="catalogCategoryRow">
+        <button type="button" data-scat="all" class="scat-btn text-xs font-bold px-3 py-1 rounded-full text-white" style="background: var(--s-accent);">All Apps</button>
+        <button type="button" data-scat="Productivity" class="scat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">Productivity</button>
+        <button type="button" data-scat="Creative & Gifts" class="scat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">Creative &amp; Gifts</button>
+        <button type="button" data-scat="Notebooks & Logs" class="scat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">Notebooks &amp; Logs</button>
+        <button type="button" data-scat="Games" class="scat-btn text-xs font-semibold px-3 py-1 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border);">Games</button>
+      </div>
+
+      <div id="storeCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Ko-fi Support & Bundle Spotlight Card (Locked Official Link) -->
+    <section class="art-frame rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full art-tag">
+          ☕ Official Ko-fi Checkout &amp; Theme Packs
+        </div>
+        <h3 class="store-display text-xl sm:text-2xl">Unlock Notion Theme Packs &amp; Support Independent Single-File Tools</h3>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--s-muted);">
+          Grab custom theme packs, commission digital invites ($2–$8), or leave a tip via card or PayPal without needing a Ko-fi account.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm transition hover:opacity-90" style="background: var(--s-crimson);">
+          ☕ Open ko-fi.com/handlevaultofficial ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Store Footer -->
+  <footer class="relative z-10 border-t py-3 text-center text-xs no-print" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">
+    <span>HandleVault Specialized Store Profiler • Locked Official Shop: ko-fi.com/handlevaultofficial</span>
+  </footer>
+
+  <!-- Bottom Flashing Newsletter / Promo Strip -->
+  <div id="storePromoStrip" class="promo-flash-bar relative z-20 no-print border-t px-4 py-2 text-xs" style="background: var(--s-callout); border-color: var(--s-border);">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 justify-center">
+        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-white shrink-0" style="background: var(--s-crimson);">STORE DROP</span>
+        <a id="storePromoLink" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="promo-flash-text font-semibold hover:underline truncate" style="color: var(--s-accent);">
+          ✨ New JSON Theme Packs &amp; 7 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!
+        </a>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="storeNewsletterBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-full text-white transition hover:opacity-90" style="background: var(--s-accent);">
+          📩 Join List
+        </button>
+        <button type="button" id="quickOpenEditorBtn" class="text-[10px] font-semibold px-2.5 py-1 rounded-full border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border);">
+          ✏️ Edit Store
+        </button>
+      </div>
+    </div>
+
+    <div id="storeNewsletterBox" class="hidden max-w-6xl mx-auto mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--s-border);">
+      <span class="text-[11px]" style="color: var(--s-text);">📩 <strong>HandleVault Updates:</strong> Save your email note locally or follow drops directly on Ko-fi:</span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <input type="email" id="storeNewsletterInput" placeholder="you@example.com" class="rounded-lg border px-2.5 py-1 text-xs w-52" style="background: var(--s-surface); border-color: var(--s-border);" />
+        <button type="button" id="saveStoreNewsletterBtn" class="text-[10px] font-bold px-2.5 py-1 rounded-lg text-white" style="background: var(--s-accent);">Save Note</button>
+        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-2.5 py-1 rounded-lg text-white" style="background: var(--s-crimson);">Open Ko-fi ↗</a>
+        <button type="button" id="closeStoreNewsletterBtn" class="text-[10px] px-2 py-1 rounded-lg border" style="background: var(--s-surface); border-color: var(--s-border);">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const STORE_STORAGE_KEY = "handlevault_specialized_store_v1";
+    const LOCKED_KOFI_URL = "https://ko-fi.com/handlevaultofficial";
+
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const normUrl = u => {
+      const v = String(u || "").trim();
+      if (!v) return "#";
+      if (/^(https?:\/\/|\.\/|\/|#|mailto:)/i.test(v)) return v;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return "#";
+      return "https://" + v;
+    };
+
+    const STORE_THEMES = {
+      matcha_atelier: {
+        label: "Matcha Atelier",
+        bg: "#FBF9F4", surface: "#FFFFFF", callout: "#F2EFE6", text: "#1F241D", muted: "#576053",
+        border: "#DDD5C4", accent: "#2D5A27", crimson: "#B91C3C", hud: "#10B981",
+        tagBg: "#E6F2E0", tagText: "#1F451A",
+        cover: "linear-gradient(125deg, #E8F2E2 0%, #FBF9F4 52%, #FCE8EC 100%)",
+        bgAnimStyle: "aurora"
+      },
+      midnight_gallery: {
+        label: "Midnight Gallery",
+        bg: "#0B1210", surface: "#131F1B", callout: "#182923", text: "#ECFDF5", muted: "#9BC0B0",
+        border: "#254538", accent: "#047857", crimson: "#BE123C", hud: "#34D399",
+        tagBg: "#064E3B", tagText: "#A7F3D0",
+        cover: "linear-gradient(125deg, #064E3B 0%, #0B1210 55%, #4C0519 100%)",
+        bgAnimStyle: "grid"
+      },
+      sakura_boutique: {
+        label: "Sakura Boutique",
+        bg: "#FFF5F7", surface: "#FFFFFF", callout: "#FFE8EF", text: "#36131B", muted: "#7A3B49",
+        border: "#F5C2CF", accent: "#166534", crimson: "#BE123C", hud: "#EC4899",
+        tagBg: "#DCFCE7", tagText: "#14532D",
+        cover: "linear-gradient(125deg, #FFE4EC 0%, #FFF5F7 55%, #DCFCE7 100%)",
+        bgAnimStyle: "aurora"
+      },
+      espresso_craft: {
+        label: "Espresso Craft",
+        bg: "#F8F4EC", surface: "#FFFFFF", callout: "#EFE7D8", text: "#2A1B12", muted: "#6B5242",
+        border: "#DECDB7", accent: "#6B4226", crimson: "#A83232", hud: "#D97706",
+        tagBg: "#EFE3D3", tagText: "#4A2B16",
+        cover: "linear-gradient(125deg, #E7D8C5 0%, #F8F4EC 60%, #F5D6D6 100%)",
+        bgAnimStyle: "none"
+      }
+    };
+
+    const STORE_PETS = [
+      { id: "sp_01", name: "Matcha Mochi", role: "Atelier Desk Concierge", icon: "🍵", motion: "pet-bob", accent: "#2D5A27", greeting: "Welcome to HandleVault! All 7 indie web apps are open to try." },
+      { id: "sp_02", name: "Climbing Gold Cat", role: "Arcade & Break Greeter", icon: "🐱", motion: "pet-wave", accent: "#D97706", greeting: "Meow! Dodge crabs in Couscous Gold or browse our Notion packs!" },
+      { id: "sp_03", name: "Delusional Envelope Owl", role: "Invite Studio Curator", icon: "🦉", motion: "pet-bob", accent: "#BE123C", greeting: "Sealed with love! Check out Delusional Invite Studio ($2–$8 on Ko-fi)." },
+      { id: "sp_04", name: "Eden Garden Fox", role: "Notebook Series Archivist", icon: "🦊", motion: "pet-wave", accent: "#15803D", greeting: "40+ pure-black notebooks waiting! 1 Item = 1 Notebook." },
+      { id: "sp_05", name: "Zeta Volt Shiba", role: "Utility & Logs Porter", icon: "🐕", motion: "pet-bob", accent: "#0891B2", greeting: "Offline-friendly tools ready—Kuryente Check & Arawan Peligro!" },
+      { id: "sp_06", name: "Cyber HUD Bot", role: "Store Systems Host", icon: "🤖", motion: "pet-wave", accent: "#10B981", greeting: "Ko-fi checkout locked & verified for safe card/PayPal support." }
+    ];
+
+    const EARTH_SEASON_SLOTS_33 = [
+      // 1-4: SPRING
+      {
+        id: "es_01", num: 1, category: "Spring", icon: "🌸", title: "Sakura Bloom Atelier", motif: "botanical",
+        promoMessage: "🌸 Spring Drop: Sakura Notion Packs & Printable Planners on Ko-fi!",
+        palette: { bg: "#FFF6F8", surface: "#FFFFFF", callout: "#FFEBF0", text: "#33141D", muted: "#75404E", border: "#F4C4D0", accent: "#166534", crimson: "#BE123C", hud: "#EC4899", tagBg: "#DCFCE7", tagText: "#14532D", cover: "linear-gradient(125deg, #FFE4EC 0%, #FFF6F8 55%, #DCFCE7 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_02", num: 2, category: "Spring", icon: "🌱", title: "Vernal Sprout Studio", motif: "botanical",
+        promoMessage: "🌱 Fresh Spring Reset: Start clean with Planner Daily Reset & Eden Notebooks!",
+        palette: { bg: "#F4FAF3", surface: "#FFFFFF", callout: "#E4F3E1", text: "#182817", muted: "#496347", border: "#C4DFC0", accent: "#2D5A27", crimson: "#B91C3C", hud: "#10B981", tagBg: "#DCFCE7", tagText: "#166534", cover: "linear-gradient(125deg, #D9F2D6 0%, #F4FAF3 55%, #FDE8EE 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_03", num: 3, category: "Spring", icon: "🌧️", title: "April Rain Greenhouse", motif: "botanical",
+        promoMessage: "🌧️ Cozy Rainy Day Reads: 40+ Garden of Eden Notebooks & Bio Templates!",
+        palette: { bg: "#F2F8F9", surface: "#FFFFFF", callout: "#E3F0F3", text: "#14262B", muted: "#48646C", border: "#C2DCE3", accent: "#0F766E", crimson: "#B91C3C", hud: "#14B8A6", tagBg: "#CCFBF1", tagText: "#115E59", cover: "linear-gradient(125deg, #D7EEF2 0%, #F2F8F9 60%, #E0F2FE 100%)", bgAnimStyle: "pulse-wave" }
+      },
+      {
+        id: "es_04", num: 4, category: "Spring", icon: "🌷", title: "Meadow Wildflower Fair", motif: "botanical",
+        promoMessage: "🌷 Wildflower Season: Commission a $2–$8 Delusional Digital Invite today!",
+        palette: { bg: "#FCF9F2", surface: "#FFFFFF", callout: "#F4EEDB", text: "#2B2214", muted: "#685842", border: "#E4D7B9", accent: "#3F6212", crimson: "#BE123C", hud: "#84CC16", tagBg: "#ECFCCB", tagText: "#365314", cover: "linear-gradient(125deg, #FEF3C7 0%, #FCF9F2 52%, #DCFCE7 100%)", bgAnimStyle: "aurora" }
+      },
+
+      // 5-8: SUMMER
+      {
+        id: "es_05", num: 5, category: "Summer", icon: "☀️", title: "Golden Solstice Market", motif: "sunburst",
+        promoMessage: "☀️ Summer Solstice Special: Bright Notion Themes & Offline Travel Planners!",
+        palette: { bg: "#FFFBF0", surface: "#FFFFFF", callout: "#FEF2D6", text: "#2F200B", muted: "#6F5327", border: "#F2D89F", accent: "#B45309", crimson: "#B91C3C", hud: "#F59E0B", tagBg: "#FEF3C7", tagText: "#92400E", cover: "linear-gradient(125deg, #FDE68A 0%, #FFFBF0 55%, #FFE4E6 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_06", num: 6, category: "Summer", icon: "🌊", title: "Coastal Matcha Breeze", motif: "sunburst",
+        promoMessage: "🌊 Beach Break Edition: Play Reimagined Couscous Gold right in your browser!",
+        palette: { bg: "#F2FAFC", surface: "#FFFFFF", callout: "#E0F3F8", text: "#0F2630", muted: "#3F6270", border: "#B7DFEA", accent: "#0369A1", crimson: "#BE123C", hud: "#06B6D4", tagBg: "#E0F2FE", tagText: "#075985", cover: "linear-gradient(125deg, #BAE6FD 0%, #F2FAFC 55%, #D1FAE5 100%)", bgAnimStyle: "pulse-wave" }
+      },
+      {
+        id: "es_07", num: 7, category: "Summer", icon: "🍉", title: "Tropical Citrus Stand", motif: "sunburst",
+        promoMessage: "🍉 Sweet Summer Drops: Fresh Matcha & Berry Bio Themes live on Ko-fi!",
+        palette: { bg: "#FFF7F4", surface: "#FFFFFF", callout: "#FFEAE2", text: "#33160E", muted: "#754336", border: "#F6C8B8", accent: "#15803D", crimson: "#DC2626", hud: "#FB7185", tagBg: "#DCFCE7", tagText: "#166534", cover: "linear-gradient(125deg, #FECDD3 0%, #FFF7F4 52%, #D9F99D 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_08", num: 8, category: "Summer", icon: "✨", title: "Midnight Firefly Patio", motif: "festive",
+        promoMessage: "✨ Summer Night Archive: Explore Pure-Black Garden of Eden Notebooks!",
+        palette: { bg: "#0B1312", surface: "#121E1C", callout: "#192B28", text: "#ECFDF5", muted: "#9BC2B6", border: "#264741", accent: "#059669", crimson: "#E11D48", hud: "#FACC15", tagBg: "#064E3B", tagText: "#A7F3D0", cover: "linear-gradient(125deg, #064E3B 0%, #0B1312 58%, #3B0764 100%)", bgAnimStyle: "starfield" }
+      },
+
+      // 9-12: AUTUMN
+      {
+        id: "es_09", num: 9, category: "Autumn", icon: "🍂", title: "Amber Harvest Desk", motif: "leaf",
+        promoMessage: "🍂 Autumn Harvest Drop: Warm Editorial & Planner Printables on Ko-fi!",
+        palette: { bg: "#FBF5EE", surface: "#FFFFFF", callout: "#F3E5D5", text: "#2C1A0E", muted: "#6D4F39", border: "#E3C8AC", accent: "#9A3412", crimson: "#B91C3C", hud: "#EA580C", tagBg: "#FFEDD5", tagText: "#9A3412", cover: "linear-gradient(125deg, #FED7AA 0%, #FBF5EE 55%, #FECACA 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_10", num: 10, category: "Autumn", icon: "🍁", title: "Maple & Espresso Café", motif: "leaf",
+        promoMessage: "🍁 Cozy Café Vibes: Grab Latte Editorial & Obsidian Gold Theme Presets!",
+        palette: { bg: "#F7F2EB", surface: "#FFFFFF", callout: "#EDE2D4", text: "#291810", muted: "#684E40", border: "#D9C5B0", accent: "#7C2D12", crimson: "#9F1239", hud: "#D97706", tagBg: "#FDE68A", tagText: "#78350F", cover: "linear-gradient(125deg, #E7D3BE 0%, #F7F2EB 58%, #FECDD3 100%)", bgAnimStyle: "none" }
+      },
+      {
+        id: "es_11", num: 11, category: "Autumn", icon: "🌰", title: "Crisp Equinox Paper", motif: "leaf",
+        promoMessage: "🌰 Equinox Check-In: Track bills & daily routines with HandleVault utilities!",
+        palette: { bg: "#F6F6F0", surface: "#FFFFFF", callout: "#EAEADF", text: "#222419", muted: "#585C48", border: "#D3D5C3", accent: "#4D7C0F", crimson: "#B91C3C", hud: "#65A30D", tagBg: "#ECFCCB", tagText: "#3F6212", cover: "linear-gradient(125deg, #E2E8CE 0%, #F6F6F0 58%, #FDE8DC 100%)", bgAnimStyle: "grid" }
+      },
+      {
+        id: "es_12", num: 12, category: "Autumn", icon: "🕯️", title: "Fireside Obsidian Study", motif: "leaf",
+        promoMessage: "🕯️ Late-Autumn Focus: Dark-mode Notebooks & 5-in-1 Bio Profiler!",
+        palette: { bg: "#14100E", surface: "#1F1916", callout: "#2B221E", text: "#FAF5F0", muted: "#C9B7AA", border: "#44362E", accent: "#D97706", crimson: "#E11D48", hud: "#F59E0B", tagBg: "#451A03", tagText: "#FDE68A", cover: "linear-gradient(125deg, #451A03 0%, #14100E 60%, #4C0519 100%)", bgAnimStyle: "starfield" }
+      },
+
+      // 13-16: WINTER
+      {
+        id: "es_13", num: 13, category: "Winter", icon: "❄️", title: "Alpine Pine Frost", motif: "frost",
+        promoMessage: "❄️ Winter Frost Atelier: Baguio Pine & Minimalist Bio Packs on Ko-fi!",
+        palette: { bg: "#F2F7FA", surface: "#FFFFFF", callout: "#E4EFF6", text: "#112230", muted: "#445E73", border: "#C2D9E8", accent: "#1D4ED8", crimson: "#BE123C", hud: "#38BDF8", tagBg: "#DBEAFE", tagText: "#1E40AF", cover: "linear-gradient(125deg, #DBEAFE 0%, #F2F7FA 55%, #E0F2FE 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_14", num: 14, category: "Winter", icon: "🌌", title: "Northern Aurora Vault", motif: "frost",
+        promoMessage: "🌌 Aurora Night Drop: Futuristic JSON v6 Themes & HUD Bio Profiles!",
+        palette: { bg: "#09101A", surface: "#101B2B", callout: "#16253A", text: "#F0F9FF", muted: "#9AC2DF", border: "#253C5C", accent: "#0891B2", crimson: "#E11D48", hud: "#2DD4BF", tagBg: "#0F3D4C", tagText: "#A5F3FC", cover: "linear-gradient(125deg, #064E3B 0%, #09101A 52%, #1E1B4B 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_15", num: 15, category: "Winter", icon: "🧣", title: "Snowglobe Cranberry", motif: "frost",
+        promoMessage: "🧣 Cozy Winter Bundle: Gift custom $2–$8 invites & Notion bio packs!",
+        palette: { bg: "#FAF6F7", surface: "#FFFFFF", callout: "#F3E8EC", text: "#2B141C", muted: "#6E4654", border: "#E3C9D2", accent: "#2D5A27", crimson: "#9F1239", hud: "#FB7185", tagBg: "#FFE4E6", tagText: "#881337", cover: "linear-gradient(125deg, #FFE4E6 0%, #FAF6F7 55%, #DCFCE7 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_16", num: 16, category: "Winter", icon: "🏔️", title: "Baguio Pine Mist", motif: "frost",
+        promoMessage: "🏔️ Cool Mountain Mist: Try our crisp Pine Mist preset in 5-in-1 Bio Studio!",
+        palette: { bg: "#F4F6F3", surface: "#FFFFFF", callout: "#E7ECE5", text: "#19221A", muted: "#4E5E50", border: "#C8D3C6", accent: "#1F5132", crimson: "#B91C3C", hud: "#34D399", tagBg: "#DCFCE7", tagText: "#14532D", cover: "linear-gradient(125deg, #D8E6D6 0%, #F4F6F3 58%, #E2E8F0 100%)", bgAnimStyle: "aurora" }
+      },
+
+      // 17-33: SPECIAL OCCASIONS ON EARTH
+      {
+        id: "es_17", num: 17, category: "Special Occasion", icon: "🎆", title: "New Year Fresh Slate", motif: "festive",
+        promoMessage: "🎆 Happy New Year! Launch your year with Planner Daily Reset & fresh bio themes!",
+        palette: { bg: "#0D111D", surface: "#151B2E", callout: "#1E263F", text: "#F8FAFC", muted: "#A9B8D8", border: "#2F3C63", accent: "#2563EB", crimson: "#E11D48", hud: "#FACC15", tagBg: "#1E3A8A", tagText: "#DBEAFE", cover: "linear-gradient(125deg, #1E1B4B 0%, #0D111D 55%, #4C0519 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_18", num: 18, category: "Special Occasion", icon: "🏮", title: "Lunar New Year Lanterns", motif: "festive",
+        promoMessage: "🏮 Prosperous Lunar Drop: Crimson & Gold Studio Apps + Ko-fi Theme Packs!",
+        palette: { bg: "#FFF7F4", surface: "#FFFFFF", callout: "#FEE7DF", text: "#36110B", muted: "#783E35", border: "#F4C2B3", accent: "#B45309", crimson: "#B91C1C", hud: "#F59E0B", tagBg: "#FEF3C7", tagText: "#92400E", cover: "linear-gradient(125deg, #FECACA 0%, #FFF7F4 52%, #FDE68A 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_19", num: 19, category: "Special Occasion", icon: "💌", title: "Valentine's Love Notes", motif: "festive",
+        promoMessage: "💌 Valentine's Special: Custom interactive invites & letters ($2–$8 on Ko-fi)!",
+        palette: { bg: "#FFF4F7", surface: "#FFFFFF", callout: "#FFE4ED", text: "#38101E", muted: "#7A3A50", border: "#F5BACD", accent: "#BE185D", crimson: "#E11D48", hud: "#F472B6", tagBg: "#FCE7F3", tagText: "#9D174D", cover: "linear-gradient(125deg, #FBCFE8 0%, #FFF4F7 55%, #FFE4E6 100%)", bgAnimStyle: "pulse-wave" }
+      },
+      {
+        id: "es_20", num: 20, category: "Special Occasion", icon: "💜", title: "International Women's Day", motif: "botanical",
+        promoMessage: "💜 Celebrating Creators Worldwide: Independent tools built to empower your workflow!",
+        palette: { bg: "#FAF6FE", surface: "#FFFFFF", callout: "#F1E6FC", text: "#26143A", muted: "#624682", border: "#DFC8F7", accent: "#7E22CE", crimson: "#BE123C", hud: "#A855F7", tagBg: "#F3E8FF", tagText: "#6B21A8", cover: "linear-gradient(125deg, #E9D5FF 0%, #FAF6FE 58%, #FCE7F3 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_21", num: 21, category: "Special Occasion", icon: "🌍", title: "Earth Day Evergreen", motif: "botanical",
+        promoMessage: "🌍 Earth Day Minimalism: Ultra-lightweight single-file apps with tiny carbon footprint!",
+        palette: { bg: "#F2F9F4", surface: "#FFFFFF", callout: "#E1F2E6", text: "#112818", muted: "#3D6249", border: "#B7DFC3", accent: "#15803D", crimson: "#B91C3C", hud: "#10B981", tagBg: "#DCFCE7", tagText: "#166534", cover: "linear-gradient(125deg, #BBF7D0 0%, #F2F9F4 55%, #BAE6FD 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_22", num: 22, category: "Special Occasion", icon: "💐", title: "Mother's Day Bouquet", motif: "botanical",
+        promoMessage: "💐 Mother's Day Gift: Send a personalized Delusional Invite Letter with photo memories!",
+        palette: { bg: "#FFF7FA", surface: "#FFFFFF", callout: "#FCEAF1", text: "#361422", muted: "#754458", border: "#F2C6D7", accent: "#166534", crimson: "#BE185D", hud: "#EC4899", tagBg: "#FCE7F3", tagText: "#831843", cover: "linear-gradient(125deg, #FBCFE8 0%, #FFF7FA 55%, #DCFCE7 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_23", num: 23, category: "Special Occasion", icon: "🛠️", title: "Father's Day Workshop", motif: "sunburst",
+        promoMessage: "🛠️ Father's Day Tools: Kuryente Check Zeta & Arawan Logs ready offline!",
+        palette: { bg: "#F4F6F8", surface: "#FFFFFF", callout: "#E6EBF0", text: "#151F2B", muted: "#495B70", border: "#C8D3DF", accent: "#1E40AF", crimson: "#B91C3C", hud: "#0EA5E9", tagBg: "#DBEAFE", tagText: "#1E3A8A", cover: "linear-gradient(125deg, #CBD5E1 0%, #F4F6F8 60%, #DBEAFE 100%)", bgAnimStyle: "grid" }
+      },
+      {
+        id: "es_24", num: 24, category: "Special Occasion", icon: "🌈", title: "Pride Month Prism", motif: "festive",
+        promoMessage: "🌈 Inclusive Vibes Always: Customize invites, pronouns & celebratory themes in our studio!",
+        palette: { bg: "#FBF9FF", surface: "#FFFFFF", callout: "#F1EBFF", text: "#1F1633", muted: "#584878", border: "#D7C9F7", accent: "#6D28D9", crimson: "#E11D48", hud: "#14B8A6", tagBg: "#EDE9FE", tagText: "#5B21B6", cover: "linear-gradient(125deg, #FDE68A 0%, #FBCFE8 36%, #DDD6FE 70%, #A7F3D0 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_25", num: 25, category: "Special Occasion", icon: "🎨", title: "World Art & Maker Day", motif: "botanical",
+        promoMessage: "🎨 Maker Spotlight: Explore all 7 hand-coded HandleVault & Delusional & Organized apps!",
+        palette: { bg: "#FCF8F3", surface: "#FFFFFF", callout: "#F4EBE0", text: "#261B12", muted: "#665140", border: "#E2CEB9", accent: "#0F766E", crimson: "#C2410C", hud: "#EC4899", tagBg: "#CCFBF1", tagText: "#115E59", cover: "linear-gradient(125deg, #FDE68A 0%, #FCF8F3 52%, #CCFBF1 100%)", bgAnimStyle: "grid" }
+      },
+      {
+        id: "es_26", num: 26, category: "Special Occasion", icon: "🎒", title: "Back-to-School Study Pack", motif: "sunburst",
+        promoMessage: "🎒 Back-to-School: Print custom schedules in Planner Daily Reset + organize 40+ notebooks!",
+        palette: { bg: "#F4F7FC", surface: "#FFFFFF", callout: "#E5ECF8", text: "#131F36", muted: "#47597A", border: "#C4D3ED", accent: "#1D4ED8", crimson: "#DC2626", hud: "#3B82F6", tagBg: "#DBEAFE", tagText: "#1E40AF", cover: "linear-gradient(125deg, #BFDBFE 0%, #F4F7FC 58%, #FEF3C7 100%)", bgAnimStyle: "grid" }
+      },
+      {
+        id: "es_27", num: 27, category: "Special Occasion", icon: "🥮", title: "Mid-Autumn Moon Festival", motif: "festive",
+        promoMessage: "🥮 Mid-Autumn Glow: Lantern-lit themes & cozy evening journaling tools!",
+        palette: { bg: "#13101D", surface: "#1C172B", callout: "#261F3B", text: "#FAF5FF", muted: "#C2B5DB", border: "#3E3261", accent: "#D97706", crimson: "#E11D48", hud: "#FBBF24", tagBg: "#451A03", tagText: "#FDE68A", cover: "linear-gradient(125deg, #312E81 0%, #13101D 58%, #78350F 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_28", num: 28, category: "Special Occasion", icon: "💚", title: "World Mental Health Day", motif: "botanical",
+        promoMessage: "💚 Gentle Breather: Play Couscous Gold for a quick stress break or reset your daily planner!",
+        palette: { bg: "#F3FAF6", surface: "#FFFFFF", callout: "#E2F2E9", text: "#14291E", muted: "#456855", border: "#BCE0CC", accent: "#15803D", crimson: "#BE123C", hud: "#34D399", tagBg: "#D1FAE5", tagText: "#065F46", cover: "linear-gradient(125deg, #A7F3D0 0%, #F3FAF6 58%, #E0F2FE 100%)", bgAnimStyle: "pulse-wave" }
+      },
+      {
+        id: "es_29", num: 29, category: "Special Occasion", icon: "🎃", title: "Halloween Midnight Zine", motif: "festive",
+        promoMessage: "🎃 Spooky Studio Special: Pure-black notebooks & retro arcade bio presets!",
+        palette: { bg: "#120E16", surface: "#1C1622", callout: "#281F31", text: "#FAF5FF", muted: "#C4B5D4", border: "#423352", accent: "#EA580C", crimson: "#E11D48", hud: "#A855F7", tagBg: "#431407", tagText: "#FDBA74", cover: "linear-gradient(125deg, #431407 0%, #120E16 55%, #3B0764 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_30", num: 30, category: "Special Occasion", icon: "🪔", title: "Diwali Festival of Lights", motif: "festive",
+        promoMessage: "🪔 Festival of Lights: Warm amber & crimson theme packs celebrating joy worldwide!",
+        palette: { bg: "#FFF8F1", surface: "#FFFFFF", callout: "#FCECD8", text: "#2F1908", muted: "#704B2D", border: "#F0CFA9", accent: "#B45309", crimson: "#B91C1C", hud: "#F59E0B", tagBg: "#FEF3C7", tagText: "#92400E", cover: "linear-gradient(125deg, #FDE68A 0%, #FFF8F1 52%, #FECACA 100%)", bgAnimStyle: "pulse-wave" }
+      },
+      {
+        id: "es_31", num: 31, category: "Special Occasion", icon: "🥧", title: "Gratitude & Thanksgiving", motif: "leaf",
+        promoMessage: "🥧 Gratitude Season: Support indie creators on Ko-fi via Card or PayPal (no account needed)!",
+        palette: { bg: "#FAF4EC", surface: "#FFFFFF", callout: "#F1E3D2", text: "#2B1B0F", muted: "#6B503B", border: "#E0C7AA", accent: "#9A3412", crimson: "#9F1239", hud: "#D97706", tagBg: "#FFEDD5", tagText: "#9A3412", cover: "linear-gradient(125deg, #FED7AA 0%, #FAF4EC 58%, #FCE7F3 100%)", bgAnimStyle: "aurora" }
+      },
+      {
+        id: "es_32", num: 32, category: "Special Occasion", icon: "🎄", title: "Holiday & Christmas Wonder", motif: "frost",
+        promoMessage: "🎄 Holiday Gift Drop: Commission a $2–$8 digital invite or grab a Notion Theme Pack!",
+        palette: { bg: "#F4F8F4", surface: "#FFFFFF", callout: "#E5EFE6", text: "#142419", muted: "#465D4D", border: "#C4D8C8", accent: "#166534", crimson: "#B91C1C", hud: "#DC2626", tagBg: "#FEE2E2", tagText: "#991B1B", cover: "linear-gradient(125deg, #DCFCE7 0%, #F4F8F4 52%, #FEE2E2 100%)", bgAnimStyle: "starfield" }
+      },
+      {
+        id: "es_33", num: 33, category: "Special Occasion", icon: "🥂", title: "Year-End Wrap & Reflection", motif: "festive",
+        promoMessage: "🥂 Year-End Wrap: Back up your store & bio themes to JSON and plan next year cleanly!",
+        palette: { bg: "#0D1311", surface: "#151F1C", callout: "#1D2B27", text: "#F2FBF7", muted: "#A3C2B7", border: "#2C453D", accent: "#059669", crimson: "#E11D48", hud: "#34D399", tagBg: "#064E3B", tagText: "#A7F3D0", cover: "linear-gradient(125deg, #064E3B 0%, #0D1311 55%, #881337 100%)", bgAnimStyle: "aurora" }
+      }
+    ];
+
+    const DEFAULT_STORE_APPS = [
+      {
+        id: "app_planner",
+        icon: "🗓️",
+        name: "Planner Daily Reset",
+        category: "Productivity",
+        badge: "PDF Printable",
+        brand: "HandleVault Digital",
+        url: "https://planner-daily-reset-planner.vercel.app",
+        desc: "Custom printable planner generator (daily, weekly, monthly, habit tracker). Download as PDF."
+      },
+      {
+        id: "app_delusional",
+        icon: "💌",
+        name: "Delusional Invite Studio",
+        category: "Creative & Gifts",
+        badge: "$2–$8 Ko-fi",
+        brand: "Delusional & Organized",
+        url: "https://delusional-invite-studio.vercel.app",
+        desc: "Custom digital invite & letter studio by Delusional & Organized — aesthetic themes, inclusive receiver vibes, photo memories, interactive envelope reveal, and $2–$8 Ko-fi pricing."
+      },
+      {
+        id: "app_kuryente",
+        icon: "⚡",
+        name: "Kuryente Check Zeta",
+        category: "Productivity",
+        badge: "Bill Estimator",
+        brand: "HandleVault Digital",
+        url: "https://kuryente-check-zeta.vercel.app",
+        desc: "Lightweight, single-file electricity check & bill estimator under HandleVault Digital—built with minimal footprint and local browser storage."
+      },
+      {
+        id: "app_couscous",
+        icon: "🦀",
+        name: "Reimagined Couscous Gold",
+        category: "Games",
+        badge: "Comedy Game",
+        brand: "HandleVault Arcade",
+        url: "https://reimagined-couscous-gold.vercel.app",
+        desc: "Comedy stress-break browser game where a climbing cat dodges pull-down crabs, earns Akyat Pts (or Ipon/Benta Pts), and takes breathers along the way."
+      },
+      {
+        id: "app_eden",
+        icon: "🍎",
+        name: "Garden of Eden Notebook",
+        category: "Notebooks & Logs",
+        badge: "40+ Notebooks",
+        brand: "HandleVault Series",
+        url: "https://garden-of-eden-notebook.vercel.app",
+        desc: "Minimalist pure-black browser notebook series following the \"1 Item = 1 Notebook\" rule — featuring 40+ fruits, veggies, and cute animals with matchy-matchy accents, left-hand keyboard shortcuts, local auto-save, and JSON backup/restore."
+      },
+      {
+        id: "app_arawan",
+        icon: "📆",
+        name: "Arawan Petsa Peligro",
+        category: "Notebooks & Logs",
+        badge: "Offline Tracker",
+        brand: "HandleVault Digital",
+        url: "https://arawan-petsa-peligro.vercel.app",
+        desc: "Daily date and danger-level log with local browser storage for quick, offline-friendly tracking by HandleVault Digital."
+      },
+      {
+        id: "app_profiler",
+        icon: "🗂️",
+        name: "5in1 Notion Profiler & Bio Studio",
+        category: "Creative & Gifts",
+        badge: "Theme Studio",
+        brand: "Crisp Suite App #7",
+        url: "./index.html",
+        desc: "Notion-style 5-platform bio & profile studio (FB, IG, TikTok, LinkedIn, Ko-fi) with live preview, cover/animated backgrounds, and theme packs."
+      }
+    ];
+
+    const DEFAULT_PROMO_TEXT = "✨ New JSON Theme Packs & 7 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!";
+
+    const storeState = {
+      storeName: "HandleVault Digital Atelier",
+      storeHandle: "@handlevaultofficial • Curated Single-File Apps & Theme Packs",
+      locationPill: "📍 Baguio Atelier • Single-File Apps",
+      heroTitle: "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs",
+      tagline: "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.",
+      announcement: "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 7 studio apps below!",
+      promoText: DEFAULT_PROMO_TEXT,
+      newsletterNote: "",
+      kofiUrl: LOCKED_KOFI_URL,
+      themeKey: "matcha_atelier",
+      theme: { ...STORE_THEMES.matcha_atelier },
+      petId: "sp_01",
+      activeSeasonSlotId: "none",
+      customEarthSlots: {},
+      apps: DEFAULT_STORE_APPS.map(a => ({ ...a }))
+    };
+
+    let editorOpen = false;
+    let activeCategory = "all";
+    let activeSeasonCategory = "all";
+    let searchQuery = "";
+    let petTipIndex = 0;
+
+    function enforceLockedStoreKofi() {
+      storeState.kofiUrl = LOCKED_KOFI_URL;
+      if (Array.isArray(storeState.apps)) {
+        storeState.apps.forEach(a => {
+          if (a && String(a.url || "").toLowerCase().includes("ko-fi.com")) {
+            a.url = LOCKED_KOFI_URL;
+          }
+        });
+      }
+    }
+
+    function setStoreStatus(msg) {
+      const wrap = document.getElementById("storeStatusBarWrap");
+      const el = document.getElementById("storeStatusBar");
+      if (wrap && el) {
+        el.textContent = msg;
+        wrap.classList.remove("hidden");
+      }
+    }
+
+    function saveStoreState() {
+      enforceLockedStoreKofi();
+      try {
+        localStorage.setItem(STORE_STORAGE_KEY, JSON.stringify(storeState));
+      } catch {}
+    }
+
+    function loadStoreState() {
+      try {
+        const raw = localStorage.getItem(STORE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            Object.assign(storeState, parsed);
+            if (parsed.theme) storeState.theme = { ...STORE_THEMES.matcha_atelier, ...parsed.theme };
+            if (!Array.isArray(parsed.apps) || parsed.apps.length === 0) {
+              storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
+            }
+            delete storeState.pricingPackages;
+            if (!storeState.activeSeasonSlotId) storeState.activeSeasonSlotId = "none";
+            if (!storeState.customEarthSlots || typeof storeState.customEarthSlots !== "object") {
+              storeState.customEarthSlots = {};
+            }
+          }
+        }
+      } catch {}
+      enforceLockedStoreKofi();
+    }
+
+    function getEffectiveEarthSlot(slotId) {
+      if (!slotId || slotId === "none") return null;
+      const base = EARTH_SEASON_SLOTS_33.find(s => s.id === slotId);
+      if (!base) return null;
+      const ov = (storeState.customEarthSlots && storeState.customEarthSlots[slotId]) || {};
+      const accentColor = ov.accent || base.palette.accent;
+      return {
+        ...base,
+        title: ov.title || base.title,
+        motif: ov.motif || base.motif,
+        promoMessage: ov.promoMessage || base.promoMessage,
+        palette: {
+          ...base.palette,
+          accent: accentColor
+        }
+      };
+    }
+
+    function buildSeasonalSvgMarkup(motif, accentColor) {
+      const c = esc(accentColor || "var(--s-accent)");
+      if (motif === "sunburst") {
+        return `
+          <svg class="seasonal-art-svg absolute -top-10 -right-10 w-52 h-52 opacity-20" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="24" stroke="${c}" stroke-width="2" />
+            <path d="M60 8V24M60 96V112M8 60H24M96 60H112M23 23L35 35M85 85L97 97M97 23L85 35M35 85L23 97" stroke="${c}" stroke-width="2" stroke-linecap="round" />
+          </svg>`;
+      }
+      if (motif === "leaf") {
+        return `
+          <svg class="seasonal-art-svg absolute top-3 right-6 w-44 h-32 opacity-20" viewBox="0 0 160 110" fill="none">
+            <path d="M125 18C104 20 88 38 92 62C116 64 134 46 125 18Z" stroke="${c}" stroke-width="2" />
+            <path d="M92 62C104 48 114 34 125 18" stroke="${c}" stroke-width="1.4" />
+            <path d="M44 58C28 60 18 74 22 92C40 94 52 80 44 58Z" stroke="${c}" stroke-width="1.8" />
+          </svg>`;
+      }
+      if (motif === "frost") {
+        return `
+          <svg class="seasonal-art-svg absolute top-3 right-6 w-44 h-32 opacity-25" viewBox="0 0 160 110" fill="none">
+            <path d="M110 14V62M86 38H134M93 21L127 55M127 21L93 55" stroke="${c}" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M42 66V94M28 80H56M32 70L52 90M52 70L32 90" stroke="${c}" stroke-width="1.5" stroke-linecap="round" />
+          </svg>`;
+      }
+      if (motif === "festive") {
+        return `
+          <svg class="seasonal-art-svg absolute top-3 right-6 w-48 h-32 opacity-25" viewBox="0 0 160 110" fill="none">
+            <path d="M116 14L121 28L135 33L121 38L116 52L111 38L97 33L111 28Z" stroke="${c}" stroke-width="1.8" />
+            <path d="M48 64L51 73L60 76L51 79L48 88L45 79L36 76L45 73Z" stroke="${c}" stroke-width="1.5" />
+            <circle cx="84" cy="24" r="3" fill="${c}" />
+            <circle cx="144" cy="72" r="2.5" fill="${c}" />
+          </svg>`;
+      }
+      return `
+        <svg class="seasonal-art-svg absolute top-2 right-4 w-48 h-32 opacity-20" viewBox="0 0 160 110" fill="none">
+          <path d="M118 20C106 34 106 50 118 62C130 50 130 34 118 20Z" stroke="${c}" stroke-width="1.8" />
+          <path d="M96 42C108 54 126 54 138 42C126 30 108 30 96 42Z" stroke="${c}" stroke-width="1.8" />
+          <circle cx="118" cy="42" r="4" fill="${c}" />
+          <circle cx="52" cy="74" r="6" stroke="${c}" stroke-width="1.5" stroke-dasharray="2 3" />
+        </svg>`;
+    }
+
+    function applyStoreThemeCss() {
+      const slot = getEffectiveEarthSlot(storeState.activeSeasonSlotId);
+      const t = slot ? slot.palette : (storeState.theme || STORE_THEMES.matcha_atelier);
+      const r = document.documentElement;
+      r.style.setProperty("--s-bg", t.bg);
+      r.style.setProperty("--s-surface", t.surface);
+      r.style.setProperty("--s-callout", t.callout);
+      r.style.setProperty("--s-text", t.text);
+      r.style.setProperty("--s-muted", t.muted);
+      r.style.setProperty("--s-border", t.border);
+      r.style.setProperty("--s-accent", t.accent);
+      r.style.setProperty("--s-crimson", t.crimson);
+      r.style.setProperty("--s-hud", t.hud || t.accent);
+      r.style.setProperty("--s-tag-bg", t.tagBg || "#E6F2E0");
+      r.style.setProperty("--s-tag-text", t.tagText || t.accent);
+      r.style.setProperty("--s-cover", t.cover || STORE_THEMES.matcha_atelier.cover);
+
+      document.body.classList.remove("bg-none", "bg-aurora", "bg-grid", "bg-starfield", "bg-pulse-wave");
+      document.body.classList.add(`bg-${t.bgAnimStyle || "aurora"}`);
+    }
+
+    function renderSeasonalHeroArt() {
+      const artBox = document.getElementById("seasonalHeroArt");
+      const pill = document.getElementById("seasonalSlotPill");
+      const slot = getEffectiveEarthSlot(storeState.activeSeasonSlotId);
+      if (artBox) {
+        artBox.innerHTML = slot ? buildSeasonalSvgMarkup(slot.motif, slot.palette.accent) : "";
+      }
+      if (pill) {
+        if (slot) {
+          pill.textContent = `${slot.icon} #${String(slot.num).padStart(2, "0")} • ${slot.category}: ${slot.title}`;
+          pill.classList.remove("hidden");
+        } else {
+          pill.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderSeasonSwitcher() {
+      const sel = document.getElementById("earthSlotSelect");
+      const grid = document.getElementById("earthSlotsGrid");
+      const activeId = storeState.activeSeasonSlotId || "none";
+
+      if (sel) {
+        sel.innerHTML = `<option value="none">🏺 Base Atelier (No Season Override)</option>` +
+          EARTH_SEASON_SLOTS_33.map(s => {
+            const eff = getEffectiveEarthSlot(s.id);
+            return `<option value="${esc(s.id)}">${esc(s.icon)} #${String(s.num).padStart(2, "0")} [${esc(s.category)}] ${esc(eff.title)}</option>`;
+          }).join("");
+        sel.value = activeId;
+      }
+
+      document.querySelectorAll(".ecat-btn").forEach(btn => {
+        const active = btn.dataset.ecat === activeSeasonCategory;
+        btn.style.background = active ? "var(--s-accent)" : "var(--s-surface)";
+        btn.style.color = active ? "#ffffff" : "var(--s-text)";
+        btn.style.borderColor = active ? "var(--s-accent)" : "var(--s-border)";
+      });
+
+      if (grid) {
+        const list = EARTH_SEASON_SLOTS_33.filter(s => activeSeasonCategory === "all" || s.category === activeSeasonCategory);
+        grid.innerHTML = list.map(s => {
+          const eff = getEffectiveEarthSlot(s.id);
+          const isSel = activeId === s.id;
+          return `
+            <button type="button" data-eslot="${esc(s.id)}" class="eslot-card text-left rounded-xl p-2 border transition hover:opacity-90 flex items-center gap-2 min-w-0" style="background: ${isSel ? "var(--s-accent)" : "var(--s-callout)"}; color: ${isSel ? "#ffffff" : "var(--s-text)"}; border-color: ${isSel ? "var(--s-accent)" : "var(--s-border)"};">
+              <span class="text-base shrink-0">${esc(s.icon)}</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold truncate">${esc(eff.title)}</div>
+                <div class="text-[9px] opacity-80 truncate">#${String(s.num).padStart(2, "0")} • ${esc(s.category)}</div>
+              </div>
+            </button>`;
+        }).join("");
+
+        grid.querySelectorAll(".eslot-card").forEach(btn => {
+          btn.addEventListener("click", () => {
+            applyEarthSlot(btn.dataset.eslot);
+          });
+        });
+      }
+    }
+
+    function applyEarthSlot(slotId) {
+      storeState.activeSeasonSlotId = slotId || "none";
+      enforceLockedStoreKofi();
+      saveStoreState();
+      if (editorOpen) syncStoreEditorInputs();
+      renderStoreAll();
+      const eff = getEffectiveEarthSlot(storeState.activeSeasonSlotId);
+      setStoreStatus(eff ? `${eff.icon} Activated Slot #${String(eff.num).padStart(2, "0")} (${eff.category}: ${eff.title}) — Ko-fi locked.` : "🏺 Returned to Base Atelier theme.");
+    }
+
+    function renderStorePet() {
+      const box = document.getElementById("storePetCard");
+      if (!box) return;
+      const pet = STORE_PETS.find(p => p.id === storeState.petId) || STORE_PETS[0];
+      const tips = [
+        pet.greeting,
+        `Featured today: ${storeState.apps[0]?.name || "Planner Daily Reset"} & ${storeState.apps[1]?.name || "Delusional Invite Studio"}!`,
+        "Tip: Click 'Store Editor' anytime to customize or add new apps to your shop."
+      ];
+      const line = tips[petTipIndex % tips.length];
+      box.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="${esc(pet.motion)} w-12 h-12 rounded-2xl border-2 flex items-center justify-center text-2xl shrink-0" style="border-color: ${esc(pet.accent)}; background: var(--s-callout);">
+            ${esc(pet.icon)}
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${esc(pet.name)}</div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full art-tag inline-block mt-0.5">${esc(pet.role)}</span>
+          </div>
+        </div>
+        <div class="art-callout rounded-xl p-2.5 text-xs leading-snug">
+          “${esc(line)}”
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="cycleStorePetTipBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border);">
+            👋 Next Pet Tip
+          </button>
+          <a href="${esc(LOCKED_KOFI_URL)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline" style="color: var(--s-crimson);">Ko-fi Shop ↗</a>
+        </div>
+      `;
+      document.getElementById("cycleStorePetTipBtn").addEventListener("click", () => {
+        petTipIndex += 1;
+        renderStorePet();
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("storeCatalogGrid");
+      if (!grid) return;
+
+      document.querySelectorAll(".scat-btn").forEach(btn => {
+        const active = btn.dataset.scat === activeCategory;
+        btn.style.background = active ? "var(--s-accent)" : "var(--s-surface)";
+        btn.style.color = active ? "#ffffff" : "var(--s-text)";
+        btn.style.borderColor = active ? "var(--s-accent)" : "var(--s-border)";
+      });
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = storeState.apps.filter(a => {
+        const catOk = activeCategory === "all" || a.category === activeCategory;
+        const qOk = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (a.brand || "").toLowerCase().includes(q) || (a.badge || "").toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full art-card rounded-2xl p-8 text-center text-sm" style="color: var(--s-muted);">No matching apps for "${esc(searchQuery)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const href = normUrl(app.url);
+        const isPendingHttp = app.url === "https://" || app.url === "";
+        const targetHref = isPendingHttp ? "./index.html" : href;
+        return `
+          <article class="art-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-11 h-11 rounded-xl border flex items-center justify-center text-2xl shrink-0" style="background: var(--s-callout); border-color: var(--s-border);">
+                    ${esc(app.icon || "✨")}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-sm sm:text-base leading-tight truncate">${esc(app.name)}</h3>
+                    <span class="text-[11px] block truncate" style="color: var(--s-muted);">${esc(app.brand || "HandleVault Digital")}</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full art-tag shrink-0">${esc(app.badge || app.category)}</span>
+              </div>
+
+              <p class="text-xs leading-relaxed" style="color: var(--s-muted);">${esc(app.desc)}</p>
+            </div>
+
+            <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--s-border);">
+              <span class="text-[10px] font-mono truncate" style="color: var(--s-muted);">${esc(app.category)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="${esc(targetHref)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold px-3 py-1.5 rounded-lg text-white transition hover:opacity-90" style="background: var(--s-accent);">
+                  Launch App ↗
+                </a>
+                <a href="${esc(LOCKED_KOFI_URL)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg border transition hover:opacity-85" style="background: var(--s-callout); border-color: var(--s-border); color: var(--s-crimson);">
+                  ☕
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAppsEditor() {
+      const list = document.getElementById("storeAppsEditorList");
+      const countEl = document.getElementById("edAppsCount");
+      if (countEl) countEl.textContent = String(storeState.apps.length);
+      if (!list) return;
+
+      list.innerHTML = storeState.apps.map((app, i) => `
+        <div class="art-callout rounded-xl p-3 space-y-2">
+          <div class="flex items-center gap-1.5">
+            <input type="text" data-idx="${i}" data-field="icon" value="${esc(app.icon)}" maxlength="4" class="app-ed-inp w-11 rounded border px-1.5 py-1 text-xs text-center" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="name" value="${esc(app.name)}" placeholder="App Name" class="app-ed-inp flex-1 rounded border px-2.5 py-1 text-xs font-semibold" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="badge" value="${esc(app.badge || "")}" placeholder="Badge" class="app-ed-inp w-28 rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <button type="button" data-del="${i}" class="del-app-btn text-xs font-bold px-2 py-1 rounded" style="color: var(--s-crimson);" title="Delete app">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            <select data-idx="${i}" data-field="category" class="app-ed-inp rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">
+              <option value="Productivity" ${app.category === "Productivity" ? "selected" : ""}>Productivity</option>
+              <option value="Creative & Gifts" ${app.category === "Creative & Gifts" ? "selected" : ""}>Creative &amp; Gifts</option>
+              <option value="Notebooks & Logs" ${app.category === "Notebooks & Logs" ? "selected" : ""}>Notebooks &amp; Logs</option>
+              <option value="Games" ${app.category === "Games" ? "selected" : ""}>Games</option>
+            </select>
+            <input type="text" data-idx="${i}" data-field="brand" value="${esc(app.brand || "")}" placeholder="Brand / Series" class="app-ed-inp rounded border px-2 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);" />
+            <input type="text" data-idx="${i}" data-field="url" value="${esc(app.url || "")}" placeholder="https://..." class="app-ed-inp rounded border px-2 py-1 text-xs font-mono" style="background: var(--s-surface); border-color: var(--s-border);" />
+          </div>
+          <textarea rows="2" data-idx="${i}" data-field="desc" placeholder="App description..." class="app-ed-inp w-full rounded border px-2.5 py-1 text-xs" style="background: var(--s-surface); border-color: var(--s-border);">${esc(app.desc)}</textarea>
+        </div>
+      `).join("");
+
+      list.querySelectorAll(".app-ed-inp").forEach(inp => {
+        const evt = inp.tagName === "SELECT" ? "change" : "input";
+        inp.addEventListener(evt, e => {
+          const idx = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          if (!storeState.apps[idx]) return;
+          if (field === "url" && String(e.target.value || "").toLowerCase().includes("ko-fi.com")) {
+            storeState.apps[idx].url = LOCKED_KOFI_URL;
+            e.target.value = LOCKED_KOFI_URL;
+          } else {
+            storeState.apps[idx][field] = e.target.value;
+          }
+          saveStoreState();
+          renderCatalog();
+        });
+      });
+
+      list.querySelectorAll(".del-app-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.del);
+          storeState.apps.splice(idx, 1);
+          saveStoreState();
+          renderAppsEditor();
+          renderCatalog();
+        });
+      });
+    }
+
+    function syncStoreEditorInputs() {
+      document.getElementById("edStoreName").value = storeState.storeName;
+      document.getElementById("edStoreHandle").value = storeState.storeHandle;
+      document.getElementById("edStoreLocation").value = storeState.locationPill;
+      document.getElementById("edStoreTagline").value = storeState.tagline;
+      document.getElementById("edAnnouncement").value = storeState.announcement;
+      document.getElementById("edLockedKofi").value = LOCKED_KOFI_URL;
+      document.getElementById("edPromoText").value = storeState.promoText || DEFAULT_PROMO_TEXT;
+      document.getElementById("edPickBg").value = storeState.theme.bg;
+      document.getElementById("edPickSurface").value = storeState.theme.surface;
+      document.getElementById("edPickAccent").value = storeState.theme.accent;
+      document.getElementById("edPickCrimson").value = storeState.theme.crimson;
+      document.getElementById("edBgAnim").value = storeState.theme.bgAnimStyle || "aurora";
+
+      const petSel = document.getElementById("edStorePet");
+      petSel.innerHTML = STORE_PETS.map(p => `<option value="${esc(p.id)}">${esc(p.icon)} ${esc(p.name)} — ${esc(p.role)}</option>`).join("");
+      petSel.value = storeState.petId || "sp_01";
+
+      document.querySelectorAll(".stheme-btn").forEach(btn => {
+        const active = btn.dataset.stheme === storeState.themeKey && (!storeState.activeSeasonSlotId || storeState.activeSeasonSlotId === "none");
+        btn.style.background = active ? "var(--s-accent)" : "var(--s-surface)";
+        btn.style.color = active ? "#ffffff" : "var(--s-text)";
+        btn.style.borderColor = active ? "var(--s-accent)" : "var(--s-border)";
+      });
+
+      const effSlot = getEffectiveEarthSlot(storeState.activeSeasonSlotId);
+      const badge = document.getElementById("edActiveSlotBadge");
+      const edTitle = document.getElementById("edSeasonTitle");
+      const edMotif = document.getElementById("edSeasonMotif");
+      const edAccent = document.getElementById("edSeasonAccent");
+      const edPromo = document.getElementById("edSeasonPromo");
+      if (effSlot) {
+        if (badge) badge.textContent = `${effSlot.icon} #${String(effSlot.num).padStart(2, "0")} ${effSlot.category}`;
+        if (edTitle) { edTitle.disabled = false; edTitle.value = effSlot.title; }
+        if (edMotif) { edMotif.disabled = false; edMotif.value = effSlot.motif || "botanical"; }
+        if (edAccent) { edAccent.disabled = false; edAccent.value = effSlot.palette.accent; }
+        if (edPromo) { edPromo.disabled = false; edPromo.value = effSlot.promoMessage || ""; }
+      } else {
+        if (badge) badge.textContent = "Select a slot below";
+        if (edTitle) { edTitle.disabled = true; edTitle.value = ""; }
+        if (edMotif) { edMotif.disabled = true; edMotif.value = "botanical"; }
+        if (edAccent) { edAccent.disabled = true; edAccent.value = storeState.theme.accent; }
+        if (edPromo) { edPromo.disabled = true; edPromo.value = ""; }
+      }
+
+      renderAppsEditor();
+    }
+
+    function renderStoreAll() {
+      enforceLockedStoreKofi();
+      applyStoreThemeCss();
+      renderSeasonalHeroArt();
+      renderSeasonSwitcher();
+      const effSlot = getEffectiveEarthSlot(storeState.activeSeasonSlotId);
+      document.getElementById("hdrStoreName").textContent = storeState.storeName;
+      document.getElementById("hdrStoreHandle").textContent = storeState.storeHandle;
+      document.getElementById("heroLocationPill").textContent = storeState.locationPill;
+      document.getElementById("heroTitle").textContent = storeState.heroTitle;
+      document.getElementById("heroTagline").textContent = storeState.tagline;
+      document.getElementById("heroAnnouncement").textContent = storeState.announcement;
+      document.getElementById("storePromoLink").textContent = (effSlot && effSlot.promoMessage) ? effSlot.promoMessage : (storeState.promoText || DEFAULT_PROMO_TEXT);
+      document.getElementById("storePromoLink").href = LOCKED_KOFI_URL;
+      document.getElementById("hdrLockedKofiBtn").href = LOCKED_KOFI_URL;
+      if (storeState.newsletterNote) {
+        document.getElementById("storeNewsletterInput").value = storeState.newsletterNote;
+      }
+      renderStorePet();
+      renderCatalog();
+    }
+
+    // Event Listeners
+    function toggleEditor(forceState) {
+      editorOpen = typeof forceState === "boolean" ? forceState : !editorOpen;
+      document.getElementById("storeEditorPanel").classList.toggle("hidden", !editorOpen);
+      if (editorOpen) syncStoreEditorInputs();
+    }
+    document.getElementById("toggleEditModeBtn").addEventListener("click", () => toggleEditor());
+    document.getElementById("quickOpenEditorBtn").addEventListener("click", () => {
+      toggleEditor(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("closeEditorBtn").addEventListener("click", () => toggleEditor(false));
+
+    [
+      ["edStoreName", "storeName"],
+      ["edStoreHandle", "storeHandle"],
+      ["edStoreLocation", "locationPill"],
+      ["edStoreTagline", "tagline"],
+      ["edAnnouncement", "announcement"],
+      ["edPromoText", "promoText"]
+    ].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener("input", e => {
+        storeState[key] = e.target.value;
+        saveStoreState();
+        renderStoreAll();
+      });
+    });
+
+    document.querySelectorAll(".stheme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.stheme;
+        if (!STORE_THEMES[key]) return;
+        storeState.activeSeasonSlotId = "none";
+        storeState.themeKey = key;
+        storeState.theme = { ...STORE_THEMES[key] };
+        saveStoreState();
+        syncStoreEditorInputs();
+        renderStoreAll();
+        setStoreStatus(`🎨 Applied "${STORE_THEMES[key].label}" store theme!`);
+      });
+    });
+
+    [
+      ["edPickBg", "bg"],
+      ["edPickSurface", "surface"],
+      ["edPickAccent", "accent"],
+      ["edPickCrimson", "crimson"]
+    ].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener("input", e => {
+        storeState.activeSeasonSlotId = "none";
+        storeState.theme[key] = e.target.value;
+        storeState.themeKey = "custom";
+        saveStoreState();
+        renderStoreAll();
+      });
+    });
+
+    document.getElementById("edBgAnim").addEventListener("change", e => {
+      storeState.theme.bgAnimStyle = e.target.value;
+      saveStoreState();
+      renderStoreAll();
+    });
+    document.getElementById("edStorePet").addEventListener("change", e => {
+      storeState.petId = e.target.value;
+      petTipIndex = 0;
+      saveStoreState();
+      renderStoreAll();
+    });
+
+    // Earth Seasons & Special Occasions Switcher + Editor Customizer
+    document.getElementById("earthSlotSelect").addEventListener("change", e => {
+      applyEarthSlot(e.target.value);
+    });
+    document.getElementById("randomEarthSlotBtn").addEventListener("click", () => {
+      const pick = EARTH_SEASON_SLOTS_33[Math.floor(Math.random() * EARTH_SEASON_SLOTS_33.length)];
+      applyEarthSlot(pick.id);
+    });
+    document.getElementById("cycleEarthSlotBtn").addEventListener("click", () => {
+      const idx = EARTH_SEASON_SLOTS_33.findIndex(s => s.id === storeState.activeSeasonSlotId);
+      const next = EARTH_SEASON_SLOTS_33[(idx + 1) % EARTH_SEASON_SLOTS_33.length];
+      applyEarthSlot(next.id);
+    });
+    document.getElementById("clearEarthSlotBtn").addEventListener("click", () => {
+      applyEarthSlot("none");
+    });
+    document.querySelectorAll(".ecat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeSeasonCategory = btn.dataset.ecat || "all";
+        renderSeasonSwitcher();
+      });
+    });
+
+    function saveActiveEarthSlotOverride(field, val) {
+      const id = storeState.activeSeasonSlotId;
+      if (!id || id === "none") return;
+      if (!storeState.customEarthSlots || typeof storeState.customEarthSlots !== "object") {
+        storeState.customEarthSlots = {};
+      }
+      if (!storeState.customEarthSlots[id]) storeState.customEarthSlots[id] = {};
+      storeState.customEarthSlots[id][field] = val;
+      enforceLockedStoreKofi();
+      saveStoreState();
+      renderStoreAll();
+    }
+    document.getElementById("edSeasonTitle").addEventListener("input", e => saveActiveEarthSlotOverride("title", e.target.value));
+    document.getElementById("edSeasonMotif").addEventListener("change", e => saveActiveEarthSlotOverride("motif", e.target.value));
+    document.getElementById("edSeasonAccent").addEventListener("input", e => saveActiveEarthSlotOverride("accent", e.target.value));
+    document.getElementById("edSeasonPromo").addEventListener("input", e => saveActiveEarthSlotOverride("promoMessage", e.target.value));
+    document.getElementById("resetSeasonSlotBtn").addEventListener("click", () => {
+      const id = storeState.activeSeasonSlotId;
+      if (id && id !== "none" && storeState.customEarthSlots) {
+        delete storeState.customEarthSlots[id];
+        saveStoreState();
+        syncStoreEditorInputs();
+        renderStoreAll();
+        setStoreStatus("↺ Reset custom edits on active seasonal slot.");
+      }
+    });
+
+    document.getElementById("addStoreAppBtn").addEventListener("click", () => {
+      storeState.apps.unshift({
+        id: "app_" + Date.now(),
+        icon: "🆕",
+        name: "New HandleVault Release",
+        category: "Productivity",
+        badge: "New Drop",
+        brand: "HandleVault Digital",
+        url: "https://",
+        desc: "Describe your new single-file web tool, notebook, or template pack here."
+      });
+      saveStoreState();
+      renderAppsEditor();
+      renderCatalog();
+      setStoreStatus("➕ Added new app card to Store Editor!");
+    });
+
+    document.getElementById("catalogSearchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+    document.querySelectorAll(".scat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.scat || "all";
+        renderCatalog();
+      });
+    });
+
+    // Newsletter Strip
+    document.getElementById("storeNewsletterBtn").addEventListener("click", () => {
+      document.getElementById("storeNewsletterBox").classList.toggle("hidden");
+    });
+    document.getElementById("closeStoreNewsletterBtn").addEventListener("click", () => {
+      document.getElementById("storeNewsletterBox").classList.add("hidden");
+    });
+    document.getElementById("saveStoreNewsletterBtn").addEventListener("click", () => {
+      storeState.newsletterNote = (document.getElementById("storeNewsletterInput").value || "").trim();
+      saveStoreState();
+      document.getElementById("storeNewsletterBox").classList.add("hidden");
+      setStoreStatus(storeState.newsletterNote ? `📩 Saved "${storeState.newsletterNote}" locally!` : "📩 Follow HandleVault on Ko-fi for updates!");
+    });
+
+    // Export / Import Store JSON Backup (Ko-fi stays locked)
+    document.getElementById("exportStoreJsonBtn").addEventListener("click", () => {
+      const payload = {
+        packType: "crisp_handlevault_store_v2",
+        exportedAt: new Date().toISOString().slice(0, 10),
+        lockedKofiUrl: LOCKED_KOFI_URL,
+        store: { ...storeState, kofiUrl: LOCKED_KOFI_URL }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "handlevault_store_backup_v2.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      setStoreStatus("📦 Exported Store Backup JSON (33 Earth Seasons + Ko-fi locked to HandleVault).");
+    });
+
+    document.getElementById("importStoreJsonBtn").addEventListener("click", () => {
+      document.getElementById("storeJsonFileInput").click();
+    });
+    document.getElementById("storeJsonFileInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "").trim());
+          const src = parsed.store || parsed;
+          if (src && typeof src === "object") {
+            Object.assign(storeState, src);
+            delete storeState.pricingPackages;
+            if (src.theme) storeState.theme = { ...STORE_THEMES.matcha_atelier, ...src.theme };
+            if (!Array.isArray(storeState.apps) || !storeState.apps.length) {
+              storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
+            }
+            if (!storeState.activeSeasonSlotId) storeState.activeSeasonSlotId = "none";
+            if (!storeState.customEarthSlots || typeof storeState.customEarthSlots !== "object") {
+              storeState.customEarthSlots = {};
+            }
+          }
+          enforceLockedStoreKofi();
+          saveStoreState();
+          syncStoreEditorInputs();
+          renderStoreAll();
+          setStoreStatus("📥 Imported Store JSON (Ko-fi checkout remains locked to HandleVault)!");
+        } catch {
+          setStoreStatus("⚠️ Could not parse store JSON file.");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetStoreBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORE_STORAGE_KEY); } catch {}
+      storeState.storeName = "HandleVault Digital Atelier";
+      storeState.storeHandle = "@handlevaultofficial • Curated Single-File Apps & Theme Packs";
+      storeState.locationPill = "📍 Baguio Atelier • Single-File Apps";
+      storeState.heroTitle = "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs";
+      storeState.tagline = "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.";
+      storeState.announcement = "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 7 studio apps below!";
+      storeState.promoText = DEFAULT_PROMO_TEXT;
+      storeState.newsletterNote = "";
+      storeState.kofiUrl = LOCKED_KOFI_URL;
+      storeState.themeKey = "matcha_atelier";
+      storeState.theme = { ...STORE_THEMES.matcha_atelier };
+      storeState.petId = "sp_01";
+      storeState.activeSeasonSlotId = "none";
+      storeState.customEarthSlots = {};
+      storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
+      saveStoreState();
+      syncStoreEditorInputs();
+      renderStoreAll();
+      setStoreStatus("↺ Store reset to default HandleVault catalog.");
+    });
+
+    loadStoreState();
+    renderStoreAll();
+  </script>
+</body>
+</html>
