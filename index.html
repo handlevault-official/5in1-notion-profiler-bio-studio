@@ -469,7 +469,7 @@
                 🎨 Open Customer &amp; Business Profiler →
               </a>
               <a href="#storeCatalogSection" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition hover:opacity-85" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-text);">
-                ✨ Explore 19 Featured Apps ↓
+                ✨ Explore 20 Featured Apps ↓
               </a>
             </div>
           </div>
@@ -483,7 +483,7 @@
       <div class="px-6 sm:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs" style="background: var(--s-surface);">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--s-crimson);"></span>
-          <span id="heroAnnouncement" class="font-medium">💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 19 studio apps below!</span>
+          <span id="heroAnnouncement" class="font-medium">💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 20 studio apps below!</span>
         </div>
         <span class="text-[11px] font-mono shrink-0" style="color: var(--s-muted);">🔒 ko-fi.com/handlevaultofficial</span>
       </div>
@@ -595,7 +595,7 @@
       <div class="flex items-center gap-2 min-w-0 justify-center">
         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-white shrink-0" style="background: var(--s-crimson);">STORE DROP</span>
         <a id="storePromoLink" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" class="promo-flash-text font-semibold hover:underline truncate" style="color: var(--s-accent);">
-          ✨ New JSON Theme Packs &amp; 19 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!
+          ✨ New JSON Theme Packs &amp; 20 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!
         </a>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -1045,10 +1045,20 @@
         brand: "HandleVault Digital",
         url: "https://handlevault-official.github.io/specialized-3in1-wheel/",
         desc: "Spin one double-wheel across Restock, Client Approval, and Launch modes with safety buffer shifts, checkpoints, and copyable status briefs."
+      },
+      {
+        id: "app_clindial_wheel",
+        icon: "🩺",
+        name: "ClinDial · Medical & Nursing Wheel (18)",
+        category: "Productivity",
+        badge: "18 Nursing Dials",
+        brand: "HandleVault Digital",
+        url: "https://handlevault-official.github.io/clinDial-Medical-Nurses-Wheel/",
+        desc: "Single-file one-turn dial tool for practicing IV drip-rate pacing, infusion checkpoints, site safety, and nurse study recall in a calm pastel interface."
       }
     ];
 
-    const DEFAULT_PROMO_TEXT = "✨ New JSON Theme Packs & 19 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!";
+    const DEFAULT_PROMO_TEXT = "✨ New JSON Theme Packs & 20 Indie Web Apps on Ko-fi — Browse or join the HandleVault list!";
 
     const storeState = {
       storeName: "HandleVault Digital Atelier",
@@ -1056,7 +1066,7 @@
       locationPill: "📍 Baguio Atelier • Single-File Apps",
       heroTitle: "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs",
       tagline: "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.",
-      announcement: "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 19 studio apps below!",
+      announcement: "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 20 studio apps below!",
       promoText: DEFAULT_PROMO_TEXT,
       newsletterNote: "",
       kofiUrl: LOCKED_KOFI_URL,
@@ -1128,10 +1138,10 @@
       if (typeof storeState.appsLocked !== "boolean") storeState.appsLocked = true;
       if (storeState.appsLocked !== false) {
         storeState.apps = DEFAULT_STORE_APPS.map(a => ({ ...a }));
-        if (/Browse all (7|8|9|10|11|12|13|14|15|16|17|18) studio apps/.test(String(storeState.announcement || ""))) {
-          storeState.announcement = String(storeState.announcement).replace(/Browse all (7|8|9|10|11|12|13|14|15|16|17|18) studio apps/, "Browse all 19 studio apps");
+        if (/Browse all (7|8|9|10|11|12|13|14|15|16|17|18|19) studio apps/.test(String(storeState.announcement || ""))) {
+          storeState.announcement = String(storeState.announcement).replace(/Browse all (7|8|9|10|11|12|13|14|15|16|17|18|19) studio apps/, "Browse all 20 studio apps");
         }
-        if (/(7|8|9|10|11|12|13|14|15|16|17|18) Indie Web Apps/.test(String(storeState.promoText || ""))) {
+        if (/(7|8|9|10|11|12|13|14|15|16|17|18|19) Indie Web Apps/.test(String(storeState.promoText || ""))) {
           storeState.promoText = DEFAULT_PROMO_TEXT;
         }
       }
@@ -1824,7 +1834,7 @@
       storeState.locationPill = "📍 Baguio Atelier • Single-File Apps";
       storeState.heroTitle = "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs";
       storeState.tagline = "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.";
-      storeState.announcement = "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 19 studio apps below!";
+      storeState.announcement = "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 20 studio apps below!";
       storeState.promoText = DEFAULT_PROMO_TEXT;
       storeState.newsletterNote = "";
       storeState.kofiUrl = LOCKED_KOFI_URL;
