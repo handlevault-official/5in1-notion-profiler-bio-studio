@@ -449,7 +449,7 @@
           <div class="space-y-3 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full art-tag">🌿 HandleVault Digital &amp; Delusional &amp; Organized</span>
-              <span id="heroLocationPill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">📍 Baguio Atelier • Single-File Apps</span>
+              <span id="heroLocationPill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="background: var(--s-surface); border-color: var(--s-border); color: var(--s-muted);">🌐 Local-First • Browser Studio</span>
               <span id="seasonalSlotPill" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full border" style="background: var(--s-surface); border-color: var(--s-crimson); color: var(--s-crimson);"></span>
             </div>
 
@@ -748,7 +748,7 @@
       // 13-16: WINTER
       {
         id: "es_13", num: 13, category: "Winter", icon: "❄️", title: "Alpine Pine Frost", motif: "frost",
-        promoMessage: "❄️ Winter Frost Atelier: Baguio Pine & Minimalist Bio Packs on Ko-fi!",
+        promoMessage: "❄️ Winter Frost Atelier: Highland Pine & Minimalist Bio Packs on Ko-fi!",
         palette: { bg: "#F2F7FA", surface: "#FFFFFF", callout: "#E4EFF6", text: "#112230", muted: "#445E73", border: "#C2D9E8", accent: "#1D4ED8", crimson: "#BE123C", hud: "#38BDF8", tagBg: "#DBEAFE", tagText: "#1E40AF", cover: "linear-gradient(125deg, #DBEAFE 0%, #F2F7FA 55%, #E0F2FE 100%)", bgAnimStyle: "starfield" }
       },
       {
@@ -762,7 +762,7 @@
         palette: { bg: "#FAF6F7", surface: "#FFFFFF", callout: "#F3E8EC", text: "#2B141C", muted: "#6E4654", border: "#E3C9D2", accent: "#2D5A27", crimson: "#9F1239", hud: "#FB7185", tagBg: "#FFE4E6", tagText: "#881337", cover: "linear-gradient(125deg, #FFE4E6 0%, #FAF6F7 55%, #DCFCE7 100%)", bgAnimStyle: "starfield" }
       },
       {
-        id: "es_16", num: 16, category: "Winter", icon: "🏔️", title: "Baguio Pine Mist", motif: "frost",
+        id: "es_16", num: 16, category: "Winter", icon: "🏔️", title: "Highland Pine Mist", motif: "frost",
         promoMessage: "🏔️ Cool Mountain Mist: Try our crisp Pine Mist preset in 5-in-1 Bio Studio!",
         palette: { bg: "#F4F6F3", surface: "#FFFFFF", callout: "#E7ECE5", text: "#19221A", muted: "#4E5E50", border: "#C8D3C6", accent: "#1F5132", crimson: "#B91C3C", hud: "#34D399", tagBg: "#DCFCE7", tagText: "#14532D", cover: "linear-gradient(125deg, #D8E6D6 0%, #F4F6F3 58%, #E2E8F0 100%)", bgAnimStyle: "aurora" }
       },
@@ -1193,7 +1193,7 @@
     const storeState = {
       storeName: "HandleVault Digital Atelier",
       storeHandle: "@handlevaultofficial • Curated Single-File Apps & Theme Packs",
-      locationPill: "📍 Baguio Atelier • Single-File Apps",
+      locationPill: "🌐 Local-First • Browser Studio",
       heroTitle: "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs",
       tagline: "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.",
       announcement: "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 33 studio apps below!",
@@ -1273,6 +1273,9 @@
         }
         if (/(7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32) Indie Web Apps/.test(String(storeState.promoText || ""))) {
           storeState.promoText = DEFAULT_PROMO_TEXT;
+        }
+        if (/baguio/i.test(String(storeState.locationPill || ""))) {
+          storeState.locationPill = "🌐 Local-First • Browser Studio";
         }
       }
       enforceLockedStoreKofi();
@@ -1961,7 +1964,7 @@
       try { localStorage.removeItem(STORE_STORAGE_KEY); } catch {}
       storeState.storeName = "HandleVault Digital Atelier";
       storeState.storeHandle = "@handlevaultofficial • Curated Single-File Apps & Theme Packs";
-      storeState.locationPill = "📍 Baguio Atelier • Single-File Apps";
+      storeState.locationPill = "🌐 Local-First • Browser Studio";
       storeState.heroTitle = "Handcrafted Single-File Web Apps, Notebooks & Notion Theme Packs";
       storeState.tagline = "Minimal-footprint browser tools, printable planners, interactive invites, and cozy Notion profiler packs—designed to launch fast and stay yours.";
       storeState.announcement = "💳 Supporters can pay directly via Card or PayPal on Ko-fi (no Ko-fi account required). Browse all 33 studio apps below!";
